@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 10)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 11)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -9,7 +9,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**. Fora do pódio (P4–P10), o próximo circuito não libera e o botão vira "Tentar de novo — rumo ao P3". Estrelas: P1 = 3, P2 = 2, P3 = 1.
 - **Tela inicial cinematográfica** (Versão 9): a corrida demo estilo Top Gear roda atrás do menu, logo com entrada animada, luzes de largada acendendo em sequência até o verde, bandeiras quadriculadas balançando, pneus girando nos cantos, carro de F1 de lado na cor/número do piloto com riscos de velocidade, faixa de missão "LARGUE EM P10 → CHEGUE ATÉ P3" e menu em vidro escuro com faixa quadriculada no topo.
 - **Escolha de piloto e carro** na tela inicial: 6 pilotos com número, capacete e talento próprio — Você #1 (equilibrado), Rafa #7 (largada forte), Nina #27 (nitro dura mais), Theo #33 (velocidade máxima +2%), Maya #5 (freio mais forte) e Enzo #99 (batida perde menos velocidade) — mais 8 cores de carro para combinar.
-- **Visual realista e sóbrio** (Versão 10): paleta dessaturada (sem cores neon), céu azul pálido com névoa no horizonte e nuvens sombreadas, asfalto escuro com borracha de pneu na linha de corrida, remendos, zebras, área de escape, guard-rail metálico e cerca de proteção com postes e cabos, arquibancadas com cobertura e torcida, árvores e prédios em tons naturais. Carros com sombreamento de carroceria, trama de carbono na asa traseira, beam wing, venezianas nos endplates, saídas de calor, bargeboards, dutos de freio, letras na lateral do pneu e pinturas em cores de equipe reais.
+- **Visual realista e sóbrio** (Versão 11): paleta dessaturada (sem cores neon), céu azul pálido com névoa no horizonte e nuvens sombreadas, asfalto escuro com borracha de pneu na linha de corrida, remendos, zebras, área de escape, guard-rail metálico e cerca de proteção com postes e cabos, arquibancadas com cobertura e torcida, árvores e prédios em tons naturais. Carros com sombreamento de carroceria, trama de carbono na asa traseira, beam wing, venezianas nos endplates, saídas de calor, bargeboards, dutos de freio, letras na lateral do pneu e pinturas em cores de equipe reais.
 - **3 câmeras** (botão 📷 na corrida, tecla C no computador, ou no menu de pausa; a escolha fica salva): **atrás** do carro (chase estilo Top Gear), **capô** (bico, pneus dianteiros enormes, halo e espelhos) e **cockpit** (volante que gira com a direção, painel com marcha/velocidade/LEDs de giro, mãos enluvadas, halo emoldurando a visão e espelhos que mostram o rival atrás).
 - **Sensação de velocidade forte**: o mundo passa bem mais rápido, aceleração e freio mais fortes, linhas de velocidade nas bordas, vinheta em alta velocidade e velocímetro até ~350 km/h. Quanto mais avança no circuito, mais rápido e difícil fica.
 - **30 circuitos nomeados por países**, cada um com cenário próprio, terminando na final no **Brasil (Interlagos)**. Pista larga **com curvas de verdade** em cada país (traçado próprio por circuito, mesma volta nas 2 voltas, reta na largada/chegada), céu com sol/lua, nuvens e silhueta da cidade deslizando nas curvas, zebras, placas »»/«« avisando o lado da curva, torcida, árvores, prédios, palmeiras, deserto e circuitos noturnos com neon.
@@ -26,6 +26,6 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 10” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 11” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
