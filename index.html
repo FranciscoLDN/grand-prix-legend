@@ -106,8 +106,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
 #position.podium small{color:#bbf7d0}
 #rivalDots{position:absolute;inset:0;pointer-events:none}
 .rivalDot{position:absolute;top:3px;width:8px;height:8px;border-radius:50%;border:1.5px solid #fff;transform:translateX(-50%)}
-#pauseBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 74px);right:12px;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer}
-#camBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 128px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0}
+#pauseBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 74px);right:12px;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#camBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 128px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 #camBtn small{display:block;font-size:9.5px;letter-spacing:.06em;color:#cbd5e1}
 #camBtn:active{background:#991b1b;transform:scale(.94)}
 body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
@@ -2298,15 +2298,19 @@ function changePilot(dir){audioInit();
 $('pilotPrev').onclick=()=>changePilot(-1);
 $('pilotNext').onclick=()=>changePilot(1);
 $('btnPlay').onclick=()=>{audioInit();startRace(sel)};
-$('camBtn').onclick=()=>cycleCam();
+/* pointerdown (nao click): com um dedo segurando o acelerador/direcao, o toque
+   do outro dedo nao e o ponteiro primario e o navegador nao dispara click —
+   era por isso que a camera so trocava uma vez. pointerdown dispara sempre. */
+$('camBtn').addEventListener('pointerdown',e=>{e.preventDefault();cycleCam()});
 $('btnCamera').onclick=()=>cycleCam();
 $('btnCircuits').onclick=()=>{audioInit();buildCircuits();showPanel('circuits')};
 $('btnHow').onclick=()=>{audioInit();showPanel('how')};
 $('btnSound').onclick=()=>{save.sound=!save.sound;persist();audioInit();
  if(AU.master)AU.master.gain.value=save.sound?1:0;refreshHome()};
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{audioInit();goHome()});
-$('pauseBtn').onclick=()=>{if(mode==='race'||mode==='countdown'){
- modeBeforePause=mode;mode='paused';$('pauseSub').textContent=circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause')}};
+$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();
+ if(mode==='race'||mode==='countdown'){
+ modeBeforePause=mode;mode='paused';$('pauseSub').textContent=circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause')}});
 $('btnResume').onclick=()=>{mode=modeBeforePause;showPanel(null);audioInit();engineStart()};
 $('btnRestart').onclick=()=>startRace(sel);
 $('btnQuit').onclick=()=>goHome();
@@ -2337,7 +2341,7 @@ for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>dragX=nu
 
 const KEYMAP={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',
  ArrowDown:'brake',s:'brake',S:'brake',ArrowUp:'accel',w:'accel',W:'accel',' ':'nitro',Shift:'nitro'};
-addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){cycleCam();return}const k=KEYMAP[e.key];if(k){keys[k]=true;audioInit();e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){if(!e.repeat)cycleCam();return}const k=KEYMAP[e.key];if(k){keys[k]=true;audioInit();e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KEYMAP[e.key];if(k)keys[k]=false});
 document.addEventListener('pointerdown',audioInit,{once:true});
 

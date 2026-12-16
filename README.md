@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 15)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 16)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -7,6 +7,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Grid de largada com 10 carros**: você larga em **P10** contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
 - **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**.
+- **Botão de câmera corrigido (Versão 16)**: o 📷 agora responde a cada toque, mesmo com o outro dedo segurando o acelerador ou a direção (antes ele só trocava uma vez, porque o navegador não dispara `click` para o segundo dedo). O botão de pausa ganhou a mesma correção.
 - **Som suave + botão acelerador (Versão 15)**: o barulho do motor ficou grave e bem mais baixo (sem o agudo irritante), responde ao acelerador e aquieta ao aliviar o pé. Novo botão verde **⬆ ACELERADOR** (segurar para ganhar velocidade; soltar alivia o pé e o carro perde velocidade aos poucos; no computador, ↑ ou W acelera e Espaço é o nitro).
 - **Público nas arquibancadas (Versão 14)**: degraus refeitos e fileiras de torcedores coloridos em todos os degraus (pulando, de boné e com bandeirinhas), e os **pneus da frente viram para o lado da curva** (o ângulo estava invertido e agora acompanha também a curvatura da pista, no jogador e nos rivais).
 - **Pódio animado de 10 segundos (Versão 13)**: ao terminar em P1, P2 ou P3, os três primeiros colocados reais da corrida sobem aos degraus (3º, depois 2º, depois o campeão), pulando e acenando com as **taças de ouro, prata e bronze** numeradas, nome/número/cor de cada piloto, coroa no campeão, confete, champanhe, holofotes, torcida e **música de vitória sincronizada**; depois abre a tela de resultado. Botão “Pular »” aparece após 1,5s para quem já viu.
