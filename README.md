@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 9)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 10)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -9,7 +9,8 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**. Fora do pódio (P4–P10), o próximo circuito não libera e o botão vira "Tentar de novo — rumo ao P3". Estrelas: P1 = 3, P2 = 2, P3 = 1.
 - **Tela inicial cinematográfica** (Versão 9): a corrida demo estilo Top Gear roda atrás do menu, logo com entrada animada, luzes de largada acendendo em sequência até o verde, bandeiras quadriculadas balançando, pneus girando nos cantos, carro de F1 de lado na cor/número do piloto com riscos de velocidade, faixa de missão "LARGUE EM P10 → CHEGUE ATÉ P3" e menu em vidro escuro com faixa quadriculada no topo.
 - **Escolha de piloto e carro** na tela inicial: 6 pilotos com número, capacete e talento próprio — Você #1 (equilibrado), Rafa #7 (largada forte), Nina #27 (nitro dura mais), Theo #33 (velocidade máxima +2%), Maya #5 (freio mais forte) e Enzo #99 (batida perde menos velocidade) — mais 8 cores de carro para combinar.
-- **Carros mais realistas, vistos de trás** (câmera chase estilo Top Gear): asa traseira larga com DRS e endplates com número, pneus slick traseiros enormes com faixa do composto, difusor com aletas, escapamento, luz de chuva piscando, tampa do motor com espinha branca e número, airbox, capacete e halo, sidepods com saídas de ar, espelhos e pneus dianteiros espiando dos lados.
+- **Visual realista e sóbrio** (Versão 10): paleta dessaturada (sem cores neon), céu azul pálido com névoa no horizonte e nuvens sombreadas, asfalto escuro com borracha de pneu na linha de corrida, remendos, zebras, área de escape, guard-rail metálico e cerca de proteção com postes e cabos, arquibancadas com cobertura e torcida, árvores e prédios em tons naturais. Carros com sombreamento de carroceria, trama de carbono na asa traseira, beam wing, venezianas nos endplates, saídas de calor, bargeboards, dutos de freio, letras na lateral do pneu e pinturas em cores de equipe reais.
+- **3 câmeras** (botão 📷 na corrida, tecla C no computador, ou no menu de pausa; a escolha fica salva): **atrás** do carro (chase estilo Top Gear), **capô** (bico, pneus dianteiros enormes, halo e espelhos) e **cockpit** (volante que gira com a direção, painel com marcha/velocidade/LEDs de giro, mãos enluvadas, halo emoldurando a visão e espelhos que mostram o rival atrás).
 - **Sensação de velocidade forte**: o mundo passa bem mais rápido, aceleração e freio mais fortes, linhas de velocidade nas bordas, vinheta em alta velocidade e velocímetro até ~350 km/h. Quanto mais avança no circuito, mais rápido e difícil fica.
 - **30 circuitos nomeados por países**, cada um com cenário próprio, terminando na final no **Brasil (Interlagos)**. Pista larga **com curvas de verdade** em cada país (traçado próprio por circuito, mesma volta nas 2 voltas, reta na largada/chegada), céu com sol/lua, nuvens e silhueta da cidade deslizando nas curvas, zebras, placas »»/«« avisando o lado da curva, torcida, árvores, prédios, palmeiras, deserto e circuitos noturnos com neon.
 - **Versão 9 — estilo Top Gear**: câmera atrás do carro (ele fica perto do centro e a pista gira ao redor, com atraso suave da câmera), **curvas de verdade** com força centrífuga empurrando o carro para fora (precisa segurar a direção para dentro e aliviar o pé nas curvas fechadas), rivais fazendo a linha da curva por dentro e freando nas curvas, placas de curva, céu/horizonte com parallax e tela inicial cinematográfica sobre a corrida demo. Mantidos: grid de 10, pódio até P3, 2 voltas, visual próprio por país, velocidade de F1, física de contato real, piloto/carro, motor + música baixinha.
@@ -19,12 +20,12 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Versão 5**: carro de F1 redesenhado no estilo da referência vista de cima — longo e estreito, bico fino com espinha branca, sidepods e tampa do motor brancos sobre a cor da equipe, asas e assoalho em carbono preto, pneus slick largos com aros escuros.
 - **Versão 4**: cores do carro dentro do layout da tela inicial, **pista mais larga**, **sem obstáculos**, **mais velocidade** e **física dos carros ajustada** — ninguém atravessa ninguém: quem vem atrás segura atrás do rival, desvia para o lado livre e, ao encostar, os carros se empurram e perdem velocidade.
 - **2 voltas por corrida**: na 2ª volta os rivais ficam mais rápidos e mudam mais de faixa (dificuldade maior), com aviso na tela e "Volta 1/2 · 2/2" no topo.
-- Controles: arrastar o dedo, botões ◀ ▶ na tela, freio 🛑 e nitro 🔥 (recarrega sozinho). No computador: setas/WASD e Espaço.
+- Controles: arrastar o dedo, botões ◀ ▶ na tela, freio 🛑, nitro 🔥 (recarrega sozinho) e botão 📷 de câmera. No computador: setas/WASD, Espaço (nitro) e C (câmera).
 - **Som**: música de fundo bem baixinha, **barulho de motor de Fórmula 1** que sobe de giro com a velocidade e troca de marcha, e **fanfarra de vitória** no pódio. Botão de ligar/desligar som. No celular, o áudio só começa após o primeiro toque (regra do navegador).
-- Progresso salvo no aparelho: circuitos liberados, troféus, recordes, piloto e cor do carro.
+- Progresso salvo no aparelho: circuitos liberados, troféus, recordes, piloto, cor do carro e câmera escolhida.
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 9” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 10” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
