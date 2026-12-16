@@ -1,4 +1,6 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 16)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 17)
+
+Um jogo **JWJ Produções**.
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -34,3 +36,5 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir o som do motor mais suave e o botão verde **ACELERADOR** na corrida (segurar para acelerar) (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
+
+- **JWJ Produções (Versão 17)**: selo JWJ Produções na tela inicial e na descrição do app instalado.

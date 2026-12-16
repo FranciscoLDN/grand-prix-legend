@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1026">
 <title>Grand Prix Legend — 30 Circuitos</title>
+<meta name="author" content="JWJ Produções">
+<meta name="description" content="Grand Prix Legend F1 — 30 circuitos pelo mundo. Um jogo JWJ Produções.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -27,7 +29,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
  repeating-linear-gradient(8deg,transparent 0 64px,#8a7a551c 64px 65px,transparent 65px 128px),
  linear-gradient(112deg,transparent 42%,#ffffff70 47%,transparent 53%),
  linear-gradient(24deg,transparent 63%,#7c6c4a26 68%,transparent 74%)}
-#home>.logo,#home>.tag,#home>.foot{position:relative;z-index:2}
+#home>.logo,#home>.tag,#home>.foot,#home>.jwj{position:relative;z-index:3}
+.jwj{align-self:center;background:rgba(5,8,26,.72);color:#fde047;border:1.5px solid rgba(253,224,71,.65);border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:950;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 8px #000;box-shadow:0 6px 18px #0009}
 #home>.hero,#home>.note{z-index:2}
 .decor{position:absolute;z-index:1;pointer-events:none}
 .flags{top:-4px;left:-8px;width:156px;transform:rotate(-4deg);filter:drop-shadow(2px 4px 3px #5b4c2a44)}
@@ -430,6 +433,7 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <svg class="decor tireTop" viewBox="0 0 120 120" aria-hidden="true"><use href="#tireArt"/></svg>
   <svg class="decor tireBottom" viewBox="0 0 120 120" aria-hidden="true"><use href="#tireArt"/></svg>
   <svg class="decor trackOutline" viewBox="0 0 170 120" aria-hidden="true"><path d="M28 96 Q8 70 30 52 Q44 40 40 24 Q38 8 58 10 Q84 12 96 26 Q112 42 136 40 Q160 38 158 58 Q156 80 132 84 Q104 88 92 100 Q66 116 44 108 Q32 104 28 96 Z" fill="none" stroke="#22262e" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div class="jwj">JWJ Produções</div>
   <div class="logo"><div class="small">GRAND PRIX</div><h1>LEGEND <span>F1</span></h1></div>
   <div class="tag">🏁 30 circuitos pelo mundo 🏆</div>
   <div class="startLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
