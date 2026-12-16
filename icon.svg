@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#0b1026"/>
+<rect x="156" y="0" width="200" height="512" fill="#3a4048"/>
+<rect x="140" y="0" width="16" height="512" fill="#e10600"/><rect x="356" y="0" width="16" height="512" fill="#f8fafc"/>
+<g>
+<rect x="176" y="128" width="34" height="64" rx="12" fill="#0a0a0f"/><rect x="302" y="128" width="34" height="64" rx="12" fill="#0a0a0f"/>
+<rect x="172" y="322" width="38" height="72" rx="12" fill="#0a0a0f"/><rect x="302" y="322" width="38" height="72" rx="12" fill="#0a0a0f"/>
+<rect x="166" y="92" width="180" height="30" rx="10" fill="#e10600"/>
+<path d="M244 118h24l14 92h-52z" fill="#e10600"/>
+<path d="M228 210h56l34 44v118l-30 20h-64l-30-20V254z" fill="#c10500"/>
+<ellipse cx="256" cy="252" rx="28" ry="42" fill="#0b1220"/>
+<circle cx="256" cy="248" r="22" fill="#f59e0b"/><rect x="238" y="234" width="36" height="14" rx="7" fill="#111827"/>
+<path d="M238 282h36l-8 104h-20z" fill="#e10600"/>
+<rect x="172" y="392" width="168" height="28" rx="9" fill="#e10600"/>
+<rect x="206" y="104" width="100" height="8" fill="#fff"/><rect x="206" y="402" width="100" height="8" fill="#fff"/>
+</g>
+<text x="256" y="486" font-family="Arial,sans-serif" font-size="34" font-weight="900" font-style="italic" fill="#facc15" text-anchor="middle">GP LEGEND</text>
+</svg>
