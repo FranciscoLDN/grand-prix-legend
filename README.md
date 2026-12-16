@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 6)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 8)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -12,6 +12,8 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Carros mais realistas**, vistos de cima com proporções de F1: asa dianteira com vários elementos e endplates, bico longo com número, suspensão, pneus largos com faixa do composto e calotas com raios girando, sidepods com entrada de ar, espelhos, halo, capacete com viseira, airbox, barbatana, escapamento, luz de chuva piscando e asa traseira com DRS.
 - **Sensação de velocidade forte**: o mundo passa bem mais rápido, aceleração e freio mais fortes, linhas de velocidade nas bordas, vinheta em alta velocidade e velocímetro até ~350 km/h. Quanto mais avança no circuito, mais rápido e difícil fica.
 - **30 circuitos nomeados por países**, cada um com cenário próprio, terminando na final no **Brasil (Interlagos)**. Pista larga e reta em perspectiva 3D, zebras, torcida, árvores, prédios, palmeiras, deserto e circuitos noturnos com neon.
+- **Versão 8**: **velocidade de Fórmula 1 de verdade** — carros mais rápidos (velocímetro perto de 300 km/h já no primeiro circuito, ~320 km/h no meio do campeonato e perto de 350 km/h na final, nitro empurra além), aceleração/freio/direção mais fortes, câmera que aproxima com a velocidade, linhas de velocidade mais densas e longas, riscos de velocidade no asfalto, zebras/faixas/enfeites passando com mais frequência, vibração do carro em alta velocidade e motor mais agudo. As pistas ficaram um pouco mais longas para a corrida não encurtar, e os rivais acompanham o ritmo novo.
+- **Versão 7**: **cada país com visual próprio** — antes vários circuitos repetiam o mesmo tema. Agora cada um dos 30 tem cor de chão, área de escape, zebras, tom de asfalto e faixa na cor do país, padrão de chão (pétalas de cerejeira no Japão, mosaicos em Barcelona, tulipas na Holanda, lavandas na França, vinhedos em Ímola, areia no Bahrein/Catar, água em Mônaco/Canadá/Turquia...), enfeites próprios (ciprestes, bordos, jacarandás, acácias, iates, guarda-sóis, supertrees...), um ponto turístico que aparece ao longo da pista (torii, pagode, moinho, roda-gigante, ponte, cúpulas, obelisco, placa do S de Interlagos...) e faixa suspensa com bandeira e nome do país. A tela de circuitos mostra cada cartão na cor do seu país, com o nome do cenário.
 - **Versão 6**: **pista bem mais larga e só reta** (sem curvas), **sem moedas** na pista (nitro recarrega sozinho), **física de colisão só no contato real** — nada de contar batida antes de encostar; encostar de lado é só empurrão com faísca — e **carros redesenhados**: corpo largo e cheio, pneus slick grandes, cor da equipe dominante com detalhes brancos discretos.
 - **Versão 5**: carro de F1 redesenhado no estilo da referência vista de cima — longo e estreito, bico fino com espinha branca, sidepods e tampa do motor brancos sobre a cor da equipe, asas e assoalho em carbono preto, pneus slick largos com aros escuros.
 - **Versão 4**: cores do carro dentro do layout da tela inicial, **pista mais larga**, **sem obstáculos**, **mais velocidade** e **física dos carros ajustada** — ninguém atravessa ninguém: quem vem atrás segura atrás do rival, desvia para o lado livre e, ao encostar, os carros se empurram e perdem velocidade.
@@ -22,6 +24,6 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 6” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 8” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
