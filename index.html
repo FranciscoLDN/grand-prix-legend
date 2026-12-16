@@ -102,34 +102,42 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
 #progress{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}
 #progressCar{position:absolute;top:-11px;left:0%;transform:translateX(-50%);font-size:20px;filter:drop-shadow(0 2px 3px #000)}
 #progressFlag{position:absolute;right:-3px;top:-12px;font-size:20px}
-#position{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 74px);left:12px;background:linear-gradient(180deg,#dc2626,#991b1b);border:2px solid #ffffff88;border-radius:16px;padding:6px 14px;text-align:center;box-shadow:0 8px 20px #0009;min-width:92px}
+#position{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 102px);left:12px;background:linear-gradient(180deg,#dc2626,#991b1b);border:2px solid #ffffff88;border-radius:16px;padding:6px 14px;text-align:center;box-shadow:0 8px 20px #0009;min-width:92px}
 #position b{font-size:30px;font-weight:950;line-height:1;font-style:italic}
 #position small{display:block;font-size:11px;font-weight:950;letter-spacing:.08em;color:#fecaca}
 #position.podium{background:linear-gradient(180deg,#16a34a,#14532d)}
 #position.podium small{color:#bbf7d0}
 #rivalDots{position:absolute;inset:0;pointer-events:none}
 .rivalDot{position:absolute;top:3px;width:8px;height:8px;border-radius:50%;border:1.5px solid #fff;transform:translateX(-50%)}
-#pauseBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 74px);right:12px;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-#camBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 128px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+#pauseBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 102px);right:12px;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#camBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 156px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 #camBtn small{display:block;font-size:9.5px;letter-spacing:.06em;color:#cbd5e1}
 #camBtn:active{background:#991b1b;transform:scale(.94)}
 body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 #speedo{position:absolute;right:12px;bottom:178px;background:#0f172ad9;border:2px solid #ffffff44;border-radius:18px;padding:7px 13px;text-align:center;min-width:104px;backdrop-filter:blur(5px)}
 #speed{font-size:31px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
 #speedo small{font-weight:900;color:#cbd5e1}
-#nitroHud{position:absolute;left:50%;transform:translateX(-50%);bottom:252px;width:min(52vw,240px);background:#0f172ad9;border:2px solid #ffffff44;border-radius:16px;padding:6px 10px 8px;text-align:center;backdrop-filter:blur(5px);pointer-events:none}
-#nitroHud .nitroLabel{font-size:12px;font-weight:950;letter-spacing:.12em;color:#fdba74;line-height:1}
+#nitroHud{display:flex;align-items:center;gap:8px;margin-top:9px;pointer-events:none}
+#nitroHud .nitroLabel{font-size:11px;font-weight:950;letter-spacing:.1em;color:#fdba74;line-height:1;white-space:nowrap}
 #nitroHud .nitroLabel b{color:#fff;font-variant-numeric:tabular-nums}
-#nitroWrap{height:15px;background:#ffffff26;border:1px solid #ffffff33;border-radius:99px;margin-top:5px;overflow:hidden;position:relative}
+#nitroWrap{flex:1;height:11px;background:#ffffff26;border:1px solid #ffffff33;border-radius:99px;overflow:hidden;position:relative}
 #nitroBar{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#38bdf8 45%,#f97316);transition:width .08s linear}
 #nitroWrap::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#0f172a99 calc(10% - 2px) 10%)}
-#nitroHud.full{border-color:#facc15;box-shadow:0 0 16px #f97316aa}
+#nitroHud.full #nitroWrap{border-color:#facc15;box-shadow:0 0 12px #f97316aa}
 #nitroHud.full .nitroLabel{color:#fde047}
-#nitroHud.using{border-color:#38bdf8;box-shadow:0 0 18px #38bdf8cc}
+#nitroHud.using #nitroWrap{border-color:#38bdf8;box-shadow:0 0 14px #38bdf8cc}
 #nitroHud.empty{opacity:.72}
 #nitroHud.empty .nitroLabel{color:#fca5a5}
 .ctl.nitro.empty{opacity:.45;filter:grayscale(.7)}
 .ctl.nitro.full{box-shadow:0 0 16px #f97316cc,0 7px 18px #0009}
+.vmirror{display:none;position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 102px);width:88px;height:46px;border:3px solid #14161b;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#9fc3dd 0 46%,#5b6672 47% 62%,#2e343c 63%);box-shadow:0 6px 16px #0009;pointer-events:none}
+body[data-cam="2"] .vmirror{display:block}
+#mirrorL{left:116px}#mirrorR{right:70px}
+.vmirror::before{content:'';position:absolute;left:50%;top:46%;width:3px;height:54%;background:#f8fafc99;transform:translateX(-50%) skewX(-8deg)}
+.vmirror .mcar{position:absolute;left:50%;bottom:5px;width:34px;height:17px;transform:translateX(-50%) scale(.4);transform-origin:50% 100%;border-radius:5px 5px 3px 3px;opacity:0;box-shadow:0 2px 5px #000a}
+.vmirror .mcar::before{content:'';position:absolute;left:7px;right:7px;top:-7px;height:9px;background:inherit;border-radius:6px 6px 0 0;filter:brightness(.75)}
+.vmirror .mlabel{position:absolute;left:0;right:0;top:2px;text-align:center;font-size:9px;font-weight:950;letter-spacing:.05em;color:#0f172a;text-shadow:0 1px 0 #ffffffaa}
+@media (max-width:380px){.vmirror{width:72px}#mirrorL{left:108px}#mirrorR{right:66px}}
 #damage{position:absolute;left:12px;bottom:118px;background:#0f172ab8;border:2px solid #ffffff33;border-radius:999px;padding:7px 12px;font-weight:950}
 #msg{position:absolute;top:24%;left:0;right:0;padding:0 10px;text-align:center;font-size:clamp(24px,7.4vw,46px);font-weight:950;font-style:italic;text-shadow:0 4px 0 #7f1d1d,0 9px 24px #000;opacity:0;transition:opacity .18s}
 #lights{position:absolute;top:21%;left:50%;transform:translateX(-50%);display:none;gap:10px;background:#111827e8;border:3px solid #ffffff55;padding:16px 18px;border-radius:22px;box-shadow:0 16px 36px #000a}
@@ -394,15 +402,17 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <div id="topbar">
     <div id="raceTitle"><span id="raceName">🏁 Circuito</span><span class="time" id="raceTime">0:00.0</span></div>
     <div id="progressWrap"><div id="progress"></div><div id="rivalDots"></div><div id="progressCar">🏎️</div><div id="progressFlag">🏁</div></div>
+    <div id="nitroHud" class="full"><div class="nitroLabel">🔥 NITRO <b id="nitroPct">100%</b></div><div id="nitroWrap"><div id="nitroBar"></div></div></div>
   </div>
   <div id="position"><b id="posVal">P10</b><small>DE 10 · PÓDIO ATÉ P3</small></div>
   <button id="pauseBtn" aria-label="Pausar">⏸</button>
   <button id="camBtn" aria-label="Trocar câmera">📷<small id="camName">ATRÁS</small></button>
   <div id="msg"></div>
   <div id="lights"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div></div>
+  <div class="vmirror" id="mirrorL"><div class="mcar"></div><div class="mlabel"></div></div>
+  <div class="vmirror" id="mirrorR"><div class="mcar"></div><div class="mlabel"></div></div>
   <div id="damage">🛠️ Batidas <span id="damageVal">0</span></div>
   <div id="speedo"><div id="speed">0</div><small>km/h · marcha <span id="gear">1</span></small></div>
-  <div id="nitroHud" class="full"><div class="nitroLabel">🔥 NITRO <b id="nitroPct">100%</b></div><div id="nitroWrap"><div id="nitroBar"></div></div></div>
 </div>
 
 <div id="controls">
@@ -584,14 +594,14 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <div class="card">
     <p>🏎️ Na tela inicial, <b>escolha seu piloto</b> (cada um tem um talento: largada, nitro, velocidade, freio ou resistência) e a <b>cor do carro</b>.</p>
     <p>👆 <b>Arraste o dedo</b> para os lados ou use os botões <b>◀ ▶</b> para dirigir. Segure o botão verde <b>⬆ ACELERADOR</b> para o carro ganhar velocidade — soltou, ele alivia o pé e perde velocidade aos poucos.</p>
-    <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — a <b>barra de nitro</b> na tela esvazia enquanto você usa e <b>enche sozinha</b> depois; guarde para as retas de ultrapassagem e saídas de curva.</p>
+    <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — a <b>barra de nitro</b> na barra superior da tela esvazia enquanto você usa e <b>enche sozinha</b> depois; guarde para as retas de ultrapassagem e saídas de curva.</p>
     <p>🏁 <b>Grid de largada com 10 carros:</b> você larga em <b>P10</b> e precisa ultrapassar os 9 rivais. Sua posição aparece na tela o tempo todo.</p>
     <p>🔁 Cada corrida tem <b>2 voltas</b>. Na <b>2ª volta os rivais ficam mais rápidos</b> e mudam mais de faixa — guarde nitro para o final!</p>
     <p>🏎️ <b>Sem obstáculos na pista</b> — a disputa é só com os rivais. Encostar em outro carro tira velocidade e empurra os dois para o lado, então ultrapasse com espaço!</p>
     <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país. A curva empurra o carro para fora — segure a direção para dentro, alivie o pé nas curvas fechadas e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
-    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (visão ampla, volante que gira, mãos, painel com marcha e velocidade e os <b>retrovisores</b> dos dois lados, como o piloto vê). A escolha fica salva.</p>
+    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (olho do piloto, volante que gira no terço de baixo da tela, mãos, painel com marcha e velocidade, bico e pneus dianteiros na frente e <b>retrovisores</b> nas bordas mostrando quem vem atrás, como nos jogos de celular). A escolha fica salva.</p>
     <p>⌨️ No computador: setas ou A/D dirigem, <b>↑ ou W acelera</b>, ↓ freia, Espaço usa o nitro, C troca a câmera.</p>
   </div>
   <button class="btn" data-home>← Voltar</button>
@@ -1539,7 +1549,8 @@ function buildCar(F,opt){
    box(subFrame(F,s*0.72,0.34,-1.05,'y',s*0.35),0,0,0,0.04,0.52,0.72,carbon,7);
    box(F,s*0.90,0.16,0.9,0.05,0.20,1.5,carbon,7);}                /* borda do assoalho */
  }
- /* tampa do motor, barbatana e airbox */
+ /* tampa do motor, barbatana e airbox (fora da vista do cockpit) */
+ if(!opt.cockpit){
  prism(F,[[-0.30,0.72,0.55],[0.30,0.72,0.55],[0.16,0.55,2.05],[-0.16,0.55,2.05],
           [-0.24,1.02,0.55],[0.24,1.02,0.55],[0.10,0.78,2.05],[-0.10,0.78,2.05]],paint,1);
  prism(F,[[-0.035,0.95,0.72],[0.035,0.95,0.72],[0.035,0.72,2.02],[-0.035,0.72,2.02],
@@ -1548,7 +1559,7 @@ function buildCar(F,opt){
           [-0.16,1.30,0.70],[0.16,1.30,0.70],[0.12,1.24,1.22],[-0.12,1.24,1.22]],paint,1);
  ellipsoid(F,0,1.17,0.67,0.135,0.115,0.05,black,0,12,8);          /* entrada de ar */
  box(F,0,1.34,0.88,0.30,0.07,0.22,dark,1);                        /* T-cam */
- box(F,0.10,1.34,0.88,0.10,0.075,0.22,acc,1);
+ box(F,0.10,1.34,0.88,0.10,0.075,0.22,acc,1);}
  /* piloto: capacete, viseira, ombros, bracos */
  const suit=mulC(paint,0.75);
  if(!opt.hideDriver){
@@ -1562,17 +1573,19 @@ function buildCar(F,opt){
   ellipsoid(F,s*0.19,0.93,-0.22,0.085,0.075,0.10,rgb('#17181c'),0,10,7); /* luva */
  }
  buildSteering(F,steer,opt);
- /* halo */
- const haloPts=[];for(let i=0;i<=14;i++){const a=Math.PI*(i/14);
+ /* halo: de fora o arco inteiro; no cockpit so o pilar central fino,
+    como nos jogos de celular (arco perto do olho bloqueia a pista) */
+ if(opt.cockpit){beam(F,[0,1.30,-0.30],[0,0.80,-0.46],0.020,dark,1,7);}
+ else{const haloPts=[];for(let i=0;i<=14;i++){const a=Math.PI*(i/14);
   haloPts.push([Math.cos(a)*0.45,1.14-Math.sin(a)*0.04,0.80-Math.sin(a)*1.10]);}
  tube(F,haloPts,0.033,dark,1,8);
  beam(F,[0,1.06,-0.24],[0,0.78,-0.42],0.026,dark,1,7);
- for(const s of[-1,1])beam(F,[s*0.45,1.14,0.80],[s*0.46,0.88,0.94],0.033,dark,1,7);
+ for(const s of[-1,1])beam(F,[s*0.45,1.14,0.80],[s*0.46,0.88,0.94],0.033,dark,1,7);}
  /* retrovisores grandes (visiveis na camera cockpit ampla) */
  for(const s of[-1,1]){
-  beam(F,[s*0.38,0.94,-0.24],[s*0.52,1.06,-0.30],0.028,dark,2,6);
-  box(F,s*0.58,1.08,-0.32,0.27,0.15,0.08,dark,1);
-  box(F,s*0.58,1.08,-0.275,0.235,0.12,0.02,opt.mirrorTint||rgb('#a9c6d8'),2);}
+  beam(F,[s*0.38,0.94,-0.30],[s*0.50,1.03,-0.52],0.024,dark,2,6);
+  box(F,s*0.54,1.05,-0.56,0.23,0.13,0.07,dark,1);
+  box(F,s*0.54,1.05,-0.52,0.20,0.105,0.02,opt.mirrorTint||rgb('#a9c6d8'),2);}
  /* suspensoes e dutos de freio */
  for(const s of[-1,1]){
   beam(F,[s*0.30,0.62,-1.15],[s*0.78,0.52,-1.78],0.032,carbon,7,6);
@@ -1584,9 +1597,10 @@ function buildCar(F,opt){
  /* rodas */
  buildWheel(F,-0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
  buildWheel(F, 0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
- buildWheel(F,-0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
- buildWheel(F, 0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
- /* asa traseira: beam wing, plano principal, flap DRS, endplates */
+ if(!opt.cockpit){buildWheel(F,-0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
+ buildWheel(F, 0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);}
+ /* asa traseira (fora da vista do cockpit) */
+ if(!opt.cockpit){
  box(F,0,0.62,2.42,1.06,0.05,0.30,carbon,7);
  box(subFrame(F,0,0.98,2.38,'x',0.38),0,0,0,1.08,0.05,0.42,carbon,7);
  box(subFrame(F,0,1.18,2.52,'x',0.55),0,0,0,1.04,0.045,0.34,carbon,7);
@@ -1596,7 +1610,7 @@ function buildCar(F,opt){
   box(F,s*0.55,1.02,2.44,0.045,0.62,0.66,carbon,7);
   box(F,s*0.55,1.28,2.44,0.05,0.10,0.66,acc,1);
   if(detail)for(let i=0;i<3;i++)box(F,s*0.55,0.86+i*0.13,2.30,0.05,0.035,0.34,dark,7);}
- drawNumber(F,opt.num,0,1.13,2.74,0.20,0.34,white,1);
+ drawNumber(F,opt.num,0,1.13,2.74,0.20,0.34,white,1);}
  /* escapamento e luz de chuva */
  beam(F,[0,0.62,2.05],[0,0.62,2.34],0.075,rgb('#6e6258'),2,10);
  const rainOn=(demoT*2.4)%1<0.55;
@@ -1672,11 +1686,13 @@ function drawScene(){
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
  if(mode==='countdown'){camLocal=[0,7.4,21];lookLocal=[0,0.6,-40];fov=1.12;}
  else if(cam===1){camLocal=[0,1.58,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=1.22+ratio*0.10;}
- else if(cam===2){camLocal=[0,1.50,1.25];lookLocal=[steerVis*2.8,0.12,-32];fov=1.58+ratio*0.05;} /* cockpit amplo: retrovisores dos dois lados no quadro */
+ else if(cam===2){const asp0=cv.width/Math.max(1,cv.height);
+  camLocal=[0,1.32,0.78];lookLocal=[steerVis*1.1,0.42,-30];
+  fov=(asp0<0.7?1.26:asp0<1.1?1.14:1.02)+ratio*0.04;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
  else{const back=mode==='finishing'?11.5:9.4,hh=mode==='finishing'?4.0:2.75;
   camLocal=[(camX-playerX)*ROAD_HALF*0.55,hh,back];
   lookLocal=[steerVis*1.4,0.95,-24];fov=1.10+ratio*0.16;}
- const shX=(Math.random()-0.5)*shake*0.35,shY=(Math.random()-0.5)*shake*0.25;
+ const shF=cam===2?0.35:1,shX=(Math.random()-0.5)*shake*0.35*shF,shY=(Math.random()-0.5)*shake*0.25*shF;
  const camPos=fp(pF,camLocal[0]+shX,camLocal[1]+shY,camLocal[2]);
  const lookPos=fp(pF,lookLocal[0],lookLocal[1],lookLocal[2]);
  lastCamPos=camPos;
@@ -1697,7 +1713,7 @@ function drawScene(){
  buildCar(pF,{color:save.color,accent:pilot().accent,num:pilot().num,steer:steerVis,
   spin:wheelSpin,detail:true,shadowList,flames,
   mirrorTint:behind?mixC(rgb('#a9c6d8'),rgb(behind.color),0.55):null,
-  nitro:keys.nitro&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2});
+  nitro:keys.nitro&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2,cockpit:cam===2});
  opaqueEnd=vCount;
  buildTransparents(shadowList,flames);
  /* matrizes */
@@ -2105,6 +2121,15 @@ function updateHUD(){
  $('btnNitro').classList.toggle('empty',nitro<=0.01);
  $('btnNitro').classList.toggle('full',nitro>=0.995);
  $('damageVal').textContent=damage;
+ if(document.body.dataset.cam!=String(effCam()))document.body.dataset.cam=effCam();
+ if(effCam()===2){const bk=rivals.filter(r=>r.d<dist-2&&r.d>dist-70).sort((a,b)=>b.d-a.d)[0];
+  for(const side of[-1,1]){const el=$(side<0?'mirrorL':'mirrorR'),car=el.querySelector('.mcar'),lab=el.querySelector('.mlabel');
+   const show=bk&&((bk.x-playerX)*side>-0.25);
+   if(show){const gap=Math.max(2,Math.round((dist-bk.d)*2.2));
+    car.style.opacity=1;car.style.background=bk.color;
+    car.style.transform='translateX(-50%) scale('+clamp(26/Math.max(6,dist-bk.d),0.35,1.5).toFixed(2)+')';
+    lab.textContent=bk.name.toUpperCase()+' · '+gap+'m';}
+   else{car.style.opacity=0;lab.textContent='';}}}
  const pos=(mode==='finishing'||mode==='result')?finalPos:racePos;
  $('posVal').textContent='P'+pos;
  $('position').classList.toggle('podium',pos<=3);

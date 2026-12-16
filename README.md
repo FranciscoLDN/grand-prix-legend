@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 18)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 19)
 
 Um jogo **JWJ Produções**.
 
@@ -9,6 +9,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Grid de largada com 10 carros**: você larga em **P10** contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
 - **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**.
+- **Cockpit de jogo de celular + nitro no topo (Versão 19)**: a câmera cockpit foi refeita no padrão dos jogos de celular — olho do piloto, volante girando no terço de baixo da tela, mãos, painel, bico e pneus dianteiros na frente, só o pilar central do halo (o arco perto do olho bloqueava a pista e era o bug), sem tampa do motor/asa traseira na vista, campo de visão conforme a tela (em pé/deitada) e **retrovisores nas bordas da tela** mostrando o rival que vem atrás com nome e distância. A **barra de nitro saiu do centro da tela** (ficava na frente do carro) e virou uma faixa fina na **barra superior**, junto do progresso da corrida — mesma medição, sem ocupar a pista.
 - **Som mais alto + barra de nitro + cockpit amplo (Versão 18)**: o motor manteve o timbre grave que ficou ótimo, mas o volume subiu ~2,2× (estava baixo demais). Nova **barra de nitro grande na tela** (🔥 NITRO com %): começa cheia, **esvazia enquanto usa** (~3,3s de nitro cheio; Nina dura mais), pausa curtinha e **enche sozinha** — dá para guardar para a ultrapassagem; a barra brilha cheia/usando e o botão apaga quando zera, e ela aparece em **todas as câmeras** (antes a barrinha ficava no velocímetro e sumia no cockpit). A **câmera cockpit ficou mais ampla** (mais recuada e com campo de visão maior) e os **retrovisores ficaram maiores**, visíveis dos dois lados — o vidro ainda reflete a cor do rival que vem atrás.
 - **Botão de câmera corrigido (Versão 16)**: o 📷 agora responde a cada toque, mesmo com o outro dedo segurando o acelerador ou a direção (antes ele só trocava uma vez, porque o navegador não dispara `click` para o segundo dedo). O botão de pausa ganhou a mesma correção.
 - **Som suave + botão acelerador (Versão 15)**: o barulho do motor ficou grave e bem mais baixo (sem o agudo irritante), responde ao acelerador e aquieta ao aliviar o pé. Novo botão verde **⬆ ACELERADOR** (segurar para ganhar velocidade; soltar alivia o pé e o carro perde velocidade aos poucos; no computador, ↑ ou W acelera e Espaço é o nitro).
@@ -34,7 +35,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir o som do motor mais alto, a **barra de nitro** esvaziando e enchendo sozinha e, na câmera **cockpit**, os **retrovisores** dos dois lados (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir a **barra de nitro na barra superior** esvaziando e enchendo sozinha (nada no centro da tela) e, na câmera **cockpit**, o volante embaixo, o bico/pneus na frente e os **retrovisores nas bordas** (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 
