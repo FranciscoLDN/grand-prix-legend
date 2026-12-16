@@ -113,6 +113,29 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
 #camBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 156px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 #camBtn small{display:block;font-size:9.5px;letter-spacing:.06em;color:#cbd5e1}
 #camBtn:active{background:#991b1b;transform:scale(.94)}
+#landscapeBtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 214px);right:12px;pointer-events:auto;width:58px;height:52px;border-radius:16px;border:2px solid #fff8;background:#0f172acc;color:#fff;font-size:19px;font-weight:950;cursor:pointer;line-height:1.05;padding:2px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+#landscapeBtn small{display:block;font-size:9px;letter-spacing:.04em;color:#cbd5e1}
+#landscapeBtn:active{background:#14532d;transform:scale(.94)}
+body.landscape-mode #app{width:100vw;height:100dvh}
+body.force-landscape #app{position:fixed;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
+body.landscape-mode #home .hero,body.landscape-mode #home .tag,body.landscape-mode #home .startLights{display:none}
+body.landscape-mode #home .logo h1{font-size:clamp(30px,7vh,44px)}
+body.landscape-mode #home .note{width:min(94%,760px)}
+body.landscape-mode #home .note .row{width:100%}
+body.landscape-mode #position{top:calc(max(8px,env(safe-area-inset-top)) + 88px);transform:scale(.88);transform-origin:top left}
+body.landscape-mode #pauseBtn{top:calc(max(8px,env(safe-area-inset-top)) + 88px)}
+body.landscape-mode #camBtn{top:calc(max(8px,env(safe-area-inset-top)) + 140px)}
+body.landscape-mode #landscapeBtn{top:calc(max(8px,env(safe-area-inset-top)) + 198px)}
+body.landscape-mode #speedo{bottom:132px;transform:scale(.88);transform-origin:bottom right}
+body.landscape-mode #damage{bottom:104px}
+body.landscape-mode .ctlGroup{transform:scale(.84);transform-origin:bottom left}
+body.landscape-mode .ctlGroup.pedals{transform-origin:bottom right}
+@media (orientation:landscape){
+ #app{width:100vw}
+ #home .hero,#home .tag,#home .startLights{display:none}
+ #home .logo h1{font-size:clamp(30px,7vh,44px)}
+ #home .note{width:min(94%,760px)}
+}
 body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 #speedo{position:absolute;right:12px;bottom:178px;background:#0f172ad9;border:2px solid #ffffff44;border-radius:18px;padding:7px 13px;text-align:center;min-width:104px;backdrop-filter:blur(5px)}
 #speed{font-size:31px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
@@ -391,6 +414,37 @@ body[data-cam="2"] .vmirror{display:block}
 
 #home>*{flex:0 0 auto}
 #home .spacer{flex:1 1 4px;min-height:4px;max-height:118px}
+#home .note .row .btn{padding:9px 4px;font-size:13.5px;white-space:nowrap}
+
+/* ===== Versao 23: layout horizontal bonito ===== */
+body.landscape-mode #home.on{display:grid;grid-template-columns:minmax(250px,36%) 1fr;grid-template-rows:auto auto 1fr;column-gap:22px;align-content:center;padding:12px 26px}
+body.landscape-mode #home .jwj{grid-column:1;grid-row:1;justify-self:center;align-self:end}
+body.landscape-mode #home .logo{grid-column:1;grid-row:2;align-self:center;text-align:center}
+body.landscape-mode #home .hero{display:block;grid-column:1;grid-row:3;height:118px;align-self:start}
+body.landscape-mode #home .hero .carSide{width:min(100%,340px);right:0;top:0}
+body.landscape-mode #home .spacer{display:none}
+body.landscape-mode #home .note{grid-column:2;grid-row:1/4;align-self:center;justify-self:center;width:min(100%,640px);display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px 14px}
+body.landscape-mode #home .mission,body.landscape-mode #home .chips,body.landscape-mode #home .note .row{grid-column:1/3}
+body.landscape-mode #home .mission{margin-top:0;padding:5px 9px}
+body.landscape-mode #home .chips{margin-top:0}
+body.landscape-mode #home .pilot,body.landscape-mode #home .colors{margin-top:0;min-width:0}
+body.landscape-mode #home .colors{flex-wrap:wrap;justify-content:center}
+body.landscape-mode #home .note .btn{width:100%;margin-top:0;padding:10px 8px;font-size:15.5px}
+body.landscape-mode #home .note .btn.play{padding:12px 8px;font-size:21px}
+body.landscape-mode #home .note .row{width:100%}
+body.landscape-mode .sheet .grid{width:min(96%,980px);grid-template-columns:repeat(3,1fr)}
+body.landscape-mode .sheet .card{width:min(94%,820px)}
+body.landscape-mode .sheet h2{font-size:28px}
+body.landscape-mode #podiumStage{width:min(96%,820px);min-height:0;flex:1 1 auto}
+body.landscape-mode .pDriver{transform:scale(.76);margin-bottom:-44px}
+body.landscape-mode .pos1 .pDriver{transform:scale(.80)}
+@media (max-height:430px){
+ body.landscape-mode #home.on{padding:8px 18px;column-gap:16px}
+ body.landscape-mode #home .hero{height:78px}
+ body.landscape-mode #home .note{gap:4px 8px;padding:9px 11px}
+ body.landscape-mode #home .note .btn{padding:8px 6px}
+ body.landscape-mode #home .note .btn.play{padding:10px 6px}
+}
 </style>
 </head>
 <body>
@@ -407,6 +461,7 @@ body[data-cam="2"] .vmirror{display:block}
   <div id="position"><b id="posVal">P10</b><small>DE 10 · PÓDIO ATÉ P3</small></div>
   <button id="pauseBtn" aria-label="Pausar">⏸</button>
   <button id="camBtn" aria-label="Trocar câmera">📷<small id="camName">ATRÁS</small></button>
+  <button id="landscapeBtn" aria-label="Jogar na horizontal">🔄<small>DEITAR</small></button>
   <div id="msg"></div>
   <div id="lights"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div></div>
   <div class="vmirror" id="mirrorL"><div class="mcar"></div><div class="mlabel"></div></div>
@@ -569,6 +624,7 @@ body[data-cam="2"] .vmirror{display:block}
   <div class="chips">
     <div class="chip">🏆 Troféus <span id="trophyCount">0/30</span></div>
     <div class="chip" id="nextChip">🇦🇺 Austrália</div>
+    <div class="chip" id="padChip">🎮 Controle Bluetooth: pareie e aperte um botão</div>
   </div>
   <div class="pilot"><span>🏎️ Piloto</span><button id="pilotPrev" aria-label="Piloto anterior">◀</button><div class="who"><b id="pilotName">Você #1</b><small id="pilotTrait">equilibrado</small></div><button id="pilotNext" aria-label="Próximo piloto">▶</button></div>
   <div class="colors"><span>🎨 Cor do carro</span><span id="swatches"></span></div>
@@ -577,6 +633,7 @@ body[data-cam="2"] .vmirror{display:block}
   <div class="row">
     <button class="btn" id="btnHow">Como jogar</button>
     <button class="btn" id="btnSound">🔊 Som ligado</button>
+    <button class="btn" data-landscape>🔄 Horizontal</button>
   </div>
   </div>
 </section>
@@ -602,7 +659,9 @@ body[data-cam="2"] .vmirror{display:block}
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
     <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (olho do piloto, volante que gira no terço de baixo da tela, mãos, painel com marcha e velocidade, bico e pneus dianteiros na frente e <b>retrovisores</b> nas bordas mostrando quem vem atrás, como nos jogos de celular). A escolha fica salva.</p>
+    <p>🔄 <b>Horizontal:</b> toque em <b>Horizontal</b> na tela inicial (ou no botão <b>🔄 DEITAR</b> durante a corrida) para o jogo ficar deitado, em tela cheia quando o aparelho permitir. Toque de novo para voltar em pé.</p>
     <p>⌨️ No computador: setas ou A/D dirigem, <b>↑ ou W acelera</b>, ↓ freia, Espaço usa o nitro, C troca a câmera.</p>
+    <p>🎮 <b>Controle Bluetooth (PC ou celular):</b> primeiro pareie o controle nas configurações de Bluetooth do aparelho, abra o jogo e <b>aperte qualquer botão</b> para ele ser reconhecido. <b>Analógico esquerdo ou setinhas</b> dirigem (o analógico é proporcional: virar pouco vira pouco); <b>RT/R2</b> acelera e <b>LT/L2</b> freia, também proporcionais à força do gatilho; <b>A/✕</b> também acelera e <b>B/○</b> também freia; <b>RB/R1</b> ou <b>X/□</b> usa o nitro; <b>Y/△</b> troca a câmera; <b>Start/Options</b> pausa e continua. Na tela inicial, <b>A/✕</b> começa a corrida e as setinhas trocam o piloto.</p>
   </div>
   <button class="btn" data-home>← Voltar</button>
 </section>
@@ -613,6 +672,7 @@ body[data-cam="2"] .vmirror{display:block}
   <div class="spacer"></div>
   <button class="btn play" id="btnResume">▶ Continuar</button>
   <button class="btn" id="btnCamera">📷 Câmera: Atrás</button>
+  <button class="btn" data-landscape>🔄 Jogar na horizontal</button>
   <button class="btn orange" id="btnRestart">↻ Reiniciar corrida</button>
   <button class="btn" id="btnQuit">🏠 Sair para o início</button>
   <div class="spacer"></div>
@@ -841,6 +901,124 @@ function cycleCam(){
 }
 const keys={left:false,right:false,brake:false,nitro:false,accel:false};
 let dragX=null;
+/* ===== botao horizontal =====
+   Tenta tela cheia + trava em paisagem (Android/Chrome). Onde o navegador
+   nao permite travar (ex.: iPhone), gira o jogo por CSS como reserva, para
+   o botao funcionar em qualquer aparelho. */
+let landscapeWanted=false;
+function refreshLandscapeLabels(){
+ document.querySelectorAll('[data-landscape]').forEach(b=>b.textContent=landscapeWanted?'🔄 Voltar em pé':'🔄 Horizontal');
+ const hud=$('landscapeBtn');
+ if(hud)hud.innerHTML=landscapeWanted?'🔄<small>EM PÉ</small>':'🔄<small>DEITAR</small>';
+}
+function syncLandscapeLayout(){
+ const portrait=innerHeight>innerWidth;
+ document.body.classList.toggle('force-landscape',landscapeWanted&&portrait);
+ document.body.classList.toggle('landscape-mode',landscapeWanted||!portrait);
+ refreshLandscapeLabels();
+ requestAnimationFrame(()=>{resize();setTimeout(resize,80);setTimeout(resize,320);});
+}
+async function toggleLandscape(){
+ audioInit();
+ landscapeWanted=!landscapeWanted;
+ if(landscapeWanted){
+  try{
+   if(!document.fullscreenElement&&document.documentElement.requestFullscreen)
+    await document.documentElement.requestFullscreen({navigationUI:'hide'});
+  }catch(e){}
+  try{
+   if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
+  }catch(e){/* sem trava: o giro por CSS abaixo resolve */}
+  showMsg('🔄 Jogo na horizontal',1.2);
+ }else{
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+  try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();}catch(e){}
+  showMsg('🔄 Jogo em pé',1.2);
+ }
+ syncLandscapeLayout();
+}
+addEventListener('resize',syncLandscapeLayout);
+addEventListener('orientationchange',()=>setTimeout(syncLandscapeLayout,60));
+document.addEventListener('fullscreenchange',()=>setTimeout(syncLandscapeLayout,60));
+
+/* ===== controle Bluetooth / USB (Gamepad API) ===== 
+   Mapeamento padrao (Xbox/PlayStation e genericos):
+   analogo esquerdo/setinhas dirigem, RT/R2 acelera, LT/L2 freia,
+   A/X(cruz) acelera, B/circulo freia, RB/R1 ou X/quadrado nitro,
+   Y/triangulo camera, Start/Options pausa. Gatilhos e analogo sao
+   proporcionais (0..1). O navegador so entrega o controle depois que
+   ele esta pareado no aparelho e um botao e apertado com o jogo aberto. */
+const pad={index:null,id:'',steer:0,accel:0,brake:0,nitro:false,prev:{}};
+function padDead(v,dz){dz=dz||0.14;const a=Math.abs(v||0);
+ return a<=dz?0:Math.sign(v)*Math.min(1,(a-dz)/(1-dz));}
+function inputAccel(){return Math.max(keys.accel?1:0,pad.accel)}
+function inputBrake(){return Math.max(keys.brake?1:0,pad.brake)}
+function inputNitro(){return keys.nitro||pad.nitro}
+function padStatus(txt){const el=$('padChip');if(el)el.textContent=txt;}
+function padShortId(id){return String(id||'controle').replace(/\s*\(.*\)\s*/g,'').slice(0,34)}
+function togglePause(){
+ if(mode==='race'||mode==='countdown'){
+  modeBeforePause=mode;mode='paused';
+  $('pauseSub').textContent=circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause');
+ }else if(mode==='paused'){mode=modeBeforePause;showPanel(null);audioInit();engineStart();}
+}
+function pollGamepad(){
+ if(!navigator.getGamepads)return;
+ let list=[];try{list=[...navigator.getGamepads()].filter(Boolean)}catch(e){return}
+ const gp=list.find(g=>g.index===pad.index)||list[0];
+ if(!gp){
+  if(pad.index!==null){pad.index=null;pad.id='';pad.steer=pad.accel=pad.brake=0;pad.nitro=false;pad.prev={};
+   padStatus('🎮 Controle desconectado — aperte um botão para reconectar');
+   if(mode==='race'||mode==='countdown')showMsg('🎮 Controle desconectado',1.6);}
+  return;
+ }
+ const btn=i=>gp.buttons&&gp.buttons[i]?gp.buttons[i]:{pressed:false,value:0};
+ const val=i=>(i===6||i===7)?(btn(i).value||0):Math.max(btn(i).value||0,btn(i).pressed?1:0); /* gatilho: so o valor analogico */
+ const down=i=>val(i)>0.5;
+ const edge=(name,i)=>{const d=down(i),was=!!pad.prev[name];pad.prev[name]=d;return d&&!was};
+ if(pad.index!==gp.index){
+  pad.index=gp.index;pad.id=gp.id||'';pad.prev={};
+  padStatus('🎮 Controle conectado: '+padShortId(pad.id));
+  if(mode==='race'||mode==='countdown'||mode==='paused')showMsg('🎮 Controle conectado!',1.6);
+  try{if(gp.vibrationActuator)gp.vibrationActuator.playEffect('dual-rumble',
+   {duration:160,strongMagnitude:0.45,weakMagnitude:0.25})}catch(e){}
+ }
+ const anyBtn=gp.buttons&&gp.buttons.some(b=>b.pressed);
+ if(anyBtn)audioInit();
+ const ax=gp.axes||[];
+ let steer=padDead(ax[0])+(down(15)?1:0)-(down(14)?1:0);
+ pad.steer=clamp(steer,-1,1);
+ pad.accel=clamp(Math.max(val(7),down(0)?1:0,down(12)?1:0),0,1); /* RT/R2, A/cruz, seta cima */
+ pad.brake=clamp(Math.max(val(6),down(1)?1:0,down(13)?1:0),0,1); /* LT/L2, B/circulo, seta baixo */
+ pad.nitro=down(5)||down(2);                                     /* RB/R1, X/quadrado */
+ if(edge('camera',3)||edge('camera2',4)||edge('camera3',8))cycleCam(); /* Y/triangulo, LB/L1, Back/Share */
+ if(edge('start',9)){                                            /* Start/Options */
+  if(mode==='home')startRace(sel);else togglePause();
+ }
+ if(edge('confirm',0)){                                          /* A/cruz nos menus */
+  if(mode==='home')startRace(sel);
+  else if(mode==='paused')togglePause();
+  else if(mode==='podium'&&podiumT>=1.5)showResult();
+  else if(mode==='result')$('btnNext').click();
+ }
+ if(edge('back',1)){                                             /* B/circulo volta */
+  if(mode==='circuits'||mode==='how')goHome();
+  else if(mode==='paused')goHome();
+ }
+ if(mode==='home'){
+  if(edge('pilotL',14))changePilot(-1);
+  if(edge('pilotR',15))changePilot(1);
+ }else{pad.prev.pilotL=down(14);pad.prev.pilotR=down(15);}
+}
+addEventListener('gamepadconnected',e=>{
+ pad.index=e.gamepad.index;pad.id=e.gamepad.id||'';pad.prev={};
+ padStatus('🎮 Controle conectado: '+padShortId(pad.id));
+ if(mode==='race'||mode==='countdown'||mode==='paused')showMsg('🎮 Controle conectado!',1.6);
+});
+addEventListener('gamepaddisconnected',e=>{
+ if(pad.index===e.gamepad.index){pad.index=null;pad.steer=pad.accel=pad.brake=0;pad.nitro=false;pad.prev={};}
+ padStatus('🎮 Controle desconectado — aperte um botão para reconectar');
+});
 
 function genEntities(c){return []} /* sem moedas nem obstaculos: pista limpa */
 /* ===== estilo Top Gear: camera atras do carro, pista com curvas =====
@@ -1759,7 +1937,7 @@ function drawScene(){
  buildCar(pF,{color:save.color,accent:pilot().accent,num:pilot().num,steer:steerVis,
   spin:wheelSpin,detail:true,shadowList,flames,
   mirrorTint:behind?mixC(rgb('#a9c6d8'),rgb(behind.color),0.55):null,
-  nitro:keys.nitro&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2,cockpit:cam===2});
+  nitro:inputNitro()&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2,cockpit:cam===2});
  opaqueEnd=vCount;
  buildTransparents(shadowList,flames);
  /* matrizes */
@@ -1975,7 +2153,7 @@ function engineUpdate(){
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
  const gear=clamp(Math.floor(ratio*7),0,6);
  const rpmFrac=(ratio*7)%1;
- const throttle=(keys.accel||(keys.nitro&&nitro>0))&&!keys.brake;
+ const throttle=(inputAccel()>0.04||(inputNitro()&&nitro>0))&&inputBrake()<=0.04;
  const revving=mode==='countdown'&&throttle;
  const freq=48+gear*9+rpmFrac*105+ratio*38+(revving?72:throttle?14:0);
  const t=AU.ctx.currentTime;
@@ -2179,7 +2357,7 @@ function updateHUD(){
  $('speed').textContent=Math.round(speed*2.90);
  $('nitroBar').style.width=(nitro*100)+'%';
  $('nitroPct').textContent=Math.round(nitro*100)+'%';
- const nh=$('nitroHud'),usingN=keys.nitro&&nitro>0&&mode==='race';
+ const nh=$('nitroHud'),usingN=inputNitro()&&nitro>0&&mode==='race';
  nh.classList.toggle('using',usingN);
  nh.classList.toggle('full',nitro>=0.995&&!usingN);
  nh.classList.toggle('empty',nitro<=0.01);
@@ -2252,8 +2430,9 @@ function update(dt){
  top*=1-curveLoad*0.6; /* curva fechada pede aliviar o pe */
  const lap2=dist>=circ.lap;
  if(lap2)top*=1.02; /* 2a volta: todo mundo mais rapido... */
- const usingNitro=keys.nitro&&nitro>0&&!finishing;
- const throttle=keys.accel||usingNitro; /* sem segurar o acelerador, o carro nao ganha velocidade */
+ const usingNitro=inputNitro()&&nitro>0&&!finishing;
+ const accelIn=inputAccel(),brakeIn=inputBrake();
+ const throttle=accelIn>0.04||usingNitro; /* sem segurar o acelerador, o carro nao ganha velocidade */
  if(usingNitro){top*=1.10;nitro=Math.max(0,nitro-dt*(pilot().bonus==='nitro'?0.21:0.30));nitroCd=0.7;
   const px=centerAt(dist)+playerX*roadHalfAt(playerY())*0.94;
   burst(px+(Math.random()-.5)*22,playerY()-8,'#38bdf8',2,90);}
@@ -2261,13 +2440,13 @@ function update(dt){
  else nitro=Math.min(1,nitro+dt*0.06);
  if(finishing){speed=Math.max(0,speed-24*dt);finishT+=dt;
   if(finishT>1.7){if(finalPos<=3)showPodium();else showResult();return}}
- else if(keys.brake)speed=Math.max(speed>16?16:0,speed-(pilot().bonus==='brake'?96:78)*dt);
- else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?52:pilot().bonus==='accel'?36:31)*dt);
+ else if(brakeIn>0.04)speed=Math.max(speed>16?16:0,speed-(pilot().bonus==='brake'?96:78)*(0.45+0.55*brakeIn)*dt);
+ else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?52:(pilot().bonus==='accel'?36:31)*(0.35+0.65*accelIn))*dt);
  else speed=Math.max(speed>16?16:0,speed-17*dt); /* soltou o acelerador: alivia o pe e perde velocidade aos poucos */
  dist+=speed*dt;
 
  /* direcao */
- let steer=(keys.right?1:0)-(keys.left?1:0);
+ let steer=clamp((keys.right?1:0)-(keys.left?1:0)+pad.steer,-1,1);
  if(dragX!==null)steer=clamp((dragX-playerX)*3.2,-1.4,1.4);
  if(oilT>0){oilT-=dt;steer=-steer*0.8;playerX+=Math.sin(demoT*22)*dt*0.55}
  const steerPower=2.4*(0.55+clamp(speed/circ.maxSpeed,0,1)*0.65);
@@ -2381,6 +2560,7 @@ let lastT=performance.now();
 function loop(now){
  const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
  frameCount++;
+ pollGamepad();
  if(!(freezeShot&&frameCount>28))update(dt);
  drawScene();
  requestAnimationFrame(loop);
@@ -2419,14 +2599,14 @@ $('btnPlay').onclick=()=>{audioInit();startRace(sel)};
    era por isso que a camera so trocava uma vez. pointerdown dispara sempre. */
 $('camBtn').addEventListener('pointerdown',e=>{e.preventDefault();cycleCam()});
 $('btnCamera').onclick=()=>cycleCam();
+document.querySelectorAll('[data-landscape]').forEach(b=>b.onclick=()=>toggleLandscape());
+$('landscapeBtn').addEventListener('pointerdown',e=>{e.preventDefault();toggleLandscape()});
 $('btnCircuits').onclick=()=>{audioInit();buildCircuits();showPanel('circuits')};
 $('btnHow').onclick=()=>{audioInit();showPanel('how')};
 $('btnSound').onclick=()=>{save.sound=!save.sound;persist();audioInit();
  if(AU.master)AU.master.gain.value=save.sound?1:0;refreshHome()};
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{audioInit();goHome()});
-$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();
- if(mode==='race'||mode==='countdown'){
- modeBeforePause=mode;mode='paused';$('pauseSub').textContent=circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause')}});
+$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();togglePause()});
 $('btnResume').onclick=()=>{mode=modeBeforePause;showPanel(null);audioInit();engineStart()};
 $('btnRestart').onclick=()=>startRace(sel);
 $('btnQuit').onclick=()=>goHome();
@@ -2447,12 +2627,15 @@ function bindBtn(id,key){
 bindBtn('btnLeft','left');bindBtn('btnRight','right');
 bindBtn('btnBrake','brake');bindBtn('btnNitro','nitro');bindBtn('btnAccel','accel');
 
-cv.addEventListener('pointerdown',e=>{audioInit();
- if(mode==='race'){const r=cv.getBoundingClientRect();
-  dragX=clamp(((e.clientX-r.left)-centerAt(dist))/(roadHalfAt(playerY())*0.94),-1,1);}});
-cv.addEventListener('pointermove',e=>{if(dragX!==null&&mode==='race'){
+function canvasLocalX(e){
  const r=cv.getBoundingClientRect();
- dragX=clamp(((e.clientX-r.left)-centerAt(dist))/(roadHalfAt(playerY())*0.94),-1,1);}});
+ /* com o giro forcado de 90 graus, o eixo horizontal do jogo e o vertical da tela */
+ return document.body.classList.contains('force-landscape')?(e.clientY-r.top):(e.clientX-r.left);
+}
+cv.addEventListener('pointerdown',e=>{audioInit();
+ if(mode==='race')dragX=clamp((canvasLocalX(e)-centerAt(dist))/(roadHalfAt(playerY())*0.94),-1,1);});
+cv.addEventListener('pointermove',e=>{if(dragX!==null&&mode==='race')
+ dragX=clamp((canvasLocalX(e)-centerAt(dist))/(roadHalfAt(playerY())*0.94),-1,1);});
 for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>dragX=null);
 
 const KEYMAP={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',
@@ -2462,7 +2645,7 @@ addEventListener('keyup',e=>{const k=KEYMAP[e.key];if(k)keys[k]=false});
 document.addEventListener('pointerdown',audioInit,{once:true});
 
 /* inicio */
-glInit();resize();entities=genEntities(circ);refreshHome();showPanel('home');
+glInit();resize();syncLandscapeLayout();entities=genEntities(circ);refreshHome();showPanel('home');
 requestAnimationFrame(loop);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* atalhos de teste visual: ?shot=grid|race|finish|podium|result|result4|circuits */
