@@ -466,16 +466,17 @@ body.landscape-mode .pos1 .pDriver{transform:scale(.80)}
 @keyframes pitBlink{50%{opacity:.35}}
 #pitBtn{position:absolute;left:50%;bottom:238px;transform:translateX(-50%);pointer-events:auto;display:none;background:#facc15;color:#111827;border:3px solid #fff;box-shadow:0 0 0 3px #991b1b,0 8px 18px #000a;padding:12px 18px;font-family:inherit;font-size:17px;font-weight:950;cursor:pointer;touch-action:none}
 #pitBtn.on{display:block;animation:pitBlink .7s steps(2) infinite}
-#pitOverlay{position:absolute;inset:auto 12px 190px;display:none;background:#000e;border:3px solid #facc15;box-shadow:0 0 0 3px #991b1b;padding:14px;text-align:center;z-index:7}
+#pitOverlay{position:absolute;inset:122px 12px auto;display:none;background:#000c;border:3px solid #facc15;box-shadow:0 0 0 3px #991b1b;padding:7px 12px 9px;text-align:center;z-index:7;pointer-events:none}
 #pitOverlay.on{display:block}
-#pitOverlay h3{margin:0 0 6px;font-size:24px;letter-spacing:.08em;color:#fde047}
-#pitCrew{font-size:38px;letter-spacing:8px;animation:crewBob .28s steps(2) infinite}
+#pitOverlay h3{margin:0;font-size:19px;letter-spacing:.08em;color:#fde047;display:inline}
+#pitCrew{display:none}
+#pitText{display:inline;margin-left:10px;font-weight:900;color:#fff}
 @keyframes crewBob{50%{transform:translateY(-5px)}}
-#pitBarWrap{height:16px;background:#334155;border:2px solid #fff;margin-top:10px}
+#pitBarWrap{height:11px;background:#334155;border:2px solid #fff;margin-top:10px}
 #pitBar{height:100%;width:0;background:repeating-linear-gradient(90deg,#22c55e 0 14px,#facc15 14px 28px)}
 body.landscape-mode #snesDash{bottom:118px;min-width:min(70vw,520px)}
 body.landscape-mode #pitBtn{bottom:178px}
-body.landscape-mode #pitOverlay{bottom:130px}
+body.landscape-mode #pitOverlay{inset:104px 12px auto}
 @media(max-width:430px){#snesDash{bottom:190px}#pitBtn{bottom:252px}#snesDash b{font-size:15px}}
 </style>
 </head>
@@ -689,12 +690,12 @@ body.landscape-mode #pitOverlay{bottom:130px}
     <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — a <b>barra de nitro</b> na barra superior da tela esvazia enquanto você usa e <b>enche sozinha</b> depois; guarde para as retas de ultrapassagem e saídas de curva.</p>
     <p>🏁 <b>Grid de largada com 10 carros:</b> você larga em <b>P10</b> e precisa ultrapassar os 9 rivais. Sua posição aparece na tela o tempo todo.</p>
     <p>🔁 Cada corrida tem <b>5 voltas</b>, no estilo dos clássicos de Super Nintendo. Os rivais apertam o ritmo volta a volta — guarde nitro para o final!</p>
-    <p>🛞 <b>Pit stop:</b> pneus e combustível gastam durante a corrida. Nas voltas <b>2, 3 e 4</b>, perto da largada/chegada aparece o botão amarelo <b>ENTRAR NO BOX</b> (tecla <b>P</b> ou <b>LB/L1</b> no controle): a equipe troca os pneus e abastece, mas você perde alguns segundos e posições. Os rivais também param. Sem parar, o carro fica lento no fim!</p>
+    <p>🛞 <b>Pit stop:</b> pneus e combustível gastam durante a corrida. Nas voltas <b>2, 3 e 4</b>, perto da largada/chegada aparece o botão amarelo <b>ENTRAR NO BOX</b> (tecla <b>P</b> ou <b>LB/L1</b> no controle): o carro <b>entra no pit lane, para no box e a equipe troca os 4 pneus</b> (macacos levantando, pistola pneumática, placa verde para sair), mas você perde alguns segundos e posições. Os rivais também param. Sem parar, o carro fica lento no fim!</p>
     <p>🏎️ <b>Sem obstáculos na pista</b> — a disputa é só com os rivais. Encostar em outro carro tira velocidade e empurra os dois para o lado, então ultrapasse com espaço!</p>
     <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país — incluindo <b>curvas fechadas</b> e <b>sequências em S</b> (esquerda-direita sem respiro), em lugares diferentes em cada circuito. A curva empurra o carro para fora — segure a direção para dentro, <b>freie antes das fechadas</b>, vire rápido para o outro lado no S e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
-    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (olho do piloto, volante que gira no terço de baixo da tela, mãos, painel com marcha e velocidade, bico e pneus dianteiros na frente e <b>retrovisores</b> nas bordas mostrando quem vem atrás, como nos jogos de celular). A escolha fica salva.</p>
+    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b> (bem perto, colada na asa traseira), <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (olho do piloto, volante que gira no terço de baixo da tela, mãos, painel com marcha e velocidade, bico e pneus dianteiros na frente e <b>retrovisores</b> nas bordas mostrando quem vem atrás, como nos jogos de celular). A escolha fica salva.</p>
     <p>🔄 <b>Horizontal:</b> toque em <b>Horizontal</b> na tela inicial (ou no botão <b>🔄 DEITAR</b> durante a corrida) para o jogo ficar deitado, em tela cheia quando o aparelho permitir. Toque de novo para voltar em pé.</p>
     <p>⌨️ No computador: setas ou A/D dirigem, <b>↑ ou W acelera</b>, ↓ freia, Espaço usa o nitro, C troca a câmera.</p>
     <p>🎮 <b>Controle Bluetooth (PC ou celular):</b> primeiro pareie o controle nas configurações de Bluetooth do aparelho, abra o jogo e <b>aperte qualquer botão</b> para ele ser reconhecido. <b>Analógico esquerdo ou setinhas</b> dirigem (o analógico é proporcional: virar pouco vira pouco); <b>RT/R2</b> acelera e <b>LT/L2</b> freia, também proporcionais à força do gatilho; <b>A/✕</b> também acelera e <b>B/○</b> também freia; <b>RB/R1</b> ou <b>X/□</b> usa o nitro; <b>Y/△</b> troca a câmera; <b>Start/Options</b> pausa e continua. Na tela inicial, <b>A/✕</b> começa a corrida e as setinhas trocam o piloto.</p>
@@ -901,6 +902,14 @@ let circ=CIRCUITS[sel];
 let dist=0,speed=0,playerX=0,steerVis=0,raceTime=0,damage=0,nitro=1,nitroCd=0;
 let entities=[],rivals=[],particles=[],confetti=[],shake=0,invuln=0,oilT=0,countT=0,finishT=0,msgT=0,lastBeep=9;
 let racePos=10,finalPos=10,posMsgCd=0,lapShown=1,tyre=100,fuel=100,pitDone=false,pitT=0,pitCount=0,podiumT=0,podiumStart=0,podiumStandings=[];
+const PIT_TOTAL=8.4;let pitStartX=0,pitSoundStage=0;
+function pitElapsed(){return pitT>0?clamp(PIT_TOTAL-pitT,0,PIT_TOTAL):0}
+function pitSmooth(a,b,x){const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
+function pitAnim(){const e=pitElapsed();
+ return{e,lift:0.17*(pitSmooth(2.5,3.0,e)-pitSmooth(5.9,6.3,e)),
+  remove:pitSmooth(3.0,3.9,e),install:pitSmooth(4.0,5.0,e),
+  crewIn:pitSmooth(1.5,2.5,e)*(1-pitSmooth(6.3,7.1,e)),
+  gun:(e>3.0&&e<3.9)||(e>5.0&&e<5.8),fuel:e>3.2&&e<5.8,green:e>=6.3};}
 const RIVAL_DEFS=[
  {n:'Vetor',num:4,color:'#1c3f7c',accent:'#c96a2c',pace:1.005},
  {n:'Rossi',num:16,color:'#a31621',accent:'#d9b23a',pace:0.992},
@@ -1418,6 +1427,14 @@ function buildTrack(){
   strip(d0,d1,-3.6,-1.7,0.012,rub,4);strip(d0,d1,1.7,3.6,0.012,rub,4);
   strip(d0,d1,-ROAD_HALF+0.12,-ROAD_HALF+0.34,0.016,white,0);
   strip(d0,d1,ROAD_HALF-0.34,ROAD_HALF-0.12,0.016,white,0);
+  /* pit lane: faixa de boxes a direita perto da largada/chegada */
+  const pu=((d0%circ.lap)+circ.lap)%circ.lap;
+  if(pu>circ.lap-760||pu<460){
+   strip(d0,d1,8.15,11.05,0.012,mulC(asp,0.78),4);
+   strip(d0,d1,8.28,8.48,0.03,white,0);
+   strip(d0,d1,10.72,10.92,0.03,rgb('#facc15'),0);
+   if(Math.floor(d0/18)%2===0)strip(d0,d1,9.35,10.55,0.028,acc,0); /* marca do box */
+  }
   if(Math.floor(d0/12)%2===0)strip(d0,d1,-0.10,0.10,0.016,mulC(white,0.82),0);
  }
  /* linhas de largada/chegada e de volta (quadriculadas) */
@@ -1736,8 +1753,8 @@ function drawNumber(F,num,cx,cy,cz,w,h,col,mat){
  [...s].forEach((ch,i)=>{const on=SEG7[+ch]||SEG7[0];
   const parts=digit3d(F,cx-total/2+w*0.625+i*w*1.25,cy,cz,w,h,col,mat);
   parts.forEach((p,j)=>{if(on[j])box(F,p[0],p[1],p[2],Math.max(p[3],0.035),Math.max(p[4],0.035),0.03,col,mat);});});}
-function buildWheel(F,x,z,r,w,spin,steer,detail,accent){
- const WF=subFrame(subFrame(F,x,r,z,'y',steer||0),0,0,0,'x',spin);
+function buildWheel(F,x,z,r,w,spin,steer,detail,accent,yOff){
+ const WF=subFrame(subFrame(F,x,r+(yOff||0),z,'y',steer||0),0,0,0,'x',spin);
  const tire=rgb('#15161a'),side=rgb('#1d1f24');
  const seg=detail?18:10;
  /* pneu: cilindro ao longo de x */
@@ -1855,11 +1872,19 @@ function buildCar(F,opt){
   beam(F,[s*0.36,0.40,1.25],[s*0.80,0.32,1.80],0.034,carbon,7,6);
   box(F,s*0.66,0.40,-1.80,0.20,0.42,0.55,carbon,7);
   box(F,s*0.68,0.42,1.80,0.20,0.44,0.58,carbon,7);}
- /* rodas */
- buildWheel(F,-0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
- buildWheel(F, 0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
- if(!opt.cockpit){buildWheel(F,-0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
- buildWheel(F, 0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);}
+ /* rodas (no pit stop: pneu gasto sai, pneu novo entra) */
+ const wheelAt=(x,z,r,w,st)=>{
+  if(!opt.pit){buildWheel(F,x,z,r,w,opt.spin,st,detail,acc);return;}
+  const sgn=x>=0?1:-1,rm=opt.pit.remove,ins=opt.pit.install;
+  if(ins<1){ /* pneu gasto sendo retirado e levado para o lado */
+   const away=ins*0.55;
+   buildWheel(F,x+sgn*(rm*0.95+away),z+away*1.4,r,w,opt.spin+rm*2.2,st*(1-rm),detail,acc,-opt.pit.lift*rm);}
+  if(ins>0){ /* pneu novo rolando ate o cubo */
+   buildWheel(F,x+sgn*(1-ins)*1.25,z,r,w,opt.spin+(1-ins)*2.6,st*ins,detail,acc,-opt.pit.lift*(1-ins));}
+ };
+ wheelAt(-0.84,-1.80,0.365,0.44,-steer*0.52);
+ wheelAt( 0.84,-1.80,0.365,0.44,-steer*0.52);
+ if(!opt.cockpit){wheelAt(-0.86,1.80,0.375,0.47,0);wheelAt(0.86,1.80,0.375,0.47,0);}
  /* asa traseira (fora da vista do cockpit) */
  if(!opt.cockpit){
  box(F,0,0.62,2.42,1.06,0.05,0.30,carbon,7);
@@ -1923,6 +1948,66 @@ function buildTransparents(shadowList,flames){
    cone(F,-s*1.2,0.2,0,4.6,7.6,rgb('#ffe9b0'),3,12,0.055);}
 }
 
+/* ---------- equipe do pit stop em 3D ---------- */
+function buildCrewMember(F,x,z,face,kneel,bob,suit,helmet,armReach){
+ const y=bob;
+ const hipY=kneel?0.52:0.86,shY=kneel?1.02:1.38;
+ /* pernas */
+ if(kneel){beam(F,[x,hipY,z],[x+face*0.34,0.10,z-0.16],0.085,suit,0,6);
+  beam(F,[x,hipY,z],[x-face*0.10,0.34,z+0.24],0.085,suit,0,6);
+  beam(F,[x-face*0.10,0.34,z+0.24],[x-face*0.10,0.06,z+0.30],0.075,suit,0,6);}
+ else{const sw=Math.sin(demoT*13+x*4+z)*0.20;
+  beam(F,[x,hipY,z],[x+sw*0.4,0.05,z-0.22+sw],0.085,suit,0,6);
+  beam(F,[x,hipY,z],[x-sw*0.4,0.05,z+0.22-sw],0.085,suit,0,6);}
+ /* tronco e capacete */
+ box(F,x,(hipY+shY)/2+y,z,0.40,shY-hipY+0.22,0.30,suit,1);
+ ellipsoid(F,x,shY+0.24+y,z,0.17,0.18,0.17,helmet,1,12,9);
+ box(F,x+face*0.13,shY+0.24+y,z,0.12,0.09,0.24,rgb('#10161f'),2); /* viseira */
+ /* bracos: alcancando a roda ou correndo */
+ if(armReach){const vib=pitAnim().gun?(Math.random()-0.5)*0.05:0;
+  beam(F,[x,shY+y,z-0.14],[x+face*0.62,0.48+vib,z-0.10],0.065,suit,0,6);
+  beam(F,[x,shY+y,z+0.14],[x+face*0.58,0.40-vib,z+0.12],0.065,suit,0,6);}
+ else{const sw=Math.sin(demoT*13+x*4+z)*0.30;
+  beam(F,[x,shY+y,z-0.20],[x+sw,shY-0.42+y,z-0.28],0.065,suit,0,6);
+  beam(F,[x,shY+y,z+0.20],[x-sw,shY-0.42+y,z+0.28],0.065,suit,0,6);}
+}
+function buildPitScene(F){
+ const pa=pitAnim(),e=pa.e;if(e<1.2)return;
+ const suit=rgb(save.color),helmet=rgb(pilot().accent),dark=rgb('#171a20');
+ const run=pa.crewIn,bob=run<1&&e<6.3?Math.abs(Math.sin(demoT*13))*0.07:0;
+ const kneel=e>2.5&&e<6.3;
+ /* garagem/boxes ao fundo (direita, atras do muro) */
+ box(F,4.9,2.3,0,2.6,4.6,30,rgb('#232936'),0);
+ box(F,3.55,3.9,0,0.25,1.0,30,rgb(circ.visual.accent),1);
+ for(let i=-2;i<=2;i++)box(F,3.58,1.55,i*5.6,0.18,3.1,4.2,rgb('#0d1119'),0);
+ /* 4 duplas de roda: um com a pistola, outro segurando o pneu */
+ for(const sgn of[-1,1])for(const wz of[-1.80,1.80]){
+  const wx=sgn*(2.45-0.87*run),face=-sgn;
+  buildCrewMember(F,wx,wz-0.42,face,kneel,bob,suit,helmet,kneel);
+  buildCrewMember(F,sgn*(2.50-0.60*run),wz+0.55,face,kneel,bob*0.7,suit,helmet,kneel);
+  if(pa.gun){ /* pistola pneumatica na porca da roda */
+   box(F,sgn*1.18,0.46,wz,0.34,0.16,0.18,dark,2);
+   tube(F,[[sgn*1.30,0.42,wz],[sgn*1.75,0.16,wz+0.5],[sgn*2.35,0.10,wz+1.1]],0.035,rgb('#c22730'),0,6);}
+ }
+ /* macacos dianteiro e traseiro */
+ for(const jz of[-3.35,3.25]){
+  const jx=(jz<0?-1:1)*0.0;
+  beam(F,[jx,0.10,jz],[0,0.34+pa.lift,jz+(jz<0?0.55:-0.55)],0.07,rgb('#facc15'),2,7);
+  box(F,jx,0.16,jz,0.55,0.22,0.70,dark,2);
+  buildCrewMember(F,jx+1.15*run+ (1-run)*2.2,jz, -1,false,bob,suit,helmet,e>2.3&&e<6.5);
+ }
+ /* homem da placa (lollipop): vermelho = freio, verde = vai */
+ const signX=-2.15*run-(1-run)*1.2;
+ buildCrewMember(F,signX,-3.1,1,false,bob,suit,helmet,false);
+ beam(F,[signX+0.25,0.9,-3.1],[signX+0.25,2.35,-3.1],0.035,dark,2,6);
+ box(F,signX+0.25,2.62,-3.1,0.72,0.55,0.07,pa.green?rgb('#22c55e'):rgb('#dc2626'),3);
+ /* mangueira de combustivel */
+ if(pa.fuel)tube(F,[[2.45,1.15,1.15],[1.85,0.72,1.05],[1.15,0.52,0.95],[0.72,0.66,0.90]],0.075,rgb('#111318'),0,8);
+ /* cones marcando o box */
+ for(const cz of[-4.4,4.4])for(const cx of[-1.9,1.9])
+  cone(F,cx,0,cz,0.22,0.55,rgb('#f97316'),0,10);
+}
+
 /* ---------- cena e cameras ---------- */
 function demoCars(){
  /* carros da demonstracao atras do menu / resultado */
@@ -1945,14 +2030,18 @@ function drawScene(){
  const cam=effCam();
  let camLocal,lookLocal,fov;
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
- if(mode==='countdown'){camLocal=[0,7.4,21];lookLocal=[0,0.6,-40];fov=1.12;}
+ if(pitT>0){ /* camera do box: entra atras, gira p/ ver a troca de pneus, volta na saida */
+  const pe=pitElapsed(),side=pitSmooth(1.4,2.4,pe)*(1-pitSmooth(6.9,8.0,pe));
+  camLocal=[-5.3*side,2.05+1.25*side,6.6+3.0*side];
+  lookLocal=[0,0.72,-0.4*side];fov=1.04;}
+ else if(mode==='countdown'){camLocal=[0,5.4,15.5];lookLocal=[0,0.6,-34];fov=1.08;}
  else if(cam===1){camLocal=[0,1.50,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=1.18+ratio*0.34;}
  else if(cam===2){const asp0=cv.width/Math.max(1,cv.height);
   camLocal=[0,1.32,0.78];lookLocal=[steerVis*1.1,0.42,-30];
   fov=(asp0<0.7?1.22:asp0<1.1?1.10:0.98)+ratio*0.30;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
- else{const back=(mode==='finishing'?11.5:8.6)+ratio*3.4,hh=(mode==='finishing'?4.0:2.45)-ratio*0.35;
+ else{const back=(mode==='finishing'?8.4:6.35)+ratio*1.75,hh=(mode==='finishing'?3.3:2.02)-ratio*0.22;
   camLocal=[(camX-playerX)*ROAD_HALF*0.55,hh,back];
-  lookLocal=[steerVis*1.4,0.95,-24];fov=1.02+ratio*0.46;}
+  lookLocal=[steerVis*1.4,0.88,-24];fov=1.00+ratio*0.44;}
  const vib=(mode==='race'?Math.max(0,ratio-0.45)*0.10:0),shF=cam===2?0.35:1,shX=(Math.random()-0.5)*(shake*0.35+vib)*shF,shY=(Math.random()-0.5)*(shake*0.25+vib*0.7)*shF;
  const camPos=fp(pF,camLocal[0]+shX,camLocal[1]+shY,camLocal[2]);
  const lookPos=fp(pF,lookLocal[0],lookLocal[1],lookLocal[2]);
@@ -1971,10 +2060,14 @@ function drawScene(){
  }
  /* carro do jogador (na camera capo/cockpit ele aparece por dentro) */
  const behind=carList.filter(r=>r.d<dist-4&&r.d>dist-48).sort((a,b)=>b.d-a.d)[0];
- buildCar(pF,{color:save.color,accent:pilot().accent,num:pilot().num,steer:steerVis,
-  spin:wheelSpin,detail:true,shadowList,flames,
+ const pa=pitT>0?pitAnim():null;
+ const carF=pa?{o:fp(pF,0,pa.lift,0),r:pF.r,u:pF.u,b:pF.b}:pF;
+ buildCar(carF,{color:save.color,accent:pilot().accent,num:pilot().num,steer:steerVis,
+  spin:pitT>0&&pitElapsed()>2.5&&pitElapsed()<7.1?wheelSpin*0+2.2:wheelSpin,detail:true,shadowList,flames,pit:pa,
   mirrorTint:behind?mixC(rgb('#a9c6d8'),rgb(behind.color),0.55):null,
-  nitro:inputNitro()&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2,cockpit:cam===2});
+  nitro:inputNitro()&&nitro>0&&(mode==='race')&&pitT<=0,isPlayer:true,
+  hideDriver:cam===2&&pitT<=0,cockpit:cam===2&&pitT<=0});
+ if(pa)buildPitScene(pF);
  opaqueEnd=vCount;
  buildTransparents(shadowList,flames);
  /* matrizes */
@@ -2106,7 +2199,10 @@ function audioInit(){
  try{
   AU.ctx=new(window.AudioContext||window.webkitAudioContext)();
   AU.master=AU.ctx.createGain();AU.master.gain.value=save.sound?1:0;
-  AU.master.connect(AU.ctx.destination);
+  const comp=AU.ctx.createDynamicsCompressor();
+  comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=7;
+  comp.attack.value=0.004;comp.release.value=0.16;
+  AU.master.connect(comp);comp.connect(AU.ctx.destination);
   startMusic();
  }catch(e){}
 }
@@ -2163,49 +2259,84 @@ function startMusic(){
   AU.step++;
  },225); /* ~133 BPM */
 }
-/* motor suave: grave, baixo e sem o agudo irritante — sobe de giro com a
-   velocidade, responde ao acelerador e fica quietinho ao aliviar o pe */
+/* motor de Formula 1: grito agudo de alta rotacao — harmonicos em dente
+   de serra com ressonancia, assobio do turbo, corte na troca de marcha,
+   aceleradas na largada e limitador de box (pit limiter) no pit lane */
 function engineStart(){
  if(!AU.ctx||AU.eng)return;
  const c=AU.ctx;
- AU.engFilter=c.createBiquadFilter();AU.engFilter.type='lowpass';AU.engFilter.frequency.value=520;AU.engFilter.Q.value=0.6;
+ AU.engFilter=c.createBiquadFilter();AU.engFilter.type='lowpass';
+ AU.engFilter.frequency.value=2400;AU.engFilter.Q.value=1.6;
+ AU.engPeak=c.createBiquadFilter();AU.engPeak.type='peaking';
+ AU.engPeak.frequency.value=1600;AU.engPeak.Q.value=2.4;AU.engPeak.gain.value=7;
  AU.engGain=c.createGain();AU.engGain.gain.value=0;
- const o1=c.createOscillator();o1.type='triangle';o1.frequency.value=52;
- const o2=c.createOscillator();o2.type='sine';o2.frequency.value=104;
- const g2=c.createGain();g2.gain.value=0.20;
- o1.connect(AU.engFilter);o2.connect(g2);g2.connect(AU.engFilter);
- AU.engFilter.connect(AU.engGain);AU.engGain.connect(AU.master);
- /* sopro bem baixinho do escapamento (grave, sem chiado) */
+ AU.engFilter.connect(AU.engPeak);AU.engPeak.connect(AU.engGain);
+ AU.engGain.connect(AU.master);
+ const mk=(type,freq,gain)=>{const o=c.createOscillator();o.type=type;
+  o.frequency.value=freq;const g=c.createGain();g.gain.value=gain;
+  o.connect(g);g.connect(AU.engFilter);o.start();return o;};
+ const o1=mk('sawtooth',220,0.46);       /* fundamental */
+ const o2=mk('sawtooth',221.5,0.30);     /* desafinado: aspereza */
+ const oSub=mk('square',110,0.20);       /* corpo grave */
+ const oH2=mk('sawtooth',440,0.20);      /* 2o harmonico */
+ const oH3=mk('triangle',660,0.09);      /* 3o harmonico */
+ /* assobio do turbo */
+ const whistle=c.createOscillator();whistle.type='sine';whistle.frequency.value=3200;
+ AU.whistleGain=c.createGain();AU.whistleGain.gain.value=0;
+ whistle.connect(AU.whistleGain);AU.whistleGain.connect(AU.master);whistle.start();
+ /* sopro do escapamento */
  const len=c.sampleRate*1,buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);
- let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.04*w)/1.04;ch[i]=last*3.2;}
+ let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.10*w)/1.10;ch[i]=last*2.6;}
  const ns=c.createBufferSource();ns.buffer=buf;ns.loop=true;
- const nf=c.createBiquadFilter();nf.type='lowpass';nf.frequency.value=420;nf.Q.value=0.5;
- AU.noiseGain=c.createGain();AU.noiseGain.gain.value=0;
- ns.connect(nf);nf.connect(AU.noiseGain);AU.noiseGain.connect(AU.master);
- o1.start();o2.start();ns.start();
- AU.eng={o1,o2,ns};
+ const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=0.7;
+ AU.noiseFilter=nf;AU.noiseGain=c.createGain();AU.noiseGain.gain.value=0;
+ ns.connect(nf);nf.connect(AU.noiseGain);AU.noiseGain.connect(AU.master);ns.start();
+ AU.eng={o1,o2,oSub,oH2,oH3,whistle,ns,lastGear:0,shiftAt:0};
 }
 function engineUpdate(){
  if(!AU.ctx||!AU.eng)return;
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
- const gear=clamp(Math.floor(ratio*7),0,6);
- const rpmFrac=(ratio*7)%1;
+ const overall=clamp(ratio/1.10,0,1);
+ const gear=clamp(Math.floor(overall*7),0,6);
+ const rpmFrac=gear>=6?clamp(0.45+(overall-6/7)*3.4,0.45,1):(overall*7)%1;
  const throttle=(inputAccel()>0.04||(inputNitro()&&nitro>0))&&inputBrake()<=0.04;
- const revving=mode==='countdown'&&throttle;
- const freq=48+gear*9+rpmFrac*105+ratio*38+(revving?72:throttle?14:0);
  const t=AU.ctx.currentTime;
- AU.eng.o1.frequency.setTargetAtTime(freq,t,0.07);
- AU.eng.o2.frequency.setTargetAtTime(freq*2,t,0.07);
- AU.engFilter.frequency.setTargetAtTime(430+ratio*1050+(throttle?220:0),t,0.12);
- const base=(mode==='race'||mode==='countdown'||mode==='finishing')?(0.032+ratio*0.058+(revving?0.020:0)):0;
- const vol=base*(throttle?1:0.62);
- AU.engGain.gain.setTargetAtTime(save.sound?vol:0,t,0.12);
- AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.20:0,t,0.12);
+ /* giro alvo conforme a situacao */
+ let rpm;
+ if(mode==='countdown')rpm=throttle?0.62+0.34*Math.abs(Math.sin(demoT*2.6)):0.16;
+ else if(pitT>0){const pe=pitElapsed();
+  rpm=pe<2.5?0.42:pe<6.3?0.15+0.05*Math.sin(demoT*9):pe<7.1?0.35+0.55*((pe-6.3)/0.8):0.55+0.4*clamp(speed/45,0,1);}
+ else rpm=0.22+0.78*rpmFrac*(throttle?1:0.82);
+ if(gear!==AU.eng.lastGear&&(mode==='race')){AU.eng.shiftAt=t;AU.eng.lastGear=gear;}
+ const shiftAge=t-AU.eng.shiftAt;
+ const shiftDip=(mode==='race'&&shiftAge<0.10)?0.45+shiftAge*5.5:1; /* corte da troca */
+ const freq=(165+rpm*690+gear*14)*(shiftDip<1?0.86+shiftAge*1.4:1);
+ const tc=0.045;
+ AU.eng.o1.frequency.setTargetAtTime(freq,t,tc);
+ AU.eng.o2.frequency.setTargetAtTime(freq*1.006,t,tc);
+ AU.eng.oSub.frequency.setTargetAtTime(freq*0.5,t,tc);
+ AU.eng.oH2.frequency.setTargetAtTime(freq*2.003,t,tc);
+ AU.eng.oH3.frequency.setTargetAtTime(freq*3.01,t,tc);
+ AU.eng.whistle.frequency.setTargetAtTime(2400+rpm*4300,t,0.09);
+ AU.engFilter.frequency.setTargetAtTime(1500+rpm*4300+(throttle?700:0),t,0.08);
+ AU.engPeak.frequency.setTargetAtTime(freq*2.4,t,0.06);
+ AU.noiseFilter.frequency.setTargetAtTime(800+rpm*2600,t,0.1);
+ const racing=(mode==='race'||mode==='countdown'||mode==='finishing');
+ let vol=racing?(0.040+rpm*0.085):0;
+ if(mode==='race'&&pitT<=0&&!throttle)vol*=0.58;      /* aliviou o pe */
+ if(pitT>0&&pitElapsed()<2.5&&speed>18)vol*=Math.sin(t*46)>0?1:0.42; /* pit limiter */
+ vol*=shiftDip;
+ AU.engGain.gain.setTargetAtTime(save.sound?vol:0,t,0.05);
+ AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.34:0,t,0.07);
+ AU.whistleGain.gain.setTargetAtTime(save.sound&&racing?(throttle||pitT>0?0.006+rpm*0.016:0.003):0,t,0.1);
  $('gear').textContent=gear+1;
 }
 function engineStop(){
  if(!AU.eng)return;const e=AU.eng;AU.eng=null;
- try{e.o1.stop();e.o2.stop();e.ns.stop()}catch(err){}
+ try{e.o1.stop();e.o2.stop();e.oSub.stop();e.oH2.stop();e.oH3.stop();e.whistle.stop();e.ns.stop()}catch(err){}
+}
+function pitGun(){ /* pistola pneumatica das rodas */
+ for(let i=0;i<6;i++){noiseBurst(0.045,0.13,3400,i*0.065);tone(1750+Math.random()*500,0.04,'square',0.028,i*0.065);}
 }
 function fanfare(){ /* fanfarra curta da bandeirada */
  const seq=[[523,0],[523,.16],[523,.32],[659,.48],[784,.72],[659,.96],[784,1.12],[1047,1.36],[784,1.72],[1047,1.9]];
@@ -2388,10 +2519,17 @@ function crash(e){
 function curLap(){return clamp(Math.floor(dist/circ.lap)+1,1,5)}
 function pitWindow(){const u=((dist%circ.lap)+circ.lap)%circ.lap,lap=curLap();
  return mode==='race'&&pitT<=0&&lap>=2&&lap<=4&&(u>circ.lap-620||u<180)}
-function enterPit(){if(!pitWindow())return;pitT=6.2;pitCount++;pitDone=true;invuln=7;playerX=0.78;
+function enterPit(){if(!pitWindow())return;pitT=PIT_TOTAL;pitCount++;pitDone=true;
+ invuln=PIT_TOTAL+1.2;pitStartX=playerX;pitSoundStage=0;
  $('pitOverlay').classList.add('on');$('pitBtn').classList.remove('on');
- showMsg('🛞 PIT STOP! Equipe trabalhando…',2);tone(520,.18,'square',.08);tone(780,.18,'square',.08,.16);
+ $('pitText').textContent='Entrando no pit lane…';
+ showMsg('🛞 PIT STOP! Entrando no box…',1.8);tone(520,.18,'square',.08);tone(780,.18,'square',.08,.16);
  if(navigator.vibrate)navigator.vibrate([60,40,60]);}
+function pitStageText(e){
+ return e<1.7?'Entrando no pit lane…':e<2.5?'Parando no box…':
+  e<3.0?'Macacos levantando o carro!':e<3.9?'Tirando os pneus gastos…':
+  e<5.0?'Colocando pneus novos…':e<5.9?'Apertando as porcas e abastecendo…':
+  e<6.3?'Carro no chão…':e<7.1?'Placa verde a caminho…':'🟢 VERDE! Saindo do box!';}
 function updateHUD(){
  $('raceTime').textContent=fmt(raceTime);
  const lapTxt=circ.flag+' '+circ.pais+' · Volta '+curLap()+'/5';
@@ -2413,7 +2551,8 @@ function updateHUD(){
  $('dashTyreBox').classList.toggle('warn',tyre<32);$('dashFuelBox').classList.toggle('warn',fuel<28);
  $('dashPit').textContent=pitT>0?'BOX!':pitDone?'FEITO ✓':pitWindow()?'AGORA!':'V2–V4';
  $('pitBtn').classList.toggle('on',pitWindow());
- if(pitT>0)$('pitBar').style.width=clamp((1-pitT/6.2)*100,0,100)+'%';
+ if(pitT>0){$('pitBar').style.width=clamp(pitElapsed()/PIT_TOTAL*100,0,100)+'%';
+  const pt=pitStageText(pitElapsed());if($('pitText').textContent!==pt)$('pitText').textContent=pt;}
  if(document.body.dataset.cam!=String(effCam()))document.body.dataset.cam=effCam();
  if(effCam()===2){const bk=rivals.filter(r=>r.d<dist-2&&r.d>dist-70).sort((a,b)=>b.d-a.d)[0];
   for(const side of[-1,1]){const el=$(side<0?'mirrorL':'mirrorR'),car=el.querySelector('.mcar'),lab=el.querySelector('.mlabel');
@@ -2474,9 +2613,26 @@ function update(dt){
  if(!finishing)raceTime+=dt;
  const progress=clamp(dist/circ.length,0,1);
  if(!finishing&&pitT<=0){tyre=Math.max(0,tyre-dt*(speed/circ.maxSpeed)*0.62);fuel=Math.max(0,fuel-dt*(0.28+(inputAccel()>0.04?0.42:0)+(inputNitro()?0.35:0)));}
- if(pitT>0){pitT-=dt;speed=Math.max(0,speed-55*dt);
+ if(pitT>0){pitT-=dt;const pe=clamp(PIT_TOTAL-pitT,0,PIT_TOTAL); /* nao usar pitElapsed: no ultimo quadro pitT<=0 */
+  /* sons da equipe nos momentos certos */
+  const stage=pe<3.0?0:pe<4.0?1:pe<5.0?2:pe<5.9?3:pe<6.3?4:pe<7.1?5:6;
+  if(stage>pitSoundStage){pitSoundStage=stage;
+   if(stage===1||stage===3)pitGun();
+   if(stage===4){tone(74,.22,'sine',.20,0,42);noiseBurst(.14,.10,500);}
+   if(stage===6){tone(880,.18,'square',.08);tone(1319,.24,'square',.08,.14);
+    if(navigator.vibrate)navigator.vibrate(70);}}
+  /* velocidade: entra no limitador, para, troca, acelera p/ sair */
+  if(pe<1.7)speed=Math.max(24,speed-72*dt);
+  else if(pe<2.5)speed=Math.max(0,speed-52*dt);
+  else if(pe<7.1)speed=0;
+  else speed=Math.min(46,speed+40*dt);
+  /* trajeto lateral: pista -> box (direita) -> pista */
+  if(pe<1.7)playerX=pitStartX+(1.22-pitStartX)*pitSmooth(0.1,1.7,pe);
+  else if(pe<7.1)playerX=1.22;
+  else playerX=1.22+(0.45-1.22)*pitSmooth(7.1,PIT_TOTAL,pe);
+  steerVis=pe<1.7?0.85:pe>7.1?-0.85:0;
   if(pitT<=0){tyre=100;fuel=100;nitro=1;$('pitOverlay').classList.remove('on');
-   showMsg('🟢 PNEUS NOVOS! Saiu do box!',1.6);tone(880,.18,'square',.08);tone(1319,.24,'square',.08,.14);}}
+   showMsg('🟢 PNEUS NOVOS! Saiu do box!',1.6);}}
  /* fica mais rapido conforme avanca no circuito */
  let top=circ.maxSpeed*(0.96+0.20*progress)*(pilot().bonus==='top'?1.02:1);
  const bend=curveBend(dist);
@@ -2495,21 +2651,24 @@ function update(dt){
  else nitro=Math.min(1,nitro+dt*0.06);
  if(finishing){speed=Math.max(0,speed-24*dt);finishT+=dt;
   if(finishT>1.7){if(finalPos<=3)showPodium();else showResult();return}}
+ else if(pitT>0){/* velocidade controlada pela animacao do box */}
  else if(brakeIn>0.04)speed=Math.max(speed>16?16:0,speed-(pilot().bonus==='brake'?96:78)*(0.45+0.55*brakeIn)*dt);
  else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?68:(pilot().bonus==='accel'?48:42)*(0.35+0.65*accelIn))*dt);
  else speed=Math.max(speed>16?16:0,speed-17*dt); /* soltou o acelerador: alivia o pe e perde velocidade aos poucos */
  dist+=speed*dt;
 
- /* direcao */
+ /* direcao (no pit stop quem dirige e a animacao do box) */
  let steer=clamp((keys.right?1:0)-(keys.left?1:0)+pad.steer,-1,1);
  if(dragX!==null)steer=clamp((dragX-playerX)*3.2,-1.4,1.4);
- if(oilT>0){oilT-=dt;steer=-steer*0.8;playerX+=Math.sin(demoT*22)*dt*0.55}
+ if(oilT>0&&pitT<=0){oilT-=dt;steer=-steer*0.8;playerX+=Math.sin(demoT*22)*dt*0.55}
  const steerPower=2.4*(0.55+clamp(speed/circ.maxSpeed,0,1)*0.65);
- /* forca centrifuga: a curva empurra o carro para fora */
- playerX=clamp(playerX+(steer*steerPower-bend*speed*speed*0.38)*dt,-0.86,0.86);
+ if(pitT<=0){
+  /* forca centrifuga: a curva empurra o carro para fora */
+  playerX=clamp(playerX+(steer*steerPower-bend*speed*speed*0.38)*dt,-0.86,0.86);
+  steerVis=lerp(steerVis,clamp(steer+clamp(bend*750,-0.85,0.85),-1.3,1.3),dt*9); /* pneu vira p/ lado da curva */
+ }
  camX=lerp(camX,playerX,Math.min(1,dt*(effCam()?13:4.6))); /* chase: atraso suave | capo/cockpit: grudada no carro */
- steerVis=lerp(steerVis,clamp(steer+clamp(bend*750,-0.85,0.85),-1.3,1.3),dt*9); /* pneu vira p/ lado da curva */
- if(Math.abs(playerX)>0.80&&speed>24){speed-=20*dt; /* zebra treme */
+ if(pitT<=0&&Math.abs(playerX)>0.80&&speed>24){speed-=20*dt; /* zebra treme */
   if(Math.random()<.3)burst(centerAt(dist)+playerX*roadHalfAt(playerY())*.94,playerY()-6,'#d6d3cd',1,80);}
 
  invuln=Math.max(0,invuln-dt);posMsgCd=Math.max(0,posMsgCd-dt);
@@ -2532,7 +2691,7 @@ function update(dt){
    target*=1-clamp(Math.abs(curveBend(r.d))*r.cur*r.cur*0.014,0,0.16); /* rivais freiam nas fechadas e nos S */
    /* enxerga o carro da frente (rival ou voce) e desvia / segura atras */
    const ahead=[...rivals.filter(o=>o!==r).map(o=>({d:o.d,x:o.x,cur:o.cur})),
-                {d:dist,x:playerX,cur:speed}];
+                {d:dist,x:pitT>0?3:playerX,cur:speed}];
    for(const o of ahead){
     const dd=o.d-r.d,dx=r.x-o.x;
     if(dd>0&&dd<70&&Math.abs(dx)<CAR_X+0.10){
@@ -2581,7 +2740,7 @@ function update(dt){
  /* colisao voce x rivais: SO quando os carros realmente encostam
     (sem margem invisivel: nada de "bateu" antes de tocar) */
  for(const r of rivals){
-  if(finishing)break;
+  if(finishing||pitT>0)break; /* no pit lane nao ha colisao com a pista */
   let dd=r.d-dist;const dx=playerX-r.x;
   if(Math.abs(dd)>=CAR_D||Math.abs(dx)>=CAR_X)continue; /* ainda nao encostou */
   if(dd>0&&Math.abs(dx)<CAR_X*0.88){

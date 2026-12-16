@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 23)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 25)
 
 Um jogo **JWJ Produções**.
 
@@ -39,7 +39,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 24 tela SNES 5 voltas pitstop` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 25 camera perto motor F1 box animado` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 
@@ -48,3 +48,5 @@ Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`
 - **Tela estilo Nigel Mansell SNES + 5 voltas + pit stop (Versão 24)**: HUD retrô quadrado com scanlines e painel inferior LAP/PNEUS/COMBUSTÍVEL/PIT STOP. Corrida de **5 voltas** (volta mais curta para não ficar longa demais no celular); pneus e combustível gastam e o carro perde ritmo. Nas voltas 2–4, perto da largada/chegada, botão amarelo **ENTRAR NO BOX** (tecla P ou LB/L1): animação da equipe por ~6s, pneus/combustível/nitro renovados, perdendo tempo e posições. Rivais também param uma vez (voltas 2–4). Parar é estratégia: sem parar dá para tentar, mas o fim fica lento.
 
 - **Sensação de velocidade absurda (junto da Versão 24)**: velocidade máxima e aceleração maiores, FOV abre forte com a velocidade nas 3 câmeras, câmera atrás recua e abaixa, vibração em alta velocidade, vinheta e 38 linhas de velocidade longas nas bordas.
+
+- **Câmera perto + motor de F1 + box animado (Versão 25)**: a câmera de trás ficou bem mais perto do carro (colada na asa traseira, também na largada). O barulho do motor virou grito de Fórmula 1 de verdade: alta rotação aguda com harmônicos, assobio do turbo, corte na troca de marcha, aceleradas na largada e limitador de box no pit lane. O pit stop virou animação completa em 3D (~8,4s): o carro entra no pit lane à direita, para no box, a equipe corre, os macacos levantam o carro, os 4 pneus gastos saem e os novos entram com pistola pneumática (com som), mangueira de combustível, placa vermelha/verde e saída acelerando de volta para a pista — com câmera lateral automática durante a troca para ver tudo. Pneus/combustível/nitro renovados ao sair.
