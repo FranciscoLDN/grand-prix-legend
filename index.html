@@ -146,6 +146,122 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 @media (max-width:385px){.swatch{width:24px;height:24px}#swatches{gap:6px}}
 @media (max-height:700px){.logo h1{font-size:46px}.logo{margin-top:34px}.hero{height:104px}.flags{width:116px}.spacer{min-height:10px}.btn{padding:12px}.btn.play{font-size:21px;padding:14px}#trophy{font-size:84px}.ctl{width:66px;height:66px}}
 
+
+/* ===== Versao 13: podio animado de 10 segundos ===== */
+#podium{overflow:hidden;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+ background:
+  radial-gradient(ellipse 76% 38% at 50% 20%,rgba(250,204,21,.34),transparent 64%),
+  radial-gradient(ellipse 90% 52% at 50% 112%,rgba(225,6,0,.42),transparent 66%),
+  linear-gradient(180deg,rgba(5,8,26,.97),rgba(10,16,38,.93) 48%,rgba(5,8,26,.98));isolation:isolate}
+#podium::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.48;
+ background:
+  radial-gradient(circle at 8px 8px,#f8fafc 2.2px,transparent 2.8px) 0 118px/28px 24px repeat-x,
+  radial-gradient(circle at 8px 8px,#facc15 2px,transparent 2.7px) 14px 142px/30px 24px repeat-x,
+  radial-gradient(circle at 8px 8px,#38bdf8 2px,transparent 2.7px) 4px 166px/32px 24px repeat-x,
+  radial-gradient(circle at 8px 8px,#fb7185 2px,transparent 2.7px) 18px 190px/29px 24px repeat-x}
+#podium.play::before{animation:crowdBounce .48s ease-in-out infinite alternate}
+@keyframes crowdBounce{to{transform:translateY(-5px)}}
+.podiumHead{position:relative;z-index:5;text-align:center;width:100%}
+.podiumHead .checker{margin:0 auto;height:24px;background-size:24px 24px}
+#podiumTitle{font-size:clamp(34px,10vw,54px);line-height:1;margin:10px 0 3px;font-style:italic;font-weight:950;
+ text-shadow:0 4px 0 #7f1d1d,0 9px 26px #000}
+#podiumSub{font-size:clamp(14px,4vw,18px);font-weight:950;color:#fde047;text-shadow:0 2px 9px #000}
+#podiumSkip{position:absolute;z-index:8;top:max(12px,env(safe-area-inset-top));right:12px;border:2px solid #ffffff66;
+ background:#0f172ab8;color:#fff;border-radius:999px;padding:8px 12px;font-weight:950;cursor:pointer;opacity:0;pointer-events:none}
+#podium.play #podiumSkip{animation:skipIn .4s 1.5s forwards}
+@keyframes skipIn{to{opacity:1;pointer-events:auto}}
+#podiumStage{position:relative;z-index:3;flex:0 1 min(68dvh,650px);width:min(100%,540px);min-height:430px;overflow:hidden;margin-top:auto;
+ background:
+  radial-gradient(circle at 18% 24%,rgba(250,204,21,.28) 0 3px,transparent 4px),
+  radial-gradient(circle at 82% 20%,rgba(56,189,248,.30) 0 3px,transparent 4px),
+  radial-gradient(circle at 50% 13%,rgba(236,72,153,.25) 0 3px,transparent 4px),
+  radial-gradient(ellipse 72% 42% at 50% 34%,rgba(250,204,21,.13),transparent 68%)}
+#podiumStage::before{content:'🏆';position:absolute;z-index:0;left:50%;top:1%;transform:translateX(-50%);font-size:250px;line-height:1;opacity:.075;filter:grayscale(.25)}
+#podiumStage::after{content:'🏁  ★  🏁';position:absolute;z-index:0;left:0;right:0;top:25%;text-align:center;font-size:30px;letter-spacing:34px;opacity:.30}
+#podium.play #podiumStage{animation:podiumZoom 10s ease-in-out both}
+@keyframes podiumZoom{0%{transform:scale(.94)}18%{transform:scale(1)}72%{transform:scale(1.035)}100%{transform:scale(1.055)}}
+.spotlight{position:absolute;top:-22px;width:150px;height:72%;z-index:1;pointer-events:none;opacity:.20;filter:blur(3px);
+ background:linear-gradient(180deg,rgba(255,246,190,.95),rgba(255,246,190,0));clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);transform-origin:50% 0}
+.spotlight.left{left:2%;transform:rotate(15deg)} .spotlight.right{right:2%;transform:rotate(-15deg)}
+#podium.play .spotlight.left{animation:spotLeft 2.6s ease-in-out infinite alternate}
+#podium.play .spotlight.right{animation:spotRight 2.6s ease-in-out infinite alternate}
+@keyframes spotLeft{to{transform:rotate(25deg)}}
+@keyframes spotRight{to{transform:rotate(-25deg)}}
+.podiumSlots{position:absolute;inset:auto 0 0;height:100%;display:grid;grid-template-columns:1fr 1.08fr 1fr;align-items:end;gap:5px;z-index:2}
+.podiumSlot{--suit:#b3001b;--accent:#d9b23a;--medal:#f5c542;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.driverRise{position:relative;z-index:3;opacity:0;transform:translateY(90px);margin-bottom:7px}
+#podium.play .pos3 .driverRise{animation:driverRise .85s .55s cubic-bezier(.2,1.45,.35,1) forwards}
+#podium.play .pos2 .driverRise{animation:driverRise .85s 1.35s cubic-bezier(.2,1.45,.35,1) forwards}
+#podium.play .pos1 .driverRise{animation:driverRise .95s 2.2s cubic-bezier(.2,1.55,.35,1) forwards}
+@keyframes driverRise{to{opacity:1;transform:translateY(0)}}
+.pDriver{position:relative;width:104px;height:214px;filter:drop-shadow(0 13px 15px #000a)}
+#podium.play .pos3 .pDriver{animation:driverBounce .72s 1.45s ease-in-out infinite}
+#podium.play .pos2 .pDriver{animation:driverBounce .68s 2.25s ease-in-out infinite}
+#podium.play .pos1 .pDriver{animation:driverBounce .62s 3.15s ease-in-out infinite}
+@keyframes driverBounce{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1.4deg)}}
+.trophyCup{position:absolute;z-index:6;left:50%;top:-4px;width:66px;height:76px;transform:translateX(-50%);color:var(--medal);
+ filter:drop-shadow(0 5px 7px #0009) drop-shadow(0 0 12px color-mix(in srgb,var(--medal) 65%,transparent))}
+#podium.play .trophyCup{animation:trophyLift 1.15s ease-in-out infinite alternate}
+@keyframes trophyLift{from{transform:translateX(-50%) translateY(4px) rotate(-4deg) scale(.96)}to{transform:translateX(-50%) translateY(-8px) rotate(4deg) scale(1.06)}}
+.crown{position:absolute;z-index:7;left:50%;top:-34px;transform:translateX(-50%) rotate(-7deg);font-size:34px;filter:drop-shadow(0 4px 6px #000)}
+.helmet{position:absolute;z-index:4;left:50%;top:58px;width:58px;height:58px;transform:translateX(-50%);border-radius:50% 50% 46% 46%;
+ background:linear-gradient(90deg,var(--suit) 0 34%,var(--accent) 34% 66%,var(--suit) 66%);border:3px solid #111827;
+ box-shadow:inset -9px -8px 14px #0006,inset 8px 8px 12px #fff5}
+.helmet i{position:absolute;left:8px;right:5px;top:20px;height:17px;border-radius:4px 14px 12px 5px;
+ background:linear-gradient(180deg,#334155,#070b14 68%);box-shadow:inset 3px 3px 5px #ffffff55}
+.torso{position:absolute;z-index:3;left:50%;top:111px;width:72px;height:68px;transform:translateX(-50%);
+ clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--suit) 72%,#000),var(--suit) 45%,color-mix(in srgb,var(--suit) 78%,#fff))}
+.torso::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:7px;transform:translateX(-50%);background:var(--accent)}
+.torso::after{content:'';position:absolute;left:7px;right:7px;bottom:9px;height:7px;background:#111827aa}
+.driverNum{position:absolute;z-index:2;left:50%;top:24px;transform:translateX(-50%);min-width:34px;padding:1px 5px;border-radius:8px;
+ background:#f8fafc;color:#111827;font-size:17px;font-style:italic;text-align:center;box-shadow:0 2px 5px #0007}
+.arm{position:absolute;z-index:2;top:116px;width:19px;height:69px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--suit) 70%,#000),var(--suit));transform-origin:50% 8px}
+.arm::after{content:'';position:absolute;left:2px;bottom:-13px;width:18px;height:20px;border-radius:50%;background:#17181c}
+.armL{left:7px;transform:rotate(139deg)} .armR{right:7px;transform:rotate(-139deg)}
+#podium.play .armL{animation:armWaveL .62s ease-in-out infinite alternate}
+#podium.play .armR{animation:armWaveR .58s ease-in-out infinite alternate}
+@keyframes armWaveL{from{transform:rotate(121deg)}to{transform:rotate(147deg)}}
+@keyframes armWaveR{from{transform:rotate(-147deg)}to{transform:rotate(-121deg)}}
+.leg{position:absolute;z-index:1;top:171px;width:27px;height:43px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#111827,var(--suit) 55%,#111827)}
+.legL{left:22px;transform:rotate(5deg)} .legR{right:22px;transform:rotate(-5deg)}
+.leg::after{content:'';position:absolute;left:-3px;right:-5px;bottom:-7px;height:10px;border-radius:7px;background:#090b10}
+.bottle{position:absolute;z-index:7;right:-15px;top:82px;font-size:34px;opacity:0;transform:rotate(38deg)}
+#podium.play .bottle{animation:bottleShake .22s 4.65s ease-in-out 12 alternate,bottleIn .25s 4.6s forwards}
+@keyframes bottleIn{to{opacity:1}}
+@keyframes bottleShake{from{transform:rotate(28deg) translateY(0)}to{transform:rotate(52deg) translateY(-5px)}}
+.namePlate{position:relative;z-index:5;max-width:96%;margin:0 0 8px;padding:5px 8px;border-radius:11px;background:#0f172ae8;
+ border:2px solid var(--medal);text-align:center;box-shadow:0 7px 16px #0009;opacity:0;transform:translateY(14px)}
+#podium.play .pos3 .namePlate{animation:plateIn .5s 1.15s forwards}
+#podium.play .pos2 .namePlate{animation:plateIn .5s 1.95s forwards}
+#podium.play .pos1 .namePlate{animation:plateIn .5s 2.85s forwards}
+@keyframes plateIn{to{opacity:1;transform:translateY(0)}}
+.namePlate b{display:block;font-size:clamp(13px,4vw,17px);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.namePlate small{display:block;color:var(--medal);font-size:11px;font-weight:950;letter-spacing:.06em}
+.step{position:relative;width:100%;display:flex;align-items:flex-start;justify-content:center;border:2px solid #ffffff55;border-bottom:0;
+ border-radius:13px 13px 0 0;background:linear-gradient(180deg,#475569,#1e293b 55%,#0f172a);box-shadow:inset 0 8px 0 var(--medal),0 -8px 24px #0008}
+.step span{margin-top:18px;font-size:58px;line-height:1;font-weight:950;font-style:italic;color:#f8fafc;text-shadow:0 4px 0 #0009}
+.pos1 .step{height:150px}.pos2 .step{height:112px}.pos3 .step{height:82px}
+.pos1 .pDriver{width:116px;height:232px}.pos1 .helmet{top:66px}.pos1 .torso{top:120px}.pos1 .arm{top:125px}.pos1 .leg{top:181px}
+.podiumConfetti,.champagneSpray{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.podiumConfetti i{position:absolute;top:-18px;width:9px;height:14px;border-radius:2px;opacity:0;animation:podiumFall linear forwards}
+@keyframes podiumFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}100%{opacity:.95;transform:translate3d(var(--drift),105vh,0) rotate(760deg)}}
+.champagneSpray i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff7cc;box-shadow:0 0 8px #fde68a;opacity:0;animation:sprayArc 1.25s ease-out forwards}
+@keyframes sprayArc{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25)}}
+.podiumFlash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none}
+#podium.play .podiumFlash{animation:podiumFlash .55s 8.35s ease-out both}
+@keyframes podiumFlash{0%{opacity:0}18%{opacity:.62}100%{opacity:0}}
+#podiumProgressWrap{position:relative;z-index:5;width:min(100%,520px);margin-top:auto;padding-top:8px}
+#podiumProgressLabel{display:flex;justify-content:space-between;font-size:12px;font-weight:950;letter-spacing:.05em;color:#e2e8f0;text-shadow:0 2px 6px #000}
+#podiumProgressTrack{height:10px;margin-top:4px;border-radius:999px;background:#ffffff2b;overflow:hidden;border:1px solid #ffffff44}
+#podiumProgress{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}
+@media (max-height:700px){
+ #podiumTitle{font-size:34px;margin-top:6px}.podiumHead .checker{height:18px;background-size:18px 18px}
+ #podiumStage{min-height:380px}.pDriver{transform:scale(.86);margin-bottom:-28px}.pos1 .pDriver{transform:scale(.88)}
+ .pos1 .step{height:118px}.pos2 .step{height:90px}.pos3 .step{height:66px}.step span{font-size:44px;margin-top:13px}
+}
+@media (max-width:385px){.pDriver{transform:scale(.94)}.pos1 .pDriver{transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){#podium *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
 /* ===== Versao 9: tela inicial cinematografica sobre a corrida demo ===== */
 #home{color:#fff;background:linear-gradient(180deg,rgba(5,8,26,.78) 0%,rgba(5,8,26,.18) 34%,rgba(5,8,26,.05) 52%,rgba(5,8,26,.72) 100%)}
 #home::before{opacity:.9;background:
@@ -451,6 +567,7 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
     <p>🏎️ <b>Sem obstáculos na pista</b> — a disputa é só com os rivais. Encostar em outro carro tira velocidade e empurra os dois para o lado, então ultrapasse com espaço!</p>
     <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país. A curva empurra o carro para fora — segure a direção para dentro, alivie o pé nas curvas fechadas e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
+    <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
     <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (volante que gira, mãos, painel com marcha e velocidade, como o piloto vê). A escolha fica salva.</p>
     <p>⌨️ No computador: setas ou A/D dirigem, ↓ freia, ↑ ou Espaço usa o nitro, C troca a câmera.</p>
   </div>
@@ -466,6 +583,82 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <button class="btn orange" id="btnRestart">↻ Reiniciar corrida</button>
   <button class="btn" id="btnQuit">🏠 Sair para o início</button>
   <div class="spacer"></div>
+</section>
+
+
+<section class="panel" id="podium" aria-label="Animação do pódio">
+  <button id="podiumSkip" type="button">Pular »</button>
+  <div class="podiumHead">
+    <div class="checker"></div>
+    <h2 id="podiumTitle">🏆 PÓDIO DO GP!</h2>
+    <div id="podiumSub">Celebração dos três primeiros</div>
+  </div>
+  <div id="podiumStage">
+    <div class="spotlight left"></div><div class="spotlight right"></div>
+    <div class="podiumSlots">
+    <div class="podiumSlot pos2" data-pos="2">
+      <div class="driverRise"><div class="pDriver">
+        
+        <svg class="trophyCup" viewBox="0 0 80 92" aria-hidden="true">
+          <path d="M18 8h44v18c0 17-9 28-22 28S18 43 18 26z" fill="currentColor"/>
+          <path d="M18 15H7c0 17 8 25 19 27l-3-10c-5-2-8-6-9-12h6zM62 15h11c0 17-8 25-19 27l3-10c5-2 8-6 9-12h-6z" fill="currentColor"/>
+          <path d="M35 52h10l3 15H32zM25 72h30l4 10H21z" fill="currentColor"/>
+          <text class="trophyNum" x="40" y="39" text-anchor="middle" font-size="24" font-weight="950" font-style="italic" fill="#172033">2</text>
+        </svg>
+        <div class="arm armL"></div><div class="arm armR"></div>
+        <div class="helmet"><i></i></div>
+        <div class="torso"><b class="driverNum">1</b></div>
+        <div class="leg legL"></div><div class="leg legR"></div>
+        <div class="bottle">🍾</div>
+      </div></div>
+      <div class="namePlate"><b class="driverName">Piloto</b><small class="driverMeta">#1</small></div>
+      <div class="step"><span>2</span></div>
+    </div>
+    <div class="podiumSlot pos1" data-pos="1">
+      <div class="driverRise"><div class="pDriver">
+        <div class="crown">👑</div>
+        <svg class="trophyCup" viewBox="0 0 80 92" aria-hidden="true">
+          <path d="M18 8h44v18c0 17-9 28-22 28S18 43 18 26z" fill="currentColor"/>
+          <path d="M18 15H7c0 17 8 25 19 27l-3-10c-5-2-8-6-9-12h6zM62 15h11c0 17-8 25-19 27l3-10c5-2 8-6 9-12h-6z" fill="currentColor"/>
+          <path d="M35 52h10l3 15H32zM25 72h30l4 10H21z" fill="currentColor"/>
+          <text class="trophyNum" x="40" y="39" text-anchor="middle" font-size="24" font-weight="950" font-style="italic" fill="#172033">1</text>
+        </svg>
+        <div class="arm armL"></div><div class="arm armR"></div>
+        <div class="helmet"><i></i></div>
+        <div class="torso"><b class="driverNum">1</b></div>
+        <div class="leg legL"></div><div class="leg legR"></div>
+        <div class="bottle">🍾</div>
+      </div></div>
+      <div class="namePlate"><b class="driverName">Piloto</b><small class="driverMeta">#1</small></div>
+      <div class="step"><span>1</span></div>
+    </div>
+    <div class="podiumSlot pos3" data-pos="3">
+      <div class="driverRise"><div class="pDriver">
+        
+        <svg class="trophyCup" viewBox="0 0 80 92" aria-hidden="true">
+          <path d="M18 8h44v18c0 17-9 28-22 28S18 43 18 26z" fill="currentColor"/>
+          <path d="M18 15H7c0 17 8 25 19 27l-3-10c-5-2-8-6-9-12h6zM62 15h11c0 17-8 25-19 27l3-10c5-2 8-6 9-12h-6z" fill="currentColor"/>
+          <path d="M35 52h10l3 15H32zM25 72h30l4 10H21z" fill="currentColor"/>
+          <text class="trophyNum" x="40" y="39" text-anchor="middle" font-size="24" font-weight="950" font-style="italic" fill="#172033">3</text>
+        </svg>
+        <div class="arm armL"></div><div class="arm armR"></div>
+        <div class="helmet"><i></i></div>
+        <div class="torso"><b class="driverNum">1</b></div>
+        <div class="leg legL"></div><div class="leg legR"></div>
+        <div class="bottle">🍾</div>
+      </div></div>
+      <div class="namePlate"><b class="driverName">Piloto</b><small class="driverMeta">#1</small></div>
+      <div class="step"><span>3</span></div>
+    </div>
+    </div>
+    <div class="champagneSpray" id="champagneSpray"></div>
+    <div class="podiumConfetti" id="podiumConfetti"></div>
+    <div class="podiumFlash"></div>
+  </div>
+  <div id="podiumProgressWrap">
+    <div id="podiumProgressLabel"><span>🎉 CELEBRAÇÃO DO PÓDIO</span><span id="podiumSeconds">10s</span></div>
+    <div id="podiumProgressTrack"><div id="podiumProgress"></div></div>
+  </div>
 </section>
 
 <section class="panel" id="result">
@@ -573,12 +766,12 @@ function persist(){try{localStorage.setItem('gp-legend-v1',JSON.stringify(save))
 
 const cv=$('game');
 
-let mode='home'; /* home | countdown | race | finishing | result | paused */
+let mode='home'; /* home | countdown | race | finishing | podium | result | paused */
 let sel=clamp(save.last||0,0,save.unlocked-1);
 let circ=CIRCUITS[sel];
 let dist=0,speed=0,playerX=0,steerVis=0,raceTime=0,damage=0,nitro=.6;
 let entities=[],rivals=[],particles=[],confetti=[],shake=0,invuln=0,oilT=0,countT=0,finishT=0,msgT=0,lastBeep=9;
-let racePos=10,finalPos=10,posMsgCd=0,lapShown=1;
+let racePos=10,finalPos=10,posMsgCd=0,lapShown=1,podiumT=0,podiumStart=0,podiumStandings=[];
 const RIVAL_DEFS=[
  {n:'Vetor',num:4,color:'#1c3f7c',accent:'#c96a2c',pace:1.005},
  {n:'Rossi',num:16,color:'#a31621',accent:'#d9b23a',pace:0.992},
@@ -1569,7 +1762,7 @@ function launchConfetti(){
 }
 
 /* ---------- audio: musica baixa + motor de F1 ---------- */
-const AU={ctx:null,master:null,eng:null,engGain:null,engFilter:null,noiseGain:null,musicTimer:null,step:0};
+const AU={ctx:null,master:null,eng:null,engGain:null,engFilter:null,noiseGain:null,musicTimer:null,step:0,podiumGain:null};
 function audioInit(){
  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
  try{
@@ -1579,23 +1772,23 @@ function audioInit(){
   startMusic();
  }catch(e){}
 }
-function tone(freq,dur,type,vol,when=0,slideTo=null){
+function tone(freq,dur,type,vol,when=0,slideTo=null,dest=null){
  if(!AU.ctx)return;const t=AU.ctx.currentTime+when;
  const o=AU.ctx.createOscillator(),g=AU.ctx.createGain();
  o.type=type;o.frequency.setValueAtTime(freq,t);
  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);
  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
- o.connect(g);g.connect(AU.master);o.start(t);o.stop(t+dur+0.05);
+ o.connect(g);g.connect(dest||AU.master);o.start(t);o.stop(t+dur+0.05);
 }
-function noiseBurst(dur,vol,freq){
- if(!AU.ctx)return;const t=AU.ctx.currentTime;
+function noiseBurst(dur,vol,freq,when=0,dest=null){
+ if(!AU.ctx)return;const t=AU.ctx.currentTime+when;
  const len=AU.ctx.sampleRate*dur,buf=AU.ctx.createBuffer(1,len,AU.ctx.sampleRate);
  const ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
  const src=AU.ctx.createBufferSource();src.buffer=buf;
  const f=AU.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;
  const g=AU.ctx.createGain();g.gain.value=vol;
- src.connect(f);f.connect(g);g.connect(AU.master);src.start(t);
+ src.connect(f);f.connect(g);g.connect(dest||AU.master);src.start(t);
 }
 /* musica de fundo bem baixinha */
 function startMusic(){
@@ -1604,7 +1797,7 @@ function startMusic(){
  const arp=[1,1.5,2,2.5,3,2.5,2,1.5];
  AU.musicTimer=setInterval(()=>{
   if(!AU.ctx||!save.sound)return;
-  if(mode==='paused')return;
+  if(mode==='paused'||mode==='podium')return;
   const bar=Math.floor(AU.step/8)%4,root=roots[bar];
   const vol=(mode==='race'||mode==='countdown')?0.016:0.028; /* baixa */
   tone(root*2*arp[AU.step%8],0.24,'triangle',vol);
@@ -1653,11 +1846,39 @@ function engineStop(){
  if(!AU.eng)return;const e=AU.eng;AU.eng=null;
  try{e.o1.stop();e.o2.stop();e.ns.stop()}catch(err){}
 }
-function fanfare(){ /* musica de vitoria */
+function fanfare(){ /* fanfarra curta da bandeirada */
  const seq=[[523,0],[523,.16],[523,.32],[659,.48],[784,.72],[659,.96],[784,1.12],[1047,1.36],[784,1.72],[1047,1.9]];
  for(const[f,w]of seq){tone(f,.42,'sawtooth',.075,w);tone(f/2,.42,'triangle',.09,w);tone(f*1.5,.3,'triangle',.04,w);}
  tone(1319,1.1,'sawtooth',.07,2.25);tone(1047,1.1,'triangle',.09,2.25);
  noiseBurst(.5,.05,5000);
+}
+function stopPodiumMusic(fade=0.18){
+ if(!AU.ctx||!AU.podiumGain)return;
+ const g=AU.podiumGain;AU.podiumGain=null;
+ try{g.gain.cancelScheduledValues(AU.ctx.currentTime);
+  g.gain.setTargetAtTime(0.0001,AU.ctx.currentTime,Math.max(.02,fade/4));
+  setTimeout(()=>{try{g.disconnect()}catch(e){}},Math.max(60,fade*1000));}catch(e){}
+}
+function podiumMusic(){ /* musica de vitoria sincronizada com os 10 segundos */
+ if(!AU.ctx||!save.sound)return;
+ stopPodiumMusic(0.03);
+ const out=AU.ctx.createGain();out.gain.value=0.92;out.connect(AU.master);AU.podiumGain=out;
+ const melody=[
+  [523,0,.26],[523,.25,.26],[523,.5,.26],[659,.75,.3],[784,1.05,.48],
+  [659,1.55,.26],[784,1.8,.26],[1047,2.1,.72],[880,2.9,.24],[784,3.15,.24],
+  [659,3.4,.26],[784,3.7,.62],[1047,4.4,.88],[1175,5.35,.26],[1047,5.65,.26],
+  [880,5.95,.26],[784,6.25,.68],[880,7.0,.26],[1047,7.3,.34],[1319,7.7,1.0],
+  [1047,8.75,.26],[1319,9.05,.9]];
+ for(const[f,w,d]of melody){
+  tone(f,d,'sawtooth',.064,w,null,out);
+  tone(f/2,d,'triangle',.082,w,null,out);
+  tone(f*1.5,Math.min(d,.42),'triangle',.032,w,null,out);
+ }
+ const bass=[131,131,98,98,110,110,87,87,131,131,98,98,110,110,98,98,131,131,98,98];
+ bass.forEach((f,i)=>tone(f,.42,'triangle',.085,i*.5,null,out));
+ for(let i=0;i<20;i++)noiseBurst(.07,i%4===0?.045:.025,i%2?6200:2600,i*.5,out); /* bateria */
+ for(const w of[0,2.1,4.4,7.7,9.05])noiseBurst(.55,.055,7600,w,out); /* pratos */
+ for(const w of[0,2.4,4.7,7.1,8.6])noiseBurst(1.25,.018,4200,w,out); /* torcida */
 }
 
 /* ---------- fluxo do jogo ---------- */
@@ -1681,11 +1902,11 @@ function refreshHome(){
  const hn=$('homeCarNum');if(hn)hn.textContent=pilot().num;
 }
 function goHome(){
- mode='home';camZoom=1;engineStop();circ=CIRCUITS[sel];entities=genEntities(circ);rivals=[];racePos=10;
+ mode='home';camZoom=1;engineStop();stopPodiumMusic(.12);$('podium').classList.remove('play');circ=CIRCUITS[sel];entities=genEntities(circ);rivals=[];racePos=10;
  dist=0;playerX=0;camX=0;speed=0;confetti=[];refreshHome();showPanel('home');
 }
 function startRace(idx){
- sel=idx;circ=CIRCUITS[idx];save.last=idx;persist();
+ stopPodiumMusic(.08);$('podium').classList.remove('play');podiumStandings=[];sel=idx;circ=CIRCUITS[idx];save.last=idx;persist();
  entities=genEntities(circ);rivals=makeGrid(circ);racePos=10;finalPos=10;posMsgCd=0;lapShown=1;
  dist=0;speed=0;playerX=0;camX=0;steerVis=0;raceTime=0;damage=0;nitro=.6;
  $('rivalDots').innerHTML=rivals.map(r=>'<div class="rivalDot" style="background:'+r.color+'"></div>').join('');
@@ -1700,13 +1921,13 @@ function startRace(idx){
 function showMsg(txt,dur=1.2){const m=$('msg');m.textContent=txt;m.style.opacity=1;msgT=dur}
 function finishRace(){
  mode='finishing';finishT=0;
- finalPos=calcPos();racePos=finalPos;
+ finalPos=calcPos();racePos=finalPos;podiumStandings=captureStandings();
  const podium=finalPos<=3;
  const prev=save.best[circ.i];
  if(!prev||raceTime<prev)save.best[circ.i]=raceTime;
  if(podium){
   showMsg('🏁 BANDEIRADA! P'+finalPos+' 🏆',2.4);
-  launchConfetti();fanfare();
+  launchConfetti();noiseBurst(.8,.06,4600);tone(784,.28,'sawtooth',.07);tone(1047,.42,'sawtooth',.07,.22);
   save.trophies[circ.i]=Math.max(save.trophies[circ.i]||0,4-finalPos);
   save.unlocked=Math.max(save.unlocked,Math.min(30,circ.i+2));
   if(navigator.vibrate)navigator.vibrate([80,60,120]);
@@ -1717,8 +1938,63 @@ function finishRace(){
  }
  persist();updateHUD();
 }
+
+function captureStandings(){
+ const entries=[{name:pilot().name,num:pilot().num,color:save.color,accent:pilot().accent,d:dist,isPlayer:true},
+  ...rivals.map(r=>({name:r.name,num:r.num,color:r.color,accent:r.accent,d:r.d,isPlayer:false}))];
+ return entries.sort((a,b)=>b.d-a.d).slice(0,3);
+}
+function buildPodiumEffects(){
+ const confettiBox=$('podiumConfetti'),sprayBox=$('champagneSpray');
+ const cols=['#ef4444','#facc15','#22c55e','#38bdf8','#ec4899','#ffffff','#f97316'];
+ let confettiHtml='';
+ for(let i=0;i<110;i++){
+  const left=(hash(i*3.17+circ.i)*100).toFixed(1);
+  const delay=(hash(i*5.31)*7.6).toFixed(2);
+  const dur=(2.5+hash(i*7.73)*2.3).toFixed(2);
+  const drift=Math.round((hash(i*9.19)-.5)*150);
+  confettiHtml+='<i style="left:'+left+'%;background:'+cols[i%cols.length]+';animation-delay:'+delay+'s;animation-duration:'+dur+'s;--drift:'+drift+'px"></i>';
+ }
+ confettiBox.innerHTML=confettiHtml;
+ let sprayHtml='';
+ const origins=[[19,39],[50,31],[81,43]];
+ origins.forEach((o,oi)=>{
+  for(let i=0;i<42;i++){
+   const ang=(-155+hash(i*4.7+oi*13)*130)*Math.PI/180;
+   const power=55+hash(i*6.1+oi*7)*135;
+   const dx=Math.round(Math.cos(ang)*power),dy=Math.round(Math.sin(ang)*power+72);
+   const delay=(4.68+hash(i*8.3+oi)*1.55).toFixed(2);
+   sprayHtml+='<i style="left:'+o[0]+'%;top:'+o[1]+'%;animation-delay:'+delay+'s;--dx:'+dx+'px;--dy:'+dy+'px"></i>';
+  }
+ });
+ sprayBox.innerHTML=sprayHtml;
+}
+function showPodium(){
+ mode='podium';podiumT=0;podiumStart=performance.now();engineStop();
+ if(!podiumStandings.length)podiumStandings=captureStandings();
+ const medals=['#f5c542','#d7dde6','#cd7f32'];
+ $('podiumTitle').textContent=finalPos===1?'🏆 CAMPEÃO DO GP!':'🏆 PÓDIO DO GP!';
+ $('podiumSub').textContent=circ.flag+' '+circ.pais+' · você terminou em P'+finalPos;
+ document.querySelectorAll('.podiumSlot').forEach(slot=>{
+  const pos=+slot.dataset.pos,entry=podiumStandings[pos-1];
+  if(!entry)return;
+  slot.style.setProperty('--suit',entry.color);
+  slot.style.setProperty('--accent',entry.accent);
+  slot.style.setProperty('--medal',medals[pos-1]);
+  slot.querySelector('.driverName').textContent=entry.isPlayer?(entry.name==='Você'?'Você':entry.name+' (você)'):entry.name;
+  slot.querySelector('.driverMeta').textContent='#'+entry.num+(entry.isPlayer?' · VOCÊ':'');
+  slot.querySelector('.driverNum').textContent=entry.num;
+  slot.querySelector('.trophyNum').textContent=pos;
+ });
+ buildPodiumEffects();
+ $('podiumProgress').style.width='0%';$('podiumSeconds').textContent='10s';
+ const panel=$('podium');panel.classList.remove('play');void panel.offsetWidth;
+ showPanel('podium');panel.classList.add('play');
+ podiumMusic();launchConfetti();
+ if(navigator.vibrate)navigator.vibrate([70,50,90,50,140]);
+}
 function showResult(){
- mode='result';engineStop();
+ mode='result';engineStop();stopPodiumMusic(.22);$('podium').classList.remove('play');
  const podium=finalPos<=3;
  $('trophy').textContent=podium?'🏆':'🏁';
  $('resultTitle').textContent=podium
@@ -1781,6 +2057,15 @@ function update(dt){
   if(dist>circ.length-300)dist=0;
   return;
  }
+ if(mode==='podium'){
+  podiumT=(performance.now()-podiumStart)/1000;
+  dist+=34*dt;playerX=Math.sin(demoT*0.5)*0.25;steerVis=Math.cos(demoT*0.5)*0.45;
+  camX=lerp(camX,playerX,Math.min(1,dt*2.4));
+  $('podiumProgress').style.width=clamp(podiumT/10*100,0,100)+'%';
+  $('podiumSeconds').textContent=Math.max(0,Math.ceil(10-podiumT))+'s';
+  if(podiumT>=10)showResult();
+  return;
+ }
  if(mode==='paused')return;
 
  if(mode==='countdown'){
@@ -1811,7 +2096,7 @@ function update(dt){
   burst(px+(Math.random()-.5)*22,playerY()-8,'#38bdf8',2,90);}
  else nitro=Math.min(1,nitro+dt*0.075);
  if(finishing){speed=Math.max(0,speed-24*dt);finishT+=dt;
-  if(finishT>1.7){showResult();return}}
+  if(finishT>1.7){if(finalPos<=3)showPodium();else showResult();return}}
  else if(keys.brake)speed=Math.max(16,speed-(pilot().bonus==='brake'?96:78)*dt);
  else speed+=clamp(top-speed,-68*dt,(usingNitro?48:pilot().bonus==='accel'?36:31)*dt);
  dist+=speed*dt;
@@ -1977,6 +2262,7 @@ $('btnResume').onclick=()=>{mode=modeBeforePause;showPanel(null);audioInit();eng
 $('btnRestart').onclick=()=>startRace(sel);
 $('btnQuit').onclick=()=>goHome();
 $('btnAgain').onclick=()=>startRace(sel);
+$('podiumSkip').onclick=()=>{if(mode==='podium'&&podiumT>=1.5)showResult()};
 $('btnNext').onclick=()=>{if(finalPos>3)startRace(sel);
  else if(circ.i>=29){buildCircuits();mode='home';showPanel('circuits')}
  else startRace(circ.i+1)};
@@ -2009,7 +2295,7 @@ document.addEventListener('pointerdown',audioInit,{once:true});
 glInit();resize();entities=genEntities(circ);refreshHome();showPanel('home');
 requestAnimationFrame(loop);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-/* atalhos de teste visual: ?shot=grid|race|finish|result|result4|circuits */
+/* atalhos de teste visual: ?shot=grid|race|finish|podium|result|result4|circuits */
 const shot=new URLSearchParams(location.search).get('shot');
 const camParam=new URLSearchParams(location.search).get('cam');
 if(camParam!==null){camMode=clamp(parseInt(camParam)||0,0,2);refreshCamLabels();}
@@ -2021,6 +2307,10 @@ if(shot==='race'){startRace(clamp(parseInt(new URLSearchParams(location.search).
 if(shot==='finish'){startRace(29);mode='race';$('lights').classList.remove('on');
  rivals.forEach((r,i)=>{r.d=circ.length-300-i*40;r.cur=circ.maxSpeed*r.pace});
  dist=circ.length-4;speed=circ.maxSpeed;raceTime=78.4;damage=1;showPanel(null);}
+if(shot==='podium'){startRace(29);mode='race';raceTime=78.4;damage=1;dist=circ.length;finalPos=1;
+ rivals.forEach((r,i)=>{r.d=circ.length-30-i*55});
+ podiumStandings=captureStandings();showPodium();
+ const pt=parseFloat(new URLSearchParams(location.search).get('t')||'0');if(pt>0){podiumT=pt;podiumStart=performance.now()-pt*1000;}}
 if(shot==='result'){startRace(29);mode='race';raceTime=78.4;damage=1;dist=circ.length;finalPos=2;save.trophies[29]=2;save.best[29]=78.4;showResult();launchConfetti();}
 if(shot==='result4'){startRace(0);mode='race';raceTime=81.2;damage=3;dist=circ.length;finalPos=5;save.best[0]=81.2;showResult();}
 if(shot==='circuits'){save.unlocked=30;buildCircuits();showPanel('circuits')}
