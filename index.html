@@ -117,8 +117,19 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 #speedo{position:absolute;right:12px;bottom:178px;background:#0f172ad9;border:2px solid #ffffff44;border-radius:18px;padding:7px 13px;text-align:center;min-width:104px;backdrop-filter:blur(5px)}
 #speed{font-size:31px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
 #speedo small{font-weight:900;color:#cbd5e1}
-#nitroWrap{height:9px;background:#ffffff2b;border-radius:99px;margin-top:6px;overflow:hidden}
-#nitroBar{height:100%;width:60%;background:linear-gradient(90deg,#38bdf8,#f97316)}
+#nitroHud{position:absolute;left:50%;transform:translateX(-50%);bottom:252px;width:min(52vw,240px);background:#0f172ad9;border:2px solid #ffffff44;border-radius:16px;padding:6px 10px 8px;text-align:center;backdrop-filter:blur(5px);pointer-events:none}
+#nitroHud .nitroLabel{font-size:12px;font-weight:950;letter-spacing:.12em;color:#fdba74;line-height:1}
+#nitroHud .nitroLabel b{color:#fff;font-variant-numeric:tabular-nums}
+#nitroWrap{height:15px;background:#ffffff26;border:1px solid #ffffff33;border-radius:99px;margin-top:5px;overflow:hidden;position:relative}
+#nitroBar{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#38bdf8 45%,#f97316);transition:width .08s linear}
+#nitroWrap::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#0f172a99 calc(10% - 2px) 10%)}
+#nitroHud.full{border-color:#facc15;box-shadow:0 0 16px #f97316aa}
+#nitroHud.full .nitroLabel{color:#fde047}
+#nitroHud.using{border-color:#38bdf8;box-shadow:0 0 18px #38bdf8cc}
+#nitroHud.empty{opacity:.72}
+#nitroHud.empty .nitroLabel{color:#fca5a5}
+.ctl.nitro.empty{opacity:.45;filter:grayscale(.7)}
+.ctl.nitro.full{box-shadow:0 0 16px #f97316cc,0 7px 18px #0009}
 #damage{position:absolute;left:12px;bottom:118px;background:#0f172ab8;border:2px solid #ffffff33;border-radius:999px;padding:7px 12px;font-weight:950}
 #msg{position:absolute;top:24%;left:0;right:0;padding:0 10px;text-align:center;font-size:clamp(24px,7.4vw,46px);font-weight:950;font-style:italic;text-shadow:0 4px 0 #7f1d1d,0 9px 24px #000;opacity:0;transition:opacity .18s}
 #lights{position:absolute;top:21%;left:50%;transform:translateX(-50%);display:none;gap:10px;background:#111827e8;border:3px solid #ffffff55;padding:16px 18px;border-radius:22px;box-shadow:0 16px 36px #000a}
@@ -390,7 +401,8 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <div id="msg"></div>
   <div id="lights"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div></div>
   <div id="damage">🛠️ Batidas <span id="damageVal">0</span></div>
-  <div id="speedo"><div id="speed">0</div><small>km/h · marcha <span id="gear">1</span></small><div id="nitroWrap"><div id="nitroBar"></div></div></div>
+  <div id="speedo"><div id="speed">0</div><small>km/h · marcha <span id="gear">1</span></small></div>
+  <div id="nitroHud" class="full"><div class="nitroLabel">🔥 NITRO <b id="nitroPct">100%</b></div><div id="nitroWrap"><div id="nitroBar"></div></div></div>
 </div>
 
 <div id="controls">
@@ -572,14 +584,14 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <div class="card">
     <p>🏎️ Na tela inicial, <b>escolha seu piloto</b> (cada um tem um talento: largada, nitro, velocidade, freio ou resistência) e a <b>cor do carro</b>.</p>
     <p>👆 <b>Arraste o dedo</b> para os lados ou use os botões <b>◀ ▶</b> para dirigir. Segure o botão verde <b>⬆ ACELERADOR</b> para o carro ganhar velocidade — soltou, ele alivia o pé e perde velocidade aos poucos.</p>
-    <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — ele recarrega sozinho com o tempo, guarde para as retas de ultrapassagem e saídas de curva.</p>
+    <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — a <b>barra de nitro</b> na tela esvazia enquanto você usa e <b>enche sozinha</b> depois; guarde para as retas de ultrapassagem e saídas de curva.</p>
     <p>🏁 <b>Grid de largada com 10 carros:</b> você larga em <b>P10</b> e precisa ultrapassar os 9 rivais. Sua posição aparece na tela o tempo todo.</p>
     <p>🔁 Cada corrida tem <b>2 voltas</b>. Na <b>2ª volta os rivais ficam mais rápidos</b> e mudam mais de faixa — guarde nitro para o final!</p>
     <p>🏎️ <b>Sem obstáculos na pista</b> — a disputa é só com os rivais. Encostar em outro carro tira velocidade e empurra os dois para o lado, então ultrapasse com espaço!</p>
     <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país. A curva empurra o carro para fora — segure a direção para dentro, alivie o pé nas curvas fechadas e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
-    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (volante que gira, mãos, painel com marcha e velocidade, como o piloto vê). A escolha fica salva.</p>
+    <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (visão ampla, volante que gira, mãos, painel com marcha e velocidade e os <b>retrovisores</b> dos dois lados, como o piloto vê). A escolha fica salva.</p>
     <p>⌨️ No computador: setas ou A/D dirigem, <b>↑ ou W acelera</b>, ↓ freia, Espaço usa o nitro, C troca a câmera.</p>
   </div>
   <button class="btn" data-home>← Voltar</button>
@@ -780,7 +792,7 @@ const cv=$('game');
 let mode='home'; /* home | countdown | race | finishing | podium | result | paused */
 let sel=clamp(save.last||0,0,save.unlocked-1);
 let circ=CIRCUITS[sel];
-let dist=0,speed=0,playerX=0,steerVis=0,raceTime=0,damage=0,nitro=.6;
+let dist=0,speed=0,playerX=0,steerVis=0,raceTime=0,damage=0,nitro=1,nitroCd=0;
 let entities=[],rivals=[],particles=[],confetti=[],shake=0,invuln=0,oilT=0,countT=0,finishT=0,msgT=0,lastBeep=9;
 let racePos=10,finalPos=10,posMsgCd=0,lapShown=1,podiumT=0,podiumStart=0,podiumStandings=[];
 const RIVAL_DEFS=[
@@ -1556,11 +1568,11 @@ function buildCar(F,opt){
  tube(F,haloPts,0.033,dark,1,8);
  beam(F,[0,1.06,-0.24],[0,0.78,-0.42],0.026,dark,1,7);
  for(const s of[-1,1])beam(F,[s*0.45,1.14,0.80],[s*0.46,0.88,0.94],0.033,dark,1,7);
- /* espelhos */
+ /* retrovisores grandes (visiveis na camera cockpit ampla) */
  for(const s of[-1,1]){
-  beam(F,[s*0.38,0.92,-0.28],[s*0.56,1.0,-0.34],0.025,dark,2,6);
-  box(F,s*0.62,1.02,-0.36,0.20,0.11,0.07,dark,1);
-  box(F,s*0.62,1.02,-0.315,0.17,0.085,0.02,rgb('#a9c6d8'),2);}
+  beam(F,[s*0.38,0.94,-0.24],[s*0.52,1.06,-0.30],0.028,dark,2,6);
+  box(F,s*0.58,1.08,-0.32,0.27,0.15,0.08,dark,1);
+  box(F,s*0.58,1.08,-0.275,0.235,0.12,0.02,opt.mirrorTint||rgb('#a9c6d8'),2);}
  /* suspensoes e dutos de freio */
  for(const s of[-1,1]){
   beam(F,[s*0.30,0.62,-1.15],[s*0.78,0.52,-1.78],0.032,carbon,7,6);
@@ -1660,7 +1672,7 @@ function drawScene(){
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
  if(mode==='countdown'){camLocal=[0,7.4,21];lookLocal=[0,0.6,-40];fov=1.12;}
  else if(cam===1){camLocal=[0,1.58,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=1.22+ratio*0.10;}
- else if(cam===2){camLocal=[0,1.30,0.58];lookLocal=[steerVis*2.6,0.30,-32];fov=1.32+ratio*0.10;}
+ else if(cam===2){camLocal=[0,1.50,1.25];lookLocal=[steerVis*2.8,0.12,-32];fov=1.58+ratio*0.05;} /* cockpit amplo: retrovisores dos dois lados no quadro */
  else{const back=mode==='finishing'?11.5:9.4,hh=mode==='finishing'?4.0:2.75;
   camLocal=[(camX-playerX)*ROAD_HALF*0.55,hh,back];
   lookLocal=[steerVis*1.4,0.95,-24];fov=1.10+ratio*0.16;}
@@ -1681,8 +1693,10 @@ function drawScene(){
    spin:(r.d/0.37)%(Math.PI*2),detail:Math.abs(dz)<85,shadowList,flames,nitro:false});
  }
  /* carro do jogador (na camera capo/cockpit ele aparece por dentro) */
+ const behind=carList.filter(r=>r.d<dist-4&&r.d>dist-48).sort((a,b)=>b.d-a.d)[0];
  buildCar(pF,{color:save.color,accent:pilot().accent,num:pilot().num,steer:steerVis,
   spin:wheelSpin,detail:true,shadowList,flames,
+  mirrorTint:behind?mixC(rgb('#a9c6d8'),rgb(behind.color),0.55):null,
   nitro:keys.nitro&&nitro>0&&(mode==='race'),isPlayer:true,hideDriver:cam===2});
  opaqueEnd=vCount;
  buildTransparents(shadowList,flames);
@@ -1808,7 +1822,7 @@ function launchConfetti(){
   vr:(Math.random()-.5)*9,color:cols[i%cols.length]});
 }
 
-/* ---------- audio: musica baixa + motor suave (grave e baixo) ---------- */
+/* ---------- audio: musica baixa + motor suave (grave, volume presente) ---------- */
 const AU={ctx:null,master:null,eng:null,engGain:null,engFilter:null,noiseGain:null,musicTimer:null,step:0,podiumGain:null};
 function audioInit(){
  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
@@ -1887,10 +1901,10 @@ function engineUpdate(){
  AU.eng.o1.frequency.setTargetAtTime(freq,t,0.07);
  AU.eng.o2.frequency.setTargetAtTime(freq*2,t,0.07);
  AU.engFilter.frequency.setTargetAtTime(430+ratio*1050+(throttle?220:0),t,0.12);
- const base=(mode==='race'||mode==='countdown'||mode==='finishing')?(0.014+ratio*0.026+(revving?0.010:0)):0;
+ const base=(mode==='race'||mode==='countdown'||mode==='finishing')?(0.032+ratio*0.058+(revving?0.020:0)):0;
  const vol=base*(throttle?1:0.62);
  AU.engGain.gain.setTargetAtTime(save.sound?vol:0,t,0.12);
- AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.16:0,t,0.12);
+ AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.20:0,t,0.12);
  $('gear').textContent=gear+1;
 }
 function engineStop(){
@@ -1959,7 +1973,7 @@ function goHome(){
 function startRace(idx){
  stopPodiumMusic(.08);$('podium').classList.remove('play');podiumStandings=[];sel=idx;circ=CIRCUITS[idx];save.last=idx;persist();
  entities=genEntities(circ);rivals=makeGrid(circ);racePos=10;finalPos=10;posMsgCd=0;lapShown=1;
- dist=0;speed=0;playerX=0;camX=0;steerVis=0;raceTime=0;damage=0;nitro=.6;
+ dist=0;speed=0;playerX=0;camX=0;steerVis=0;raceTime=0;damage=0;nitro=1;nitroCd=0;
  $('rivalDots').innerHTML=rivals.map(r=>'<div class="rivalDot" style="background:'+r.color+'"></div>').join('');
  invuln=0;oilT=0;shake=0;particles=[];confetti=[];countT=3.6;lastBeep=9;
  mode='countdown';camZoom=0.62;
@@ -2083,6 +2097,13 @@ function updateHUD(){
  $('progress').style.width=p+'%';$('progressCar').style.left=p+'%';
  $('speed').textContent=Math.round(speed*2.90);
  $('nitroBar').style.width=(nitro*100)+'%';
+ $('nitroPct').textContent=Math.round(nitro*100)+'%';
+ const nh=$('nitroHud'),usingN=keys.nitro&&nitro>0&&mode==='race';
+ nh.classList.toggle('using',usingN);
+ nh.classList.toggle('full',nitro>=0.995&&!usingN);
+ nh.classList.toggle('empty',nitro<=0.01);
+ $('btnNitro').classList.toggle('empty',nitro<=0.01);
+ $('btnNitro').classList.toggle('full',nitro>=0.995);
  $('damageVal').textContent=damage;
  const pos=(mode==='finishing'||mode==='result')?finalPos:racePos;
  $('posVal').textContent='P'+pos;
@@ -2143,14 +2164,15 @@ function update(dt){
  if(lap2)top*=1.02; /* 2a volta: todo mundo mais rapido... */
  const usingNitro=keys.nitro&&nitro>0&&!finishing;
  const throttle=keys.accel||usingNitro; /* sem segurar o acelerador, o carro nao ganha velocidade */
- if(usingNitro){top*=1.08;nitro=Math.max(0,nitro-dt*(pilot().bonus==='nitro'?0.24:0.34));
+ if(usingNitro){top*=1.10;nitro=Math.max(0,nitro-dt*(pilot().bonus==='nitro'?0.21:0.30));nitroCd=0.7;
   const px=centerAt(dist)+playerX*roadHalfAt(playerY())*0.94;
   burst(px+(Math.random()-.5)*22,playerY()-8,'#38bdf8',2,90);}
- else nitro=Math.min(1,nitro+dt*0.075);
+ else if(nitroCd>0)nitroCd-=dt; /* pausa curta e a barra volta a encher sozinha */
+ else nitro=Math.min(1,nitro+dt*0.06);
  if(finishing){speed=Math.max(0,speed-24*dt);finishT+=dt;
   if(finishT>1.7){if(finalPos<=3)showPodium();else showResult();return}}
  else if(keys.brake)speed=Math.max(speed>16?16:0,speed-(pilot().bonus==='brake'?96:78)*dt);
- else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?48:pilot().bonus==='accel'?36:31)*dt);
+ else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?52:pilot().bonus==='accel'?36:31)*dt);
  else speed=Math.max(speed>16?16:0,speed-17*dt); /* soltou o acelerador: alivia o pe e perde velocidade aos poucos */
  dist+=speed*dt;
 
