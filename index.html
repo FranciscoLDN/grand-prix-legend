@@ -1209,21 +1209,57 @@ function buildPole(d,lat,side){
  box(F,-side*1.85,7.95,0,0.75,0.22,0.4,dark,2);
  if(circ.visual.night)box(F,-side*1.85,7.82,0,0.65,0.08,0.32,rgb('#ffe9b0'),3);
 }
+const CROWD_SHIRTS=['#c22730','#2456a6','#e8e6e0','#f2b705','#1d7a4f','#e86a17','#7a4fa3','#20242c','#e58bb1','#37a6c9'];
+const CROWD_SKIN=['#8a5a3b','#c68863','#e0ac82','#6e452a','#f0c8a0'];
+function buildCrowdPerson(F,x,y,z,seed,side){
+ const h1=hash(seed*3.17),h2=hash(seed*5.71),h3=hash(seed*8.93);
+ /* torcedor pulando de vez em quando, cada um no seu ritmo */
+ const bob=h3>0.55?Math.max(0,Math.sin(demoT*3.4+h1*22))*0.13:Math.sin(demoT*1.6+h1*22)*0.025;
+ const yy=y+bob,shirt=rgb(CROWD_SHIRTS[Math.floor(h1*CROWD_SHIRTS.length)%CROWD_SHIRTS.length]);
+ const skin=rgb(CROWD_SKIN[Math.floor(h2*CROWD_SKIN.length)%CROWD_SKIN.length]);
+ const wdt=0.23+h2*0.05;
+ /* tronco e cabeca virados para a pista (plano YZ na frente do degrau) */
+ quad(fp(F,x,yy,z-wdt),fp(F,x,yy,z+wdt),fp(F,x,yy+0.62,z+wdt*0.88),fp(F,x,yy+0.62,z-wdt*0.88),shirt,0);
+ quad(fp(F,x,yy+0.64,z-0.13),fp(F,x,yy+0.64,z+0.13),fp(F,x,yy+0.94,z+0.12),fp(F,x,yy+0.94,z-0.12),skin,0);
+ if(h3>0.72){ /* bone */
+  quad(fp(F,x,yy+0.88,z-0.16),fp(F,x,yy+0.88,z+0.16),fp(F,x,yy+1.0,z+0.14),fp(F,x,yy+1.0,z-0.14),
+       rgb(CROWD_SHIRTS[Math.floor(h2*CROWD_SHIRTS.length)%CROWD_SHIRTS.length]),0);}
+ if(h1>0.86){ /* bandeirinha levantada */
+  beam(F,[x,yy+0.55,z+wdt],[x,yy+1.35,z+wdt+0.12],0.022,rgb('#d8d5cc'),0,4);
+  quad(fp(F,x,yy+1.08,z+wdt+0.12),fp(F,x,yy+1.08,z+wdt+0.72),
+       fp(F,x,yy+1.38,z+wdt+0.72),fp(F,x,yy+1.38,z+wdt+0.12),shirt,0);}
+}
 function buildGrandstand(d,lat,side){
  const F=trackFrame(d,lat),th=circ.visual;
  const conc=rgb('#b9bcc0'),dark=rgb('#232830'),acc=rgb(th.accent);
- /* arquibancada em degraus virada para a pista */
- for(let t=0;t<5;t++)
-  box(F,side*(t*1.15),0.7+t*0.85,0,2.4,1.4+t*1.7,30,mulC(conc,0.92-t*0.05),0);
- /* torcida: plano inclinado com pontinhos */
- const a=fp(F,-side*1.1,1.5,-14.6),b=fp(F,-side*1.1,1.5,14.6),
-       c=fp(F,side*4.4,5.6,14.6),e=fp(F,side*4.4,5.6,-14.6);
- quad(a,b,c,e,rgb('#8d7f74'),6);
+ const near=d-dist<350;
+ /* degraus de verdade: cada fileira sobe 0.9 e recua 1.25, frente virada p/ pista */
+ for(let t=0;t<5;t++){
+  const top=1.15+t*0.9;
+  box(F,side*(-2.2+t*1.25),top/2,0,1.35,top,30,mulC(conc,0.94-t*0.045),0);
+  box(F,side*(-2.2+t*1.25),top+0.03,0,1.35,0.07,30,mulC(acc,0.55),1); /* assento */
+ }
+ box(F,side*3.15,3.1,0,0.5,6.2,30,mulC(conc,0.78),0); /* parede do fundo */
+ /* PUBLICO: fileiras de torcedores em todos os degraus */
+ if(near){
+  for(let t=0;t<5;t++){
+   const top=1.15+t*0.9,x=side*(-2.55+t*1.25);
+   for(let i=0;i<34;i++){
+    const seed=d*0.37+t*101+i*7.3+side*13;
+    if(hash(seed*1.31)<0.14)continue; /* alguns lugares vazios */
+    buildCrowdPerson(F,x,top+0.06,-14.2+i*0.86+(hash(seed)-0.5)*0.2,seed,side);
+   }
+  }
+ }else{ /* longe: plano inclinado com pontinhos de torcida */
+  const a=fp(F,-side*2.7,1.6,-14.6),b=fp(F,-side*2.7,1.6,14.6),
+        c=fp(F,side*2.6,5.9,14.6),e=fp(F,side*2.6,5.9,-14.6);
+  quad(a,b,c,e,rgb('#8d7f74'),6);
+ }
  /* cobertura e colunas */
- box(F,side*2.2,8.3,0,9.5,0.28,32,rgb('#4a5058'),2);
- box(F,side*2.2,8.05,0,9.5,0.12,32,mulC(acc,0.8),1);
- for(const zz of[-14,-7,0,7,14])beam(F,[side*5.6,5.4,zz],[side*5.6,8.2,zz],0.11,dark,2,6);
- box(F,-side*1.35,0.55,0,0.25,1.1,30,acc,1); /* faixa da frente */
+ box(F,side*0.4,7.9,0,8.6,0.28,32,rgb('#4a5058'),2);
+ box(F,side*0.4,7.66,0,8.6,0.12,32,mulC(acc,0.8),1);
+ for(const zz of[-14,-7,0,7,14])beam(F,[side*3.1,5.2,zz],[side*3.1,7.8,zz],0.11,dark,2,6);
+ box(F,-side*2.95,0.55,0,0.25,1.1,30,acc,1); /* faixa da frente */
 }
 function buildProp(kind,d,lat,side,k){
  const F=trackFrame(d,lat),th=circ.visual,night=th.night;
@@ -1523,8 +1559,8 @@ function buildCar(F,opt){
   box(F,s*0.66,0.40,-1.80,0.20,0.42,0.55,carbon,7);
   box(F,s*0.68,0.42,1.80,0.20,0.44,0.58,carbon,7);}
  /* rodas */
- buildWheel(F,-0.84,-1.80,0.365,0.44,opt.spin,steer*0.42,detail,acc);
- buildWheel(F, 0.84,-1.80,0.365,0.44,opt.spin,steer*0.42,detail,acc);
+ buildWheel(F,-0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
+ buildWheel(F, 0.84,-1.80,0.365,0.44,opt.spin,-steer*0.52,detail,acc);
  buildWheel(F,-0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
  buildWheel(F, 0.86, 1.80,0.375,0.47,opt.spin,0,detail,acc);
  /* asa traseira: beam wing, plano principal, flap DRS, endplates */
@@ -2109,7 +2145,7 @@ function update(dt){
  /* forca centrifuga: a curva empurra o carro para fora */
  playerX=clamp(playerX+(steer*steerPower-bend*speed*speed*0.38)*dt,-0.86,0.86);
  camX=lerp(camX,playerX,Math.min(1,dt*(effCam()?13:4.6))); /* chase: atraso suave | capo/cockpit: grudada no carro */
- steerVis=lerp(steerVis,clamp(steer,-1.25,1.25),dt*9);
+ steerVis=lerp(steerVis,clamp(steer+clamp(bend*750,-0.85,0.85),-1.3,1.3),dt*9); /* pneu vira p/ lado da curva */
  if(Math.abs(playerX)>0.80&&speed>24){speed-=20*dt; /* zebra treme */
   if(Math.random()<.3)burst(centerAt(dist)+playerX*roadHalfAt(playerY())*.94,playerY()-6,'#d6d3cd',1,80);}
 
@@ -2145,7 +2181,7 @@ function update(dt){
    const vxT=clamp((laneT-r.x)*2.2,-1.35,1.35);
    r.vx=lerp(r.vx||0,vxT,Math.min(1,dt*6));
    r.x=clamp(r.x+r.vx*dt,-0.82,0.82);
-   r.steerVis=clamp(r.vx*0.85,-1,1);
+   r.steerVis=clamp(r.vx*0.85+clamp(curveBend(r.d)*650,-0.8,0.8),-1.25,1.25);
    if(r.d>=circ.length)r.finished=true;
   }else{r.cur=Math.max(16,r.cur-22*dt);r.d+=r.cur*dt;}
  }
