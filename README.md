@@ -39,8 +39,12 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 23 controle e botao horizontal` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 24 tela SNES 5 voltas pitstop` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 
 - **JWJ Produções (Versão 17)**: selo JWJ Produções na tela inicial e na descrição do app instalado.
+
+- **Tela estilo Nigel Mansell SNES + 5 voltas + pit stop (Versão 24)**: HUD retrô quadrado com scanlines e painel inferior LAP/PNEUS/COMBUSTÍVEL/PIT STOP. Corrida de **5 voltas** (volta mais curta para não ficar longa demais no celular); pneus e combustível gastam e o carro perde ritmo. Nas voltas 2–4, perto da largada/chegada, botão amarelo **ENTRAR NO BOX** (tecla P ou LB/L1): animação da equipe por ~6s, pneus/combustível/nitro renovados, perdendo tempo e posições. Rivais também param uma vez (voltas 2–4). Parar é estratégia: sem parar dá para tentar, mas o fim fica lento.
+
+- **Sensação de velocidade absurda (junto da Versão 24)**: velocidade máxima e aceleração maiores, FOV abre forte com a velocidade nas 3 câmeras, câmera atrás recua e abaixa, vibração em alta velocidade, vinheta e 38 linhas de velocidade longas nas bordas.
