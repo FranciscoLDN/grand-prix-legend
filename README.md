@@ -1,22 +1,24 @@
-# Grand Prix Legend F1 — 30 Circuitos
+# Grand Prix Legend F1 — 30 Circuitos (Versão 3)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
 ## O jogo
 
-- **Carro de Fórmula 1 visto de cima**, desenhado com volume 3D (sombra, degradês, halo, asas, pneus), com 8 cores para escolher.
-- **30 circuitos nomeados por países**, cada um com cenário próprio: Austrália, China, Japão, Bahrein, Arábia Saudita, Estados Unidos, Itália, Mônaco, Espanha, Canadá, Áustria, Reino Unido, Hungria, Bélgica, Holanda, Azerbaijão, Singapura, México, Catar, Emirados Árabes, França, Alemanha, Portugal, Turquia, Malásia, Coreia do Sul, Índia, Argentina, África do Sul e a final no **Brasil (Interlagos)**.
-- Pista em perspectiva 3D com curvas, zebras vermelho/branco, torcida, árvores, prédios, palmeiras, deserto e circuitos noturnos com neon.
-- **Obstáculos**: cones, barreiras, pilhas de pneus, óleo na pista (o carro escorrega) e carros rivais para ultrapassar. Bater perde velocidade e amassa o carro.
-- **Quanto mais avança, mais rápido e difícil**: a velocidade sobe dentro da corrida e a cada circuito; os obstáculos ficam mais frequentes.
-- Controles: arrastar o dedo, botões ◀ ▶ na tela, freio 🛑 e nitro 🔥 (moedas enchem o nitro). No computador: setas/WASD e Espaço.
-- Largada com luzes vermelhas, velocímetro com marchas, barra de progresso até a bandeira.
-- **Linha de chegada quadriculada com bandeirada 🏁**, confetes, **troféu 🏆 a cada circuito completado**, estrelas, recorde de tempo e **música de vitória**.
-- **Som**: música de fundo bem baixinha e **barulho de motor de Fórmula 1** que sobe de giro com a velocidade e troca de marcha, tudo sintetizado no aparelho, sem arquivos. Botão de ligar/desligar som. No celular, o áudio só começa após o primeiro toque (regra do navegador).
-- Progresso salvo no aparelho: circuitos liberados, troféus, recordes e cor do carro.
+- **Grid de largada com 10 carros**: você larga em **P10** contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
+- **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
+- **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**. Fora do pódio (P4–P10), o próximo circuito não libera e o botão vira "Tentar de novo — rumo ao P3". Estrelas: P1 = 3, P2 = 2, P3 = 1.
+- **Tela inicial nova estilo colagem** (Versão 3): fundo de papel amassado, bandeiras quadriculadas cruzadas, carro de F1 de lado na cor e número do piloto escolhido, estrelas e serpentinas vermelhas, pneu nos cantos, traçado de pista e o menu numa folha de papel com clipe e fita adesiva.
+- **Escolha de piloto e carro** na tela inicial: 6 pilotos com número, capacete e talento próprio — Você #1 (equilibrado), Rafa #7 (largada forte), Nina #27 (nitro dura mais), Theo #33 (velocidade máxima +2%), Maya #5 (freio mais forte) e Enzo #99 (batida perde menos velocidade) — mais 8 cores de carro para combinar.
+- **Carros mais realistas**, vistos de cima com proporções de F1: asa dianteira com vários elementos e endplates, bico longo com número, suspensão, pneus largos com faixa do composto e calotas com raios girando, sidepods com entrada de ar, espelhos, halo, capacete com viseira, airbox, barbatana, escapamento, luz de chuva piscando e asa traseira com DRS.
+- **Sensação de velocidade forte**: o mundo passa bem mais rápido, aceleração e freio mais fortes, linhas de velocidade nas bordas, vinheta em alta velocidade e velocímetro até ~350 km/h. Quanto mais avança no circuito, mais rápido e difícil fica.
+- **30 circuitos nomeados por países**, cada um com cenário próprio, terminando na final no **Brasil (Interlagos)**. Pista em perspectiva 3D com curvas, zebras, torcida, árvores, prédios, palmeiras, deserto e circuitos noturnos com neon.
+- **Obstáculos**: cones, barreiras, pilhas de pneus e óleo (o carro escorrega). Bater perde velocidade — e os rivais passam de volta.
+- Controles: arrastar o dedo, botões ◀ ▶ na tela, freio 🛑 e nitro 🔥 (moedas 🪙 enchem o nitro). No computador: setas/WASD e Espaço.
+- **Som**: música de fundo bem baixinha, **barulho de motor de Fórmula 1** que sobe de giro com a velocidade e troca de marcha, e **fanfarra de vitória** no pódio. Botão de ligar/desligar som. No celular, o áudio só começa após o primeiro toque (regra do navegador).
+- Progresso salvo no aparelho: circuitos liberados, troféus, recordes, piloto e cor do carro.
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório → commit → **Push origin** → importar/atualizar na Vercel → abrir o link e conferir “Versão 1” no rodapé do menu.
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir “Versão 3” no rodapé do menu (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
