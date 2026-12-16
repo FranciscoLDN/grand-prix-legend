@@ -111,7 +111,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
 #camBtn small{display:block;font-size:9.5px;letter-spacing:.06em;color:#cbd5e1}
 #camBtn:active{background:#991b1b;transform:scale(.94)}
 body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
-#speedo{position:absolute;right:12px;bottom:118px;background:#0f172ad9;border:2px solid #ffffff44;border-radius:18px;padding:7px 13px;text-align:center;min-width:104px;backdrop-filter:blur(5px)}
+#speedo{position:absolute;right:12px;bottom:178px;background:#0f172ad9;border:2px solid #ffffff44;border-radius:18px;padding:7px 13px;text-align:center;min-width:104px;backdrop-filter:blur(5px)}
 #speed{font-size:31px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
 #speedo small{font-weight:900;color:#cbd5e1}
 #nitroWrap{height:9px;background:#ffffff2b;border-radius:99px;margin-top:6px;overflow:hidden}
@@ -123,9 +123,15 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 .light{width:42px;height:42px;border-radius:50%;background:#374151;border:3px solid #0008}
 .light.red{background:#ef4444;box-shadow:0 0 24px #ef4444}
 .light.green{background:#22c55e;box-shadow:0 0 24px #22c55e}
-#controls{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:none;justify-content:space-between;padding:0 14px;pointer-events:none}
+#controls{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none}
 #controls.on{display:flex}
 .ctlGroup{display:flex;gap:11px;pointer-events:auto}
+.ctlGroup.pedals{display:grid;grid-template-columns:64px 84px;grid-template-rows:58px 94px;gap:9px;align-items:end}
+.ctlGroup.pedals .ctl{width:64px;height:64px;font-size:25px}
+.ctlGroup.pedals #btnNitro{width:64px;height:58px;border-radius:20px}
+.ctlGroup.pedals #btnAccel{grid-row:1/3;grid-column:2;width:84px;height:161px;border-radius:28px;background:#14532dcc;font-size:38px}
+.ctlGroup.pedals #btnAccel small{font-size:9.5px;letter-spacing:0}
+.ctlGroup.pedals #btnAccel:active,.ctlGroup.pedals #btnAccel.held{background:#16a34a}
 .ctl{width:76px;height:76px;border-radius:50%;border:3px solid #ffffff88;background:#0f172acc;color:#fff;font-size:31px;font-weight:950;cursor:pointer;box-shadow:0 7px 18px #0009;backdrop-filter:blur(4px);touch-action:none;user-select:none;-webkit-user-select:none}
 .ctl small{display:block;font-size:10.5px;letter-spacing:.04em}
 .ctl:active,.ctl.held{background:#dc2626;transform:scale(.94)}
@@ -144,7 +150,7 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
 .stat span{font-size:12px;font-weight:900;color:#64748b}
 #stars{font-size:38px;letter-spacing:5px;margin-top:8px;text-shadow:0 4px 12px #000}
 @media (max-width:385px){.swatch{width:24px;height:24px}#swatches{gap:6px}}
-@media (max-height:700px){.logo h1{font-size:46px}.logo{margin-top:34px}.hero{height:104px}.flags{width:116px}.spacer{min-height:10px}.btn{padding:12px}.btn.play{font-size:21px;padding:14px}#trophy{font-size:84px}.ctl{width:66px;height:66px}}
+@media (max-height:700px){.logo h1{font-size:46px}.logo{margin-top:34px}.hero{height:104px}.flags{width:116px}.spacer{min-height:10px}.btn{padding:12px}.btn.play{font-size:21px;padding:14px}#trophy{font-size:84px}.ctl{width:66px;height:66px}.ctlGroup.pedals{grid-template-columns:58px 76px;grid-template-rows:52px 82px}.ctlGroup.pedals .ctl{width:58px;height:58px}.ctlGroup.pedals #btnNitro{width:58px;height:52px}.ctlGroup.pedals #btnAccel{width:76px;height:143px}#speedo{bottom:162px}}
 
 
 /* ===== Versao 13: podio animado de 10 segundos ===== */
@@ -389,9 +395,10 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
     <button class="ctl" id="btnLeft">◀<small>ESQ.</small></button>
     <button class="ctl" id="btnRight">▶<small>DIR.</small></button>
   </div>
-  <div class="ctlGroup">
-    <button class="ctl" id="btnBrake">🛑<small>FREIO</small></button>
+  <div class="ctlGroup pedals">
     <button class="ctl nitro" id="btnNitro">🔥<small>NITRO</small></button>
+    <button class="ctl" id="btnAccel" aria-label="Acelerador">⬆<small>ACELERADOR</small></button>
+    <button class="ctl" id="btnBrake">🛑<small>FREIO</small></button>
   </div>
 </div>
 
@@ -560,7 +567,7 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
   <div class="sub">Acelere, ultrapasse e cruze a linha de chegada!</div>
   <div class="card">
     <p>🏎️ Na tela inicial, <b>escolha seu piloto</b> (cada um tem um talento: largada, nitro, velocidade, freio ou resistência) e a <b>cor do carro</b>.</p>
-    <p>👆 <b>Arraste o dedo</b> para os lados ou use os botões <b>◀ ▶</b> para dirigir.</p>
+    <p>👆 <b>Arraste o dedo</b> para os lados ou use os botões <b>◀ ▶</b> para dirigir. Segure o botão verde <b>⬆ ACELERADOR</b> para o carro ganhar velocidade — soltou, ele alivia o pé e perde velocidade aos poucos.</p>
     <p>🛑 <b>Freio</b> para não bater no carro da frente. 🔥 <b>Nitro</b> para acelerar e ultrapassar — ele recarrega sozinho com o tempo, guarde para as retas de ultrapassagem e saídas de curva.</p>
     <p>🏁 <b>Grid de largada com 10 carros:</b> você larga em <b>P10</b> e precisa ultrapassar os 9 rivais. Sua posição aparece na tela o tempo todo.</p>
     <p>🔁 Cada corrida tem <b>2 voltas</b>. Na <b>2ª volta os rivais ficam mais rápidos</b> e mudam mais de faixa — guarde nitro para o final!</p>
@@ -569,7 +576,7 @@ body[data-cam="2"] #speedo,body[data-cam="2"] #damage{display:none}
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
     <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (volante que gira, mãos, painel com marcha e velocidade, como o piloto vê). A escolha fica salva.</p>
-    <p>⌨️ No computador: setas ou A/D dirigem, ↓ freia, ↑ ou Espaço usa o nitro, C troca a câmera.</p>
+    <p>⌨️ No computador: setas ou A/D dirigem, <b>↑ ou W acelera</b>, ↓ freia, Espaço usa o nitro, C troca a câmera.</p>
   </div>
   <button class="btn" data-home>← Voltar</button>
 </section>
@@ -806,7 +813,7 @@ function cycleCam(){
  audioInit();tone(660,.09,'sine',.06);tone(990,.11,'sine',.06,.07);
  if(mode==='race'||mode==='finishing')showMsg('📷 Câmera: '+CAMS[camMode],0.9);
 }
-const keys={left:false,right:false,brake:false,nitro:false};
+const keys={left:false,right:false,brake:false,nitro:false,accel:false};
 let dragX=null;
 
 function genEntities(c){return []} /* sem moedas nem obstaculos: pista limpa */
@@ -1797,7 +1804,7 @@ function launchConfetti(){
   vr:(Math.random()-.5)*9,color:cols[i%cols.length]});
 }
 
-/* ---------- audio: musica baixa + motor de F1 ---------- */
+/* ---------- audio: musica baixa + motor suave (grave e baixo) ---------- */
 const AU={ctx:null,master:null,eng:null,engGain:null,engFilter:null,noiseGain:null,musicTimer:null,step:0,podiumGain:null};
 function audioInit(){
  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
@@ -1842,22 +1849,23 @@ function startMusic(){
   AU.step++;
  },235);
 }
-/* motor: ronco agudo de F1 que sobe com a velocidade e troca de marcha */
+/* motor suave: grave, baixo e sem o agudo irritante — sobe de giro com a
+   velocidade, responde ao acelerador e fica quietinho ao aliviar o pe */
 function engineStart(){
  if(!AU.ctx||AU.eng)return;
  const c=AU.ctx;
- AU.engFilter=c.createBiquadFilter();AU.engFilter.type='lowpass';AU.engFilter.frequency.value=900;AU.engFilter.Q.value=2;
+ AU.engFilter=c.createBiquadFilter();AU.engFilter.type='lowpass';AU.engFilter.frequency.value=520;AU.engFilter.Q.value=0.6;
  AU.engGain=c.createGain();AU.engGain.gain.value=0;
- const o1=c.createOscillator();o1.type='sawtooth';o1.frequency.value=80;
- const o2=c.createOscillator();o2.type='square';o2.frequency.value=160;
- const g2=c.createGain();g2.gain.value=0.45;
+ const o1=c.createOscillator();o1.type='triangle';o1.frequency.value=52;
+ const o2=c.createOscillator();o2.type='sine';o2.frequency.value=104;
+ const g2=c.createGain();g2.gain.value=0.20;
  o1.connect(AU.engFilter);o2.connect(g2);g2.connect(AU.engFilter);
  AU.engFilter.connect(AU.engGain);AU.engGain.connect(AU.master);
- /* ruido do escapamento */
+ /* sopro bem baixinho do escapamento (grave, sem chiado) */
  const len=c.sampleRate*1,buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);
- for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;
+ let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.04*w)/1.04;ch[i]=last*3.2;}
  const ns=c.createBufferSource();ns.buffer=buf;ns.loop=true;
- const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=0.7;
+ const nf=c.createBiquadFilter();nf.type='lowpass';nf.frequency.value=420;nf.Q.value=0.5;
  AU.noiseGain=c.createGain();AU.noiseGain.gain.value=0;
  ns.connect(nf);nf.connect(AU.noiseGain);AU.noiseGain.connect(AU.master);
  o1.start();o2.start();ns.start();
@@ -1868,14 +1876,17 @@ function engineUpdate(){
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
  const gear=clamp(Math.floor(ratio*7),0,6);
  const rpmFrac=(ratio*7)%1;
- const freq=70+gear*18+rpmFrac*225+ratio*80+(keys.nitro&&nitro>0?46:0);
+ const throttle=(keys.accel||(keys.nitro&&nitro>0))&&!keys.brake;
+ const revving=mode==='countdown'&&throttle;
+ const freq=48+gear*9+rpmFrac*105+ratio*38+(revving?72:throttle?14:0);
  const t=AU.ctx.currentTime;
- AU.eng.o1.frequency.setTargetAtTime(freq,t,0.045);
- AU.eng.o2.frequency.setTargetAtTime(freq*2.01,t,0.045);
- AU.engFilter.frequency.setTargetAtTime(750+ratio*3500,t,0.08);
- const vol=(mode==='race'||mode==='countdown'||mode==='finishing')?(0.05+ratio*0.085):0;
- AU.engGain.gain.setTargetAtTime(save.sound?vol:0,t,0.09);
- AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.42:0,t,0.09);
+ AU.eng.o1.frequency.setTargetAtTime(freq,t,0.07);
+ AU.eng.o2.frequency.setTargetAtTime(freq*2,t,0.07);
+ AU.engFilter.frequency.setTargetAtTime(430+ratio*1050+(throttle?220:0),t,0.12);
+ const base=(mode==='race'||mode==='countdown'||mode==='finishing')?(0.014+ratio*0.026+(revving?0.010:0)):0;
+ const vol=base*(throttle?1:0.62);
+ AU.engGain.gain.setTargetAtTime(save.sound?vol:0,t,0.12);
+ AU.noiseGain.gain.setTargetAtTime(save.sound?vol*0.16:0,t,0.12);
  $('gear').textContent=gear+1;
 }
 function engineStop(){
@@ -2111,7 +2122,7 @@ function update(dt){
   lights.forEach((l,i)=>{l.className='light'+(countT>0.6?(i<clamp(4-n,0,5)?' red':''):' green')});
   speed=0;
   if(n!==lastBeep&&n>=0&&n<=3){lastBeep=n;tone(n===0?880:440,.22,'square',.09)}
-  if(countT<=0){mode='race';$('lights').classList.remove('on');showMsg('🟢 VAI! P10 → RUMO AO P3!',1.5)}
+  if(countT<=0){mode='race';$('lights').classList.remove('on');showMsg('🟢 VAI! SEGURE O ACELERADOR ⬆',1.5)}
   engineUpdate();updateHUD();return;
  }
 
@@ -2127,14 +2138,16 @@ function update(dt){
  const lap2=dist>=circ.lap;
  if(lap2)top*=1.02; /* 2a volta: todo mundo mais rapido... */
  const usingNitro=keys.nitro&&nitro>0&&!finishing;
+ const throttle=keys.accel||usingNitro; /* sem segurar o acelerador, o carro nao ganha velocidade */
  if(usingNitro){top*=1.08;nitro=Math.max(0,nitro-dt*(pilot().bonus==='nitro'?0.24:0.34));
   const px=centerAt(dist)+playerX*roadHalfAt(playerY())*0.94;
   burst(px+(Math.random()-.5)*22,playerY()-8,'#38bdf8',2,90);}
  else nitro=Math.min(1,nitro+dt*0.075);
  if(finishing){speed=Math.max(0,speed-24*dt);finishT+=dt;
   if(finishT>1.7){if(finalPos<=3)showPodium();else showResult();return}}
- else if(keys.brake)speed=Math.max(16,speed-(pilot().bonus==='brake'?96:78)*dt);
- else speed+=clamp(top-speed,-68*dt,(usingNitro?48:pilot().bonus==='accel'?36:31)*dt);
+ else if(keys.brake)speed=Math.max(speed>16?16:0,speed-(pilot().bonus==='brake'?96:78)*dt);
+ else if(throttle)speed+=clamp(top-speed,-68*dt,(usingNitro?48:pilot().bonus==='accel'?36:31)*dt);
+ else speed=Math.max(speed>16?16:0,speed-17*dt); /* soltou o acelerador: alivia o pe e perde velocidade aos poucos */
  dist+=speed*dt;
 
  /* direcao */
@@ -2305,13 +2318,14 @@ $('btnNext').onclick=()=>{if(finalPos>3)startRace(sel);
 
 function bindBtn(id,key){
  const el=$(id);
- const on=e=>{e.preventDefault();audioInit();keys[key]=true;el.classList.add('held')};
+ const on=e=>{e.preventDefault();audioInit();keys[key]=true;el.classList.add('held');
+  try{el.setPointerCapture(e.pointerId)}catch(err){}};
  const off=e=>{e.preventDefault();keys[key]=false;el.classList.remove('held')};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
  el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);
 }
 bindBtn('btnLeft','left');bindBtn('btnRight','right');
-bindBtn('btnBrake','brake');bindBtn('btnNitro','nitro');
+bindBtn('btnBrake','brake');bindBtn('btnNitro','nitro');bindBtn('btnAccel','accel');
 
 cv.addEventListener('pointerdown',e=>{audioInit();
  if(mode==='race'){const r=cv.getBoundingClientRect();
@@ -2322,7 +2336,7 @@ cv.addEventListener('pointermove',e=>{if(dragX!==null&&mode==='race'){
 for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>dragX=null);
 
 const KEYMAP={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',
- ArrowDown:'brake',s:'brake',S:'brake',ArrowUp:'nitro',w:'nitro',W:'nitro',' ':'nitro'};
+ ArrowDown:'brake',s:'brake',S:'brake',ArrowUp:'accel',w:'accel',W:'accel',' ':'nitro',Shift:'nitro'};
 addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){cycleCam();return}const k=KEYMAP[e.key];if(k){keys[k]=true;audioInit();e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KEYMAP[e.key];if(k)keys[k]=false});
 document.addEventListener('pointerdown',audioInit,{once:true});

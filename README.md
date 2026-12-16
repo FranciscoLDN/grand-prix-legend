@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 14)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 15)
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
@@ -7,6 +7,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Grid de largada com 10 carros**: você larga em **P10** contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
 - **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**.
+- **Som suave + botão acelerador (Versão 15)**: o barulho do motor ficou grave e bem mais baixo (sem o agudo irritante), responde ao acelerador e aquieta ao aliviar o pé. Novo botão verde **⬆ ACELERADOR** (segurar para ganhar velocidade; soltar alivia o pé e o carro perde velocidade aos poucos; no computador, ↑ ou W acelera e Espaço é o nitro).
 - **Público nas arquibancadas (Versão 14)**: degraus refeitos e fileiras de torcedores coloridos em todos os degraus (pulando, de boné e com bandeirinhas), e os **pneus da frente viram para o lado da curva** (o ângulo estava invertido e agora acompanha também a curvatura da pista, no jogador e nos rivais).
 - **Pódio animado de 10 segundos (Versão 13)**: ao terminar em P1, P2 ou P3, os três primeiros colocados reais da corrida sobem aos degraus (3º, depois 2º, depois o campeão), pulando e acenando com as **taças de ouro, prata e bronze** numeradas, nome/número/cor de cada piloto, coroa no campeão, confete, champanhe, holofotes, torcida e **música de vitória sincronizada**; depois abre a tela de resultado. Botão “Pular »” aparece após 1,5s para quem já viu.
 - Fora do pódio (P4–P10), o próximo circuito não libera e o botão vira "Tentar de novo — rumo ao P3". Estrelas: P1 = 3, P2 = 2, P3 = 1.
@@ -23,12 +24,12 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 - **Versão 5**: carro de F1 redesenhado no estilo da referência vista de cima — longo e estreito, bico fino com espinha branca, sidepods e tampa do motor brancos sobre a cor da equipe, asas e assoalho em carbono preto, pneus slick largos com aros escuros.
 - **Versão 4**: cores do carro dentro do layout da tela inicial, **pista mais larga**, **sem obstáculos**, **mais velocidade** e **física dos carros ajustada** — ninguém atravessa ninguém: quem vem atrás segura atrás do rival, desvia para o lado livre e, ao encostar, os carros se empurram e perdem velocidade.
 - **2 voltas por corrida**: na 2ª volta os rivais ficam mais rápidos e mudam mais de faixa (dificuldade maior), com aviso na tela e "Volta 1/2 · 2/2" no topo.
-- Controles: arrastar o dedo, botões ◀ ▶ na tela, freio 🛑, nitro 🔥 (recarrega sozinho) e botão 📷 de câmera. No computador: setas/WASD, Espaço (nitro) e C (câmera).
-- **Som**: música de fundo bem baixinha, **barulho de motor de Fórmula 1** que sobe de giro com a velocidade e troca de marcha, e **música de vitória de 10 segundos** na animação do pódio. Botão de ligar/desligar som. No celular, o áudio só começa após o primeiro toque (regra do navegador).
+- Controles: arrastar o dedo, botões ◀ ▶ na tela, **⬆ acelerador (segurar)**, freio 🛑, nitro 🔥 (recarrega sozinho) e botão 📷 de câmera. No computador: setas/WASD (↑/W acelera), Espaço (nitro) e C (câmera).
+- **Som**: música de fundo bem baixinha, **som de motor grave e baixinho** que sobe de giro com a velocidade, responde ao acelerador e troca de marcha, e **música de vitória de 10 segundos** na animação do pódio. Botão de ligar/desligar som. No celular, o áudio só começa após o primeiro toque (regra do navegador).
 - Progresso salvo no aparelho: circuitos liberados, troféus, recordes, piloto, cor do carro e câmera escolhida.
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir o público nas arquibancadas e os pneus da frente virando na curva (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app e conferir o som do motor mais suave e o botão verde **ACELERADOR** na corrida (segurar para acelerar) (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.

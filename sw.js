@@ -1,4 +1,4 @@
-const CACHE='grand-prix-legend-v14-publico-pneu-curva';
+const CACHE='grand-prix-legend-v15-som-suave-acelerador';
 const FILES=['./','index.html','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
