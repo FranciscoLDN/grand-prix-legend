@@ -598,7 +598,7 @@ body[data-cam="2"] .vmirror{display:block}
     <p>🏁 <b>Grid de largada com 10 carros:</b> você larga em <b>P10</b> e precisa ultrapassar os 9 rivais. Sua posição aparece na tela o tempo todo.</p>
     <p>🔁 Cada corrida tem <b>2 voltas</b>. Na <b>2ª volta os rivais ficam mais rápidos</b> e mudam mais de faixa — guarde nitro para o final!</p>
     <p>🏎️ <b>Sem obstáculos na pista</b> — a disputa é só com os rivais. Encostar em outro carro tira velocidade e empurra os dois para o lado, então ultrapasse com espaço!</p>
-    <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país. A curva empurra o carro para fora — segure a direção para dentro, alivie o pé nas curvas fechadas e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
+    <p>🛣️ Agora é <b>3D de verdade</b>: carros, pista e arquibancadas modelados em 3D, com <b>curvas de verdade</b> em cada país — incluindo <b>curvas fechadas</b> e <b>sequências em S</b> (esquerda-direita sem respiro), em lugares diferentes em cada circuito. A curva empurra o carro para fora — segure a direção para dentro, <b>freie antes das fechadas</b>, vire rápido para o outro lado no S e use as placas <b>»» / ««</b> para saber para que lado a pista vira!</p>
     <p>⚡ Velocidade de Fórmula 1 de verdade: o velocímetro chega perto de <b>300 km/h</b> já no primeiro circuito e perto de <b>350 km/h</b> na final. Quanto mais você avança, <b>mais rápido e difícil</b> fica. Só ganha a <b>bandeirada com troféu 🏆</b> e passa de fase quem cruza a linha <b>até em 3º lugar (P3)</b>. Fora do pódio, tem que tentar de novo!</p>
     <p>🏆 Chegando ao <b>pódio (P1, P2 ou P3)</b>, os três pilotos sobem aos degraus com as <b>taças de 1º, 2º e 3º lugar</b> numa animação de <b>10 segundos</b>, com confete, champanhe e música de vitória.</p>
     <p>📷 <b>3 câmeras 3D</b>: toque no botão <b>📷</b> durante a corrida (ou tecla <b>C</b> no computador) para trocar entre <b>atrás do carro</b>, <b>capô</b> (bico, halo e pneus dianteiros) e <b>cockpit</b> (olho do piloto, volante que gira no terço de baixo da tela, mãos, painel com marcha e velocidade, bico e pneus dianteiros na frente e <b>retrovisores</b> nas bordas mostrando quem vem atrás, como nos jogos de celular). A escolha fica salva.</p>
@@ -847,12 +847,58 @@ function genEntities(c){return []} /* sem moedas nem obstaculos: pista limpa */
    centerline(d) = deslocamento lateral do centro da pista (em meias-pistas),
    mesma volta a cada volta (periodo = tamanho da volta), reta na largada/chegada */
 function curvePhase(k){return hash(circ.i*17.31+k*9.17)*Math.PI*2}
-function centerline(d){
+/* Tracado por circuito: alem das curvas amplas, cada volta tem
+   2 curvas fechadas (deslocamento lateral rapido, tipo hairpin/chicane)
+   e 2 complexos em S (dois deslocamentos opostos em sequencia).
+   Posicao, lado, largura e forca mudam por pais; alguns circuitos
+   ganham um terceiro S. Tudo deterministico e igual nas 2 voltas. */
+function curveFeatures(){
+ if(circ._curveFeats)return circ._curveFeats;
+ const i=circ.i,lap=circ.lap,shift=(i%5)*0.035;
+ const dir=k=>hash(i*23.7+k*11.3)>0.5?1:-1;
+ const pos=(base,k)=>{const p=((base+shift+(hash(i*31.1+k*7.7)-0.5)*0.07)%1+1)%1;return p*lap};
+ const feats=[
+  {type:'tight',c:pos(0.24,1),w:64+hash(i+1)*22,len:210+hash(i+2)*100,a:dir(1)*(1.14+hash(i+3)*0.38)},
+  {type:'s',c:pos(0.45,3),w:160+hash(i+7)*34,gap:218+hash(i+8)*44,a:dir(3)*(0.96+hash(i+9)*0.32)},
+  {type:'tight',c:pos(0.68,2),w:59+hash(i+4)*25,len:190+hash(i+5)*120,a:dir(2)*(1.09+hash(i+6)*0.42)},
+  {type:'s',c:pos(0.86,4),w:151+hash(i+10)*38,gap:205+hash(i+11)*52,a:dir(4)*(0.89+hash(i+12)*0.34)}
+ ];
+ if(i%3===1)feats.push({type:'s',c:pos(0.12,5),w:145+hash(i+13)*34,gap:196+hash(i+14)*46,a:dir(5)*(0.82+hash(i+15)*0.30)});
+ circ._curveFeats=feats;return feats;
+}
+function curveBump(u,c,w,lap){
+ let d=Math.abs(u-c);d=Math.min(d,lap-d);
+ if(d>=w)return 0;
+ const q=1+Math.cos(Math.PI*d/w);return q*q/4;
+}
+function curveShift(u,c,w,len){
+ const sm=x=>{x=clamp(x,0,1);return x*x*x*(x*(x*6-15)+10)};
+ return sm((u-(c-w))/(2*w))-sm((u-(c+len-w))/(2*w));
+}
+function centerlineRaw(d){
  const lap=circ.lap,u=((d%lap)+lap)%lap,t=u/lap*Math.PI*2;
  const ramp=clamp(Math.min(u,lap-u)/460,0,1),s=ramp*ramp*(3-2*ramp);
- const amp=0.82+circ.i*0.012; /* circuitos finais curvam mais */
- return s*amp*(2.65*Math.sin(3*t+curvePhase(1))+1.40*Math.sin(5*t+curvePhase(2))+0.60*Math.sin(8*t+curvePhase(3)));
+ const amp=0.72+circ.i*0.009; /* circuitos finais curvam mais */
+ let v=amp*(2.25*Math.sin(3*t+curvePhase(1))+1.05*Math.sin(5*t+curvePhase(2))+0.42*Math.sin(8*t+curvePhase(3)));
+ for(const f of curveFeatures()){
+  if(f.type==='tight')v+=f.a*curveShift(u,f.c,f.w,f.len);
+  else v+=f.a*(curveBump(u,f.c,f.w,lap)-curveBump(u,(f.c+f.gap)%lap,f.w,lap));
+ }
+ return s*v;
 }
+/* calibra cada tracado: a curva mais fechada fica perto do mesmo teto
+   dirigivel em todos os paises (nem impossivel, nem reta disfarcada) */
+function curveScale(){
+ if(circ._curveScale)return circ._curveScale;
+ let mb=0;
+ for(let d=0;d<circ.lap;d+=10){
+  const b=Math.abs((centerlineRaw(d+20)-2*centerlineRaw(d)+centerlineRaw(d-20))/400);
+  if(b>mb)mb=b;
+ }
+ circ._curveScale=clamp(0.00054/Math.max(mb,0.00001),0.78,1.18);
+ return circ._curveScale;
+}
+function centerline(d){return centerlineRaw(d)*curveScale()}
 function curveAt(d){return centerline(d)}
 function curveSlope(d){return (centerline(d+22)-centerline(d-22))/44}
 function curveBend(d){return (centerline(d+20)-2*centerline(d)+centerline(d-20))/400}
@@ -1838,7 +1884,7 @@ function launchConfetti(){
   vr:(Math.random()-.5)*9,color:cols[i%cols.length]});
 }
 
-/* ---------- audio: musica baixa + motor suave (grave, volume presente) ---------- */
+/* ---------- audio: tema da tela inicial + motor suave (grave, volume presente) ---------- */
 const AU={ctx:null,master:null,eng:null,engGain:null,engFilter:null,noiseGain:null,musicTimer:null,step:0,podiumGain:null};
 function audioInit(){
  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
@@ -1867,21 +1913,40 @@ function noiseBurst(dur,vol,freq,when=0,dest=null){
  const g=AU.ctx.createGain();g.gain.value=vol;
  src.connect(f);f.connect(g);g.connect(dest||AU.master);src.start(t);
 }
-/* musica de fundo bem baixinha */
+/* tema da tela inicial: melodia + baixo + acordes + bateria leve, em loop
+   de 4 compassos (Am F C G). Na corrida ele abaixa bem (so baixo e acorde
+   baixinhos) para nao competir com o motor; no podio/pausa fica em silencio.
+   Como todo audio do navegador, so comeca apos o primeiro toque na tela. */
 function startMusic(){
  if(AU.musicTimer)return;
  const roots=[110,87.31,130.81,98]; /* Am F C G */
- const arp=[1,1.5,2,2.5,3,2.5,2,1.5];
+ const thirds=[1.189,1.26,1.26,1.26]; /* terca menor no Am, maior nos outros */
+ const melody=[ /* 32 passos (colcheias), 0 = pausa */
+  440,0,523,659,880,0,784,659,   /* Am */
+  698,0,880,784,698,659,587,523, /* F  */
+  659,0,784,1047,988,784,659,784,/* C  */
+  587,0,784,988,880,784,740,784];/* G  */
  AU.musicTimer=setInterval(()=>{
   if(!AU.ctx||!save.sound)return;
   if(mode==='paused'||mode==='podium')return;
-  const bar=Math.floor(AU.step/8)%4,root=roots[bar];
-  const vol=(mode==='race'||mode==='countdown')?0.016:0.028; /* baixa */
-  tone(root*2*arp[AU.step%8],0.24,'triangle',vol);
-  if(AU.step%8===0)tone(root,1.7,'sine',vol*1.5);
-  if(AU.step%4===2)tone(root*3,0.18,'sine',vol*0.7);
+  const s=AU.step%32,bar=Math.floor(s/8),root=roots[bar];
+  const racing=(mode==='race'||mode==='countdown'||mode==='finishing');
+  if(s%8===0){ /* acorde do compasso */
+   const pv=racing?0.008:0.020;
+   tone(root*2,1.8,'sine',pv);tone(root*2*thirds[bar],1.8,'sine',pv);
+   tone(root*3,1.8,'sine',pv*0.8);
+  }
+  /* baixo pulsante */
+  tone(s%4===2?root*1.5:root,0.20,'triangle',racing?0.016:0.052);
+  if(!racing){
+   const m=melody[s];
+   if(m){tone(m,0.24,'triangle',0.058);tone(m*2,0.16,'sine',0.014);}
+   if(s%8===0||s%8===4)tone(130,0.13,'sine',0.10,0,52); /* bumbo */
+   if(s%8===2||s%8===6)noiseBurst(0.07,0.020,1900);     /* caixa */
+   if(s%2===1)noiseBurst(0.035,0.007,7200);             /* chimbal */
+  }
   AU.step++;
- },235);
+ },225); /* ~133 BPM */
 }
 /* motor suave: grave, baixo e sem o agudo irritante — sobe de giro com a
    velocidade, responde ao acelerador e fica quietinho ao aliviar o pe */
@@ -1983,7 +2048,7 @@ function refreshHome(){
  const hn=$('homeCarNum');if(hn)hn.textContent=pilot().num;
 }
 function goHome(){
- mode='home';camZoom=1;engineStop();stopPodiumMusic(.12);$('podium').classList.remove('play');circ=CIRCUITS[sel];entities=genEntities(circ);rivals=[];racePos=10;
+ mode='home';camZoom=1;engineStop();stopPodiumMusic(.12);AU.step=0;$('podium').classList.remove('play');circ=CIRCUITS[sel];entities=genEntities(circ);rivals=[];racePos=10;
  dist=0;playerX=0;camX=0;speed=0;confetti=[];refreshHome();showPanel('home');
 }
 function startRace(idx){
@@ -2226,7 +2291,7 @@ function update(dt){
    if(gap>440)target*=0.962;else if(gap<-440)target*=1.038;
    let laneT=clamp(Math.sin(demoT*(r.d>=circ.lap?0.30:0.22)+r.phase*1.7)*0.50
      +clamp(curveBend(r.d+60)*300,-0.40,0.40),-0.74,0.74); /* linha da curva por dentro */
-   target*=1-clamp(Math.abs(curveBend(r.d))*r.cur*r.cur*0.006,0,0.10);
+   target*=1-clamp(Math.abs(curveBend(r.d))*r.cur*r.cur*0.014,0,0.16); /* rivais freiam nas fechadas e nos S */
    /* enxerga o carro da frente (rival ou voce) e desvia / segura atras */
    const ahead=[...rivals.filter(o=>o!==r).map(o=>({d:o.d,x:o.x,cur:o.cur})),
                 {d:dist,x:playerX,cur:speed}];
