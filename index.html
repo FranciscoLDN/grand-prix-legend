@@ -603,6 +603,58 @@ body.landscape-mode #mirrorL{left:8px}body.landscape-mode #mirrorR{right:8px}
 @media(orientation:portrait){body[data-cam="2"] #pitOverlay{left:92px;right:92px}}
 @media(max-width:360px){.vmirror{width:68px;height:36px}}
 #snesDash div{overflow:hidden}#snesDash b{font-size:9.5px;letter-spacing:-.02em}
+
+/* ===== Versao 31: avisos verdes (radio) no topo =====
+   Pedido do Francisco: o texto verde do radio ficava bem na frente,
+   no meio da visao. Agora e uma faixa compacta logo abaixo da barra
+   superior; placar/botoes e retrovisores descem um pouco para nada
+   ficar sobreposto e o centro da tela ficar livre. */
+#radio{top:calc(max(6px,env(safe-area-inset-top)) + 64px);bottom:auto;left:8px;right:8px;transform:translateY(-6px);padding:5px 10px;font-size:12.5px;line-height:1.2;z-index:8}
+#radio.on{transform:translateY(0)}
+#position{top:calc(max(6px,env(safe-area-inset-top)) + 102px)}
+#pauseBtn,#camBtn,#landscapeBtn{top:calc(max(6px,env(safe-area-inset-top)) + 102px)}
+.vmirror{top:calc(max(6px,env(safe-area-inset-top)) + 156px)}
+#damage{top:calc(max(6px,env(safe-area-inset-top)) + 204px)}
+#msg{top:calc(max(6px,env(safe-area-inset-top)) + 170px)}
+body.landscape-mode #radio{top:calc(max(5px,env(safe-area-inset-top)) + 58px);bottom:auto;left:8px;right:8px}
+body.landscape-mode #position,body.landscape-mode #pauseBtn,body.landscape-mode #camBtn,body.landscape-mode #landscapeBtn{top:calc(max(5px,env(safe-area-inset-top)) + 92px)}
+body.landscape-mode .vmirror{top:calc(max(5px,env(safe-area-inset-top)) + 146px)}
+body.landscape-mode #msg{top:calc(max(5px,env(safe-area-inset-top)) + 150px)}
+@media(max-width:360px){#radio{bottom:auto}}
+@media(orientation:landscape) and (max-height:430px){
+ body.landscape-mode #position,body.landscape-mode #pauseBtn,body.landscape-mode #camBtn,body.landscape-mode #landscapeBtn{top:calc(max(4px,env(safe-area-inset-top)) + 88px)}
+ body.landscape-mode #msg{top:calc(max(4px,env(safe-area-inset-top)) + 146px)}
+}
+
+/* Mensagens do box tambem no topo: overlay do pit stop logo abaixo
+   da faixa verde do radio, e o aviso grande (#msg, ex. PIT STOP /
+   pneu novo / rival no box) compacto no topo, fora da frente. */
+#pitOverlay{inset:calc(max(6px,env(safe-area-inset-top)) + 100px) 8px auto;z-index:8}
+body[data-cam="2"] #pitOverlay{left:8px;right:8px}
+#msg{top:calc(max(6px,env(safe-area-inset-top)) + 104px);left:92px;right:184px;font-size:clamp(14px,4vw,20px)}
+body:has(#pitOverlay.on) #msg{display:none}
+body.landscape-mode #pitOverlay{inset:calc(max(5px,env(safe-area-inset-top)) + 94px) 8px auto}
+body.landscape-mode #msg{top:calc(max(5px,env(safe-area-inset-top)) + 98px);left:96px;right:190px;font-size:clamp(14px,3.4vh,20px)}
+
+body:has(#pitOverlay.on) #position,body:has(#pitOverlay.on) #pauseBtn,body:has(#pitOverlay.on) #camBtn,body:has(#pitOverlay.on) #landscapeBtn{top:calc(max(6px,env(safe-area-inset-top)) + 172px)}
+body:has(#pitOverlay.on) .vmirror{top:calc(max(6px,env(safe-area-inset-top)) + 226px)}
+body:has(#pitOverlay.on) #damage{top:calc(max(6px,env(safe-area-inset-top)) + 274px)}
+body.landscape-mode:has(#pitOverlay.on) #position,body.landscape-mode:has(#pitOverlay.on) #pauseBtn,body.landscape-mode:has(#pitOverlay.on) #camBtn,body.landscape-mode:has(#pitOverlay.on) #landscapeBtn{top:calc(max(5px,env(safe-area-inset-top)) + 162px)}
+body.landscape-mode:has(#pitOverlay.on) .vmirror{top:calc(max(5px,env(safe-area-inset-top)) + 216px)}
+
+/* Pit-stop no canto: botao ENTRAR NO BOX encostado na borda direita,
+   abaixo do retrovisor, fora do centro e dos controles; o botao de
+   proximo pneu espelha no canto esquerdo. Tocaveis e visiveis. */
+#pitBtn{right:8px;top:calc(max(6px,env(safe-area-inset-top)) + 204px);bottom:auto;max-width:52%}
+#tyreBtn{left:8px;top:calc(max(6px,env(safe-area-inset-top)) + 204px);bottom:auto;max-width:44%}
+#damage{top:calc(max(6px,env(safe-area-inset-top)) + 252px)}
+body.landscape-mode #pitBtn{right:8px;top:calc(max(5px,env(safe-area-inset-top)) + 194px);bottom:auto;max-width:280px}
+body.landscape-mode #tyreBtn{left:8px;top:calc(max(5px,env(safe-area-inset-top)) + 194px);bottom:auto;max-width:280px}
+@media(max-width:360px){#pitBtn,#tyreBtn{bottom:auto}}
+
+#msg{top:calc(max(6px,env(safe-area-inset-top)) + 158px);left:92px;right:92px;font-size:clamp(15px,4.4vw,21px)}
+body.landscape-mode #msg{top:calc(max(5px,env(safe-area-inset-top)) + 146px);left:96px;right:96px}
+body:has(#pitOverlay.on) #tyreBtn,body:has(#pitOverlay.on) #damage{display:none}
 </style>
 </head>
 <body>

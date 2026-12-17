@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 30)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 31)
 
 Um jogo **JWJ Produções**.
 
@@ -39,7 +39,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 30 sem giro curvas leves pistas reais` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app no celular em pé e conferir na câmera cockpit os retrovisores separados nas bordas e o velocímetro visível em pé e deitado, que bater em outro carro não faz ninguém rodar, que curva fechada não exige frear forte e que o carro não sai da pista na zebra; depois conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 31 avisos verdes no topo` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app no celular em pé e conferir na câmera cockpit os retrovisores separados nas bordas e o velocímetro visível em pé e deitado, que bater em outro carro não faz ninguém rodar, que curva fechada não exige frear forte e que o carro não sai da pista na zebra; depois conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 
@@ -61,3 +61,6 @@ Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`
 
 - **Sem giro, curvas leves, pistas reais (Versão 30)**: Francisco testou a v29, achou mais difícil e pediu para tirar a física nova mantendo as pistas realistas. Removidos: giro após batida forte (jogador e CPU — colisão só empurra e corta velocidade, sem travar), realismo de curvas (sem velocidade segura/subesterço nem aviso de freia; curva empurra leve para fora como antes, sem precisar frear forte nas fechadas; rivais também não freiam por física de curva) e saída da pista na zebra (carro limitado ao traçado, sem grama/escape/poeira). Mantidos: pistas reconhecíveis da v29 (curvas famosas, ambiente, placas, boxes), retrovisores separados e velocímetro nos dois modos, animação do box, classificação, clima/pneus, campeonato, rádio, 5 voltas e botões grandes nos cantos.
 - **Largada rápida (junto da Versão 30)**: causa da largada lenta encontrada — segurar o acelerador antes de as luzes apagarem contava como queima de largada e segurava o carro parado por 3 segundos depois do verde. Agora segurar o acelerador nas luzes é só acelerar o motor, como na F1 de verdade: apagou, o carro arranca na hora com empurrão inicial e arrancada mais forte nos primeiros segundos, sem penalidade.
+
+- **Avisos verdes no topo (Versão 31)**: o texto verde do rádio da equipe saiu da frente da visão (ficava no meio da tela) e virou uma faixa compacta logo abaixo da barra superior, em retrato e paisagem e nas 3 câmeras; placar de posição, botões pequenos e retrovisores desceram um pouco para nada ficar sobreposto e o centro ficar livre. Inclui tudo da Versão 30 (sem giro, curvas leves, pistas reais, largada rápida), que ainda não tinha sido publicada.
+- **Mensagens do box no topo + pit-stop no canto (junto da Versão 31)**: mensagens do box (janela aberta, box nesta volta, overlay PIT STOP com barra de troca e aviso grande de volta/box) também sobem para a faixa superior, fora da frente da pista/carro, sem cobrir placar, retrovisores, velocímetro ou botões. Só o botão amarelo **ENTRAR NO BOX** continua visível durante a corrida, encostado no canto direito abaixo do retrovisor (próximo pneu espelhado no canto esquerdo), tocável quando a janela está aberta, em retrato e paisagem.
