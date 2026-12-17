@@ -9,6 +9,7 @@
 <meta name="description" content="Grand Prix Legend F1 — 30 circuitos pelo mundo. Um jogo JWJ Produções.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b1d;color:#fff}
@@ -50,7 +51,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer
 .note::after{content:'';position:absolute;top:-13px;left:26px;width:86px;height:26px;background:#f7e8a8cc;transform:rotate(-5deg);box-shadow:0 2px 4px #6b5d3f30;border-left:2px dashed #d9c87a;border-right:2px dashed #d9c87a}
 .note .btn{width:100%}
 .note .row{width:100%}
-.logo{text-align:center;margin-top:62px;color:#172033;text-shadow:3px 3px 0 #fff,6px 6px 0 #17203326;transform:rotate(-2deg)}
+.logo{text-align:center;margin-top:34px;color:#172033;text-shadow:3px 3px 0 #fff,6px 6px 0 #17203326;transform:rotate(-2deg)}
 .logo .small{font-weight:950;letter-spacing:.34em;color:#dc2626;font-size:14px}
 .logo h1{font-size:clamp(46px,13.5vw,78px);line-height:.88;margin:5px 0;font-style:italic;font-weight:950}
 .logo h1 span{color:#e10600}
@@ -120,6 +121,8 @@ body.landscape-mode #app{width:100vw;height:100dvh}
 body.force-landscape #app{position:fixed;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
 body.landscape-mode #home .hero,body.landscape-mode #home .tag,body.landscape-mode #home .startLights{display:none}
 body.landscape-mode #home .logo h1{font-size:clamp(30px,7vh,44px)}
+body.landscape-mode #home .logo{margin-top:2px}
+body.landscape-mode #home .logo svg{width:min(290px,42vw)!important}
 body.landscape-mode #home .note{width:min(94%,760px)}
 body.landscape-mode #home .note .row{width:100%}
 body.landscape-mode #position{top:calc(max(8px,env(safe-area-inset-top)) + 88px);transform:scale(.88);transform-origin:top left}

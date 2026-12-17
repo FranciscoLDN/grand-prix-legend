@@ -1,5 +1,7 @@
 # Grand Prix Legend F1 — 30 Circuitos (Versão 33)
 
+> Atualização de ícone do app: tela inicial restaurada ao visual anterior aprovado; novo ícone PWA (192/512/maskable/apple-touch) para a foto do app no celular. Cache `grand-prix-legend-v35-icone-app`.
+
 Um jogo **JWJ Produções**.
 
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
