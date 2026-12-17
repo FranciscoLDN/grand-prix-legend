@@ -499,6 +499,95 @@ body.landscape-mode #tyreBtn{bottom:252px}
 #radio{position:absolute;left:50%;bottom:262px;transform:translateX(-50%) translateY(8px);background:#052e16e6;border:2px solid #4ade80;color:#bbf7d0;border-radius:10px;padding:7px 14px;font-size:15px;font-weight:950;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;z-index:6}
 #radio.on{opacity:1;transform:translateX(-50%) translateY(0)}
 body.landscape-mode #radio{bottom:248px}
+
+/* ===== Versao 28: tela limpa no celular + visual anterior =====
+   HUD em faixas separadas: topo, posicao/botoes pequenos, aviso,
+   radio, box/pneu, painel/velocimetro e controles nos cantos.
+   Sem scanlines sobre a corrida e sem elementos sobrepostos. */
+#hud::after{display:none}
+#hud{z-index:4}
+#topbar{top:max(6px,env(safe-area-inset-top));left:8px;right:8px;padding:6px 9px;border-width:2px;box-shadow:0 0 0 2px #1e3a8a,0 4px 0 #0008}
+#raceTitle{font-size:13px;line-height:1.15;min-width:0}
+#raceTitle #raceName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progressWrap{height:6px;margin-top:5px}
+#progressCar,#progressFlag{font-size:13px;top:-7px}
+#nitroHud{gap:6px;margin-top:5px}
+#nitroHud .nitroLabel{font-size:9.5px}
+#nitroWrap{height:6px}
+#position{top:calc(max(6px,env(safe-area-inset-top)) + 66px);left:8px;min-width:70px;padding:4px 9px;border-width:2px;box-shadow:0 0 0 2px #991b1b}
+#position b{font-size:23px}
+#position small{font-size:8.5px;letter-spacing:.03em;white-space:nowrap}
+#pauseBtn{top:calc(max(6px,env(safe-area-inset-top)) + 66px);right:8px;width:44px;height:44px;font-size:16px;background:rgba(15,23,42,.66)}
+#camBtn{top:calc(max(6px,env(safe-area-inset-top)) + 66px);right:58px;width:52px;height:44px;font-size:15px;background:rgba(15,23,42,.66)}
+#landscapeBtn{top:calc(max(6px,env(safe-area-inset-top)) + 66px);right:116px;width:52px;height:44px;font-size:15px;background:rgba(15,23,42,.66)}
+#camBtn small,#landscapeBtn small{font-size:8px}
+#damage{top:calc(max(6px,env(safe-area-inset-top)) + 118px);left:8px;bottom:auto;padding:3px 8px;font-size:11px;border-width:1px;background:rgba(0,0,0,.62)}
+#msg{top:calc(max(6px,env(safe-area-inset-top)) + 122px);left:114px;right:92px;padding:0;font-size:clamp(17px,5.2vw,30px);line-height:1.12;text-wrap:balance;pointer-events:none}
+#lights{top:19%;padding:10px 12px;gap:7px}
+.light{width:32px;height:32px}
+.vmirror{top:calc(max(6px,env(safe-area-inset-top)) + 66px);width:76px;height:40px}
+#mirrorL{left:88px}#mirrorR{right:176px}
+#controls{bottom:max(8px,env(safe-area-inset-bottom));padding:0 8px;z-index:5}
+.ctlGroup{gap:8px}
+.ctl{width:72px;height:72px;font-size:29px;border-width:2px;background:rgba(15,23,42,.58);box-shadow:0 5px 14px #0008}
+.ctl small{font-size:9px}
+.ctlGroup.pedals{grid-template-columns:72px 76px;grid-template-rows:64px 76px;gap:8px}
+.ctlGroup.pedals .ctl{width:72px;height:64px;font-size:25px}
+.ctlGroup.pedals #btnNitro{width:72px;height:64px;border-radius:20px;background:rgba(154,52,18,.62)}
+.ctlGroup.pedals #btnBrake{width:72px;height:76px}
+.ctlGroup.pedals #btnAccel{width:76px;height:148px;padding:0;border-radius:24px;background:rgba(20,83,45,.62);font-size:34px}
+#snesDash{left:8px;right:116px;bottom:166px;transform:none;min-width:0;width:auto;border-width:2px;box-shadow:0 0 0 2px #1e3a8a;background:rgba(0,0,0,.78)}
+#snesDash div{padding:4px 2px;min-width:0}
+#snesDash small{font-size:7.5px;letter-spacing:.05em;white-space:nowrap}
+#snesDash b{font-size:10.5px;white-space:nowrap}
+#speedo{right:8px;bottom:166px;min-width:100px;width:100px;padding:5px 6px;border-width:2px;background:rgba(0,0,0,.78)}
+#speed{font-size:24px}
+#speedo small{font-size:9.5px;letter-spacing:-.02em;white-space:nowrap}
+#tyreBtn{left:8px;bottom:226px;max-width:46%;padding:8px 9px;font-size:11.5px;border-width:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(17,24,39,.82)}
+#pitBtn{right:8px;bottom:226px;max-width:50%;padding:9px 11px;font-size:13.5px;border-width:2px;white-space:nowrap}
+#radio{left:8px;right:8px;bottom:272px;transform:translateY(8px);max-width:none;padding:6px 10px;font-size:13px;line-height:1.25;white-space:normal;text-align:center;background:rgba(5,46,22,.90)}
+#radio.on{transform:translateY(0)}
+#pitOverlay{inset:calc(max(6px,env(safe-area-inset-top)) + 118px) 8px auto;padding:6px 9px 8px}
+#pitOverlay h3{font-size:16px}
+#pitText{font-size:13px}
+body.landscape-mode #position{top:calc(max(5px,env(safe-area-inset-top)) + 60px);transform:none}
+body.landscape-mode #pauseBtn,body.landscape-mode #camBtn,body.landscape-mode #landscapeBtn{top:calc(max(5px,env(safe-area-inset-top)) + 60px)}
+body.landscape-mode #damage{top:calc(max(5px,env(safe-area-inset-top)) + 110px);bottom:auto}
+body.landscape-mode #msg{top:calc(max(5px,env(safe-area-inset-top)) + 108px);left:150px;right:190px;font-size:clamp(18px,4.2vh,30px)}
+body.landscape-mode .ctlGroup{transform:none}
+body.landscape-mode .ctl{width:68px;height:68px;font-size:27px}
+body.landscape-mode .ctlGroup.pedals{grid-template-columns:68px 72px;grid-template-rows:60px 72px}
+body.landscape-mode .ctlGroup.pedals .ctl{width:68px;height:60px}
+body.landscape-mode .ctlGroup.pedals #btnNitro{width:68px;height:60px}
+body.landscape-mode .ctlGroup.pedals #btnBrake{width:68px;height:72px}
+body.landscape-mode .ctlGroup.pedals #btnAccel{width:72px;height:140px}
+body.landscape-mode #snesDash{left:164px;right:196px;bottom:12px;min-width:0}
+body.landscape-mode #speedo{right:164px;bottom:58px;transform:none;min-width:100px;width:100px}
+body.landscape-mode #tyreBtn{left:164px;bottom:58px;max-width:230px}
+body.landscape-mode #pitBtn{right:164px;bottom:120px}
+body.landscape-mode #radio{left:190px;right:400px;bottom:112px}
+body.landscape-mode #pitOverlay{inset:calc(max(5px,env(safe-area-inset-top)) + 108px) 190px auto}
+body.landscape-mode .vmirror{top:calc(max(5px,env(safe-area-inset-top)) + 60px)}
+body.landscape-mode #mirrorL{left:88px}body.landscape-mode #mirrorR{right:176px}
+@media(max-width:360px){
+ #position{min-width:62px;padding:3px 7px}#position b{font-size:20px}
+ #landscapeBtn{right:110px;width:48px}#camBtn{right:54px;width:50px}#pauseBtn{width:42px;height:42px}
+ #msg{left:78px;right:78px}
+ .ctl{width:66px;height:66px}
+ .ctlGroup.pedals{grid-template-columns:58px 70px;grid-template-rows:58px 70px}
+ .ctlGroup.pedals .ctl,.ctlGroup.pedals #btnNitro{width:58px;height:58px}
+ .ctlGroup.pedals #btnBrake{width:70px;height:70px}
+ .ctlGroup.pedals #btnAccel{width:70px;height:136px}
+ #snesDash{right:106px;bottom:154px}#speedo{bottom:154px;width:92px;min-width:92px}
+ #tyreBtn,#pitBtn{bottom:212px}#radio{bottom:256px}
+}
+@media(orientation:landscape) and (max-height:430px){
+ #topbar{padding:5px 8px}#raceTitle{font-size:12px}
+ body.landscape-mode #position{top:calc(max(4px,env(safe-area-inset-top)) + 56px)}
+ body.landscape-mode #pauseBtn,body.landscape-mode #camBtn,body.landscape-mode #landscapeBtn{top:calc(max(4px,env(safe-area-inset-top)) + 56px)}
+ body.landscape-mode #damage{display:none}
+ body.landscape-mode #msg{top:calc(max(4px,env(safe-area-inset-top)) + 104px)}
+}
 </style>
 </head>
 <body>
@@ -521,7 +610,7 @@ body.landscape-mode #radio{bottom:248px}
   <div id="lights"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div></div>
   <div class="vmirror" id="mirrorL"><div class="mcar"></div><div class="mlabel"></div></div>
   <div class="vmirror" id="mirrorR"><div class="mcar"></div><div class="mlabel"></div></div>
-  <div id="snesDash"><div><small>LAP</small><b id="dashLap">1/5</b></div><div><small>CLIMA</small><b id="dashWeather">☀️ SECO</b></div><div id="dashTyreBox"><small>PNEUS</small><b id="dashTyre">100%</b></div><div><small>COMPOSTO</small><b id="dashCompound">SLICK</b></div><div id="dashFuelBox"><small>COMBUST.</small><b id="dashFuel">100%</b></div><div><small>PIT STOP</small><b id="dashPit">—</b></div></div>
+  <div id="snesDash"><div><small>LAP</small><b id="dashLap">1/5</b></div><div><small>CLIMA</small><b id="dashWeather">☀️ SECO</b></div><div id="dashTyreBox"><small>PNEU</small><b id="dashTyre">100%</b></div><div><small>COMP.</small><b id="dashCompound">SLICK</b></div><div id="dashFuelBox"><small>COMB.</small><b id="dashFuel">100%</b></div><div><small>PIT</small><b id="dashPit">—</b></div></div>
   <button id="pitBtn">🛞 ENTRAR NO BOX [P]</button>
   <button id="tyreBtn" aria-label="Escolher pneu do próximo box">🛞 PRÓX. PNEU: SLICK</button>
   <div id="pitOverlay"><h3>🛞 PIT STOP</h3><div id="pitCrew">🧑‍🔧🏎️🧑‍🔧</div><div id="pitText">Trocando pneus e abastecendo…</div><div id="pitBarWrap"><div id="pitBar"></div></div></div>
@@ -905,8 +994,8 @@ const VISUALS=[
 ['jacarandas de Buenos Aires','#4da35e','#3d8a4d','#cfd8c9','#38bdf8','#f8fafc','#343a42','#4d5561','#a78bfa',['jacaranda','building','jacaranda'],'obelisk','petals',0],
 ['savana e colinas de Kyalami','#bfa055','#a88942','#e3d2a0','#16a34a','#facc15','#38342f','#534b40','#f59e0b',['acacia','dune','acacia'],'hill','savanna',0],
 ['Interlagos verde, amarelo e azul','#2e9e4f','#24853f','#57b7d6','#facc15','#16a34a','#30363e','#49525e','#facc15',['grandstand','tree','building'],'senna','mow',0]
-].map(v=>({label:v[0],ground:mute(v[1],.62,.90),ground2:mute(v[2],.62,.82),runoff:mute(v[3],.65,.94),kerbA:'#e8e6e0',kerbB:mute(v[5],.22,.92),
- asphalt:mute(v[6],.35,.86),asphalt2:mute(v[7],.35,.90),accent:mute(v[8],.48,.94),props:v[9],landmark:v[10],pattern:v[11],night:v[12]}));
+].map(v=>({label:v[0],ground:mute(v[1],.30,.96),ground2:mute(v[2],.30,.90),runoff:mute(v[3],.34,.98),kerbA:mute(v[4],.10,.98),kerbB:mute(v[5],.14,.96),
+ asphalt:mute(v[6],.16,.94),asphalt2:mute(v[7],.16,.96),accent:mute(v[8],.24,.98),props:v[9],landmark:v[10],pattern:v[11],night:v[12]}));
 /* tira o excesso de cor: mistura com o cinza da propria luminancia e escurece um pouco */
 function mute(hex,sat,dark){
  const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
@@ -1552,7 +1641,7 @@ function sunDir(){
 function buildTrack(){
  const th=circ.visual;
  const offs=[];let z=-36;while(z<580){offs.push(z);z+=z<90?6:z<230?12:26;}
- const g1=mulC(rgb(th.ground),1-wetness*0.22),g2=mulC(rgb(th.ground2),1-wetness*0.22),run=mixC(rgb(th.runoff),rgb('#8d8578'),0.62),asp=mulC(rgb(th.asphalt),1.28*(1-wetness*0.34)),
+ const g1=mulC(rgb(th.ground),1-wetness*0.18),g2=mulC(rgb(th.ground2),1-wetness*0.18),run=mixC(rgb(th.runoff),rgb('#8d8578'),0.28),asp=mulC(rgb(th.asphalt),1.02*(1-wetness*0.28)),
        kA=rgb(th.kerbA),kB=rgb(th.kerbB),acc=rgb(th.accent),white=rgb('#e9e7e0');
  for(let i=0;i<offs.length-1;i++){
   const d0=dist+offs[i],d1=dist+offs[i+1];
@@ -1569,7 +1658,7 @@ function buildTrack(){
   /* asfalto */
   strip(d0,d1,-ROAD_HALF,ROAD_HALF,0,asp,4);
   /* reflexo no asfalto molhado */
-  if(wetness>0.12&&band)strip(d0,d1,-5.6,5.6,0.008,rgb('#bcd6e8'),3,0.10*wetness);
+  if(wetness>0.12&&band)strip(d0,d1,-5.6,5.6,0.008,rgb('#bcd6e8'),3,0.055*wetness);
   /* borracha na linha de corrida + linhas */
   const rub=mulC(asp,0.84);
   strip(d0,d1,-3.6,-1.7,0.012,rub,4);strip(d0,d1,1.7,3.6,0.012,rub,4);
@@ -2077,14 +2166,14 @@ function buildSteering(F,steer,opt){
 }
 function buildTransparents(shadowList,flames){
  /* sombras de contato dos carros */
- const sd=sunDir(),shOff=[-sd[0]*1.6,0,-sd[2]*1.6],shAlpha=(isNight()?0.30:0.40)*(1-wetness*0.35);
+ const sd=sunDir(),shOff=[-sd[0]*1.15,0,-sd[2]*1.15],shAlpha=(isNight()?0.20:0.27)*(1-wetness*0.30);
  for(const sh of shadowList){
   const F=sh.F,y=0.03;
   const P=(x,z)=>{const q=fp(F,x,y,z);return[q[0]+shOff[0],q[1],q[2]+shOff[2]];};
-  quad(P(-1.12,-3.0),P(1.12,-3.0),P(1.12,2.75),P(-1.12,2.75),rgb('#000000'),0,shAlpha);
-  if(wetness>0.15){ /* reflexo do carro no asfalto molhado */
-   quad(fp(F,-1.0,0.035,2.8),fp(F,1.0,0.035,2.8),fp(F,1.25,0.035,7.2),fp(F,-1.25,0.035,7.2),
-        rgb(sh.color||'#888888'),3,0.20*wetness);}}
+  quad(P(-1.04,-2.9),P(1.04,-2.9),P(1.04,2.65),P(-1.04,2.65),rgb('#000000'),0,shAlpha);
+  if(wetness>0.15){ /* reflexo discreto do carro no asfalto molhado */
+   quad(fp(F,-0.92,0.035,2.75),fp(F,0.92,0.035,2.75),fp(F,1.08,0.035,6.2),fp(F,-1.08,0.035,6.2),
+        rgb(sh.color||'#888888'),3,0.11*wetness);}}
  /* chamas do nitro */
  for(const F of flames){
   cone(subFrame(F,0,0.62,2.95,'x',Math.PI/2),0,-0.62,0,0.13,1.25,rgb('#5ec8ff'),3,10,0.75);
@@ -2185,18 +2274,19 @@ function drawScene(){
  const cam=effCam();
  let camLocal,lookLocal,fov;
  const ratio=clamp(speed/circ.maxSpeed,0,1.25);
+ const aspView=cv.width/Math.max(1,cv.height),portraitView=aspView<0.78;
  if(pitT>0){ /* camera do box: entra atras, gira p/ ver a troca de pneus, volta na saida */
   const pe=pitElapsed(),side=pitSmooth(1.4,2.4,pe)*(1-pitSmooth(6.9,8.0,pe));
-  camLocal=[-5.3*side,2.05+1.25*side,6.6+3.0*side];
-  lookLocal=[0,0.72,-0.4*side];fov=1.04;}
- else if(mode==='countdown'){camLocal=[0,5.4,15.5];lookLocal=[0,0.6,-34];fov=1.08;}
- else if(cam===1){camLocal=[0,1.50,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=1.18+ratio*0.34;}
- else if(cam===2){const asp0=cv.width/Math.max(1,cv.height);
+  camLocal=[-5.3*side,2.05+1.25*side+(portraitView?1.15*side:0),6.6+3.0*side+(portraitView?3.4*side:0)];
+  lookLocal=[0,0.72,-0.4*side];fov=portraitView?1.12:1.04;}
+ else if(mode==='countdown'){camLocal=[0,portraitView?7.2:5.4,portraitView?20.5:15.5];lookLocal=[0,0.6,-34];fov=portraitView?1.14:1.08;}
+ else if(cam===1){camLocal=[0,1.50,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=(portraitView?1.30:1.18)+ratio*0.30;}
+ else if(cam===2){const asp0=aspView;
   camLocal=[0,1.32,0.78];lookLocal=[steerVis*1.1,0.42,-30];
-  fov=(asp0<0.7?1.22:asp0<1.1?1.10:0.98)+ratio*0.30;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
- else{const back=(mode==='finishing'?8.4:6.35)+ratio*1.75,hh=(mode==='finishing'?3.3:2.02)-ratio*0.22;
+  fov=(asp0<0.7?1.28:asp0<1.1?1.12:0.98)+ratio*0.28;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
+ else{const back=(mode==='finishing'?8.4:6.35)+ratio*1.55+(portraitView?3.65:0),hh=(mode==='finishing'?3.3:2.02)-ratio*0.18+(portraitView?1.28:0);
   camLocal=[(camX-playerX)*ROAD_HALF*0.55,hh,back];
-  lookLocal=[steerVis*1.4,0.88,-24];fov=1.00+ratio*0.44;}
+  lookLocal=[steerVis*1.4,portraitView?0.62:0.88,-24];fov=(portraitView?1.13:1.00)+ratio*0.38;}
  const vib=(mode==='race'?Math.max(0,ratio-0.45)*0.10:0),shF=cam===2?0.35:1,shX=(Math.random()-0.5)*(shake*0.35+vib)*shF,shY=(Math.random()-0.5)*(shake*0.25+vib*0.7)*shF;
  const camPos=fp(pF,camLocal[0]+shX,camLocal[1]+shY,camLocal[2]);
  const lookPos=fp(pF,lookLocal[0],lookLocal[1],lookLocal[2]);
@@ -2307,19 +2397,26 @@ function drawOverlay(carList){
  /* nomes/posicoes dos rivais */
  if(mode==='race'||mode==='countdown'||mode==='finishing'){
   fctx.textAlign='center';fctx.textBaseline='middle';
-  for(const r of carList){
-   const dz=r.d-dist;if(dz<-8||dz>125||!r.name)continue;
+  const placedLabels=[];
+  const labelCars=[...carList].filter(r=>r.name&&r.d-dist>=-8&&r.d-dist<=92)
+   .sort((a,b)=>Math.abs(a.d-dist)-Math.abs(b.d-dist)).slice(0,6);
+  for(const r of labelCars){
+   const dz=r.d-dist;
    const F=trackFrame(r.d,r.x*ROAD_HALF);
-   const s=project(fp(F,0,2.25,0));if(!s)continue;
-   if(s[0]<-60||s[0]>W+60||s[1]<40||s[1]>H-60)continue;
-   const sc=clamp(120/Math.max(18,dz+26),0.55,1.15);
+   const s=project(fp(F,0,2.05,0));if(!s)continue;
+   const sc=clamp(92/Math.max(22,dz+30),0.48,0.86);
    const label='P'+(r.livePos||'')+' '+r.name;
-   fctx.font='950 '+Math.round(13*sc)+'px system-ui,sans-serif';
-   const tw=fctx.measureText(label).width+16*sc;
-   fctx.fillStyle='rgba(10,14,24,0.72)';
-   fctx.beginPath();fctx.roundRect(s[0]-tw/2,s[1]-11*sc,tw,22*sc,11*sc);fctx.fill();
+   fctx.font='900 '+Math.max(9,Math.round(12*sc))+'px system-ui,sans-serif';
+   const tw=fctx.measureText(label).width+12*sc,th=18*sc;
+   const cx=clamp(s[0],tw/2+4,W-tw/2-4),cy=s[1];
+   if(cy<128||cy>H-210)continue;
+   const rect={x:cx-tw/2,y:cy-th/2,w:tw,h:th};
+   if(placedLabels.some(p=>rect.x<p.x+p.w+4&&rect.x+rect.w+4>p.x&&rect.y<p.y+p.h+3&&rect.y+rect.h+3>p.y))continue;
+   placedLabels.push(rect);
+   fctx.fillStyle='rgba(10,14,24,0.62)';
+   fctx.beginPath();fctx.roundRect(rect.x,rect.y,tw,th,th/2);fctx.fill();
    fctx.fillStyle=r.livePos<=3?'#4ade80':'#f8fafc';
-   fctx.fillText(label,s[0],s[1]+1);
+   fctx.fillText(label,cx,cy+0.5);
   }}
  /* chuva e spray */
  if(wetness>0.12&&(mode==='race'||mode==='countdown'||mode==='finishing')){
