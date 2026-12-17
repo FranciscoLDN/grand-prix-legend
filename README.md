@@ -1,4 +1,4 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 26)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 27)
 
 Um jogo **JWJ Produções**.
 
@@ -6,7 +6,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## O jogo
 
-- **Grid de largada com 10 carros**: você larga em **P10** contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
+- **Grid de largada com 10 carros**: você classifica e larga conforme sua volta (ou pula e larga em **P10**) contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
 - **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
 - **Só ganha a bandeirada com troféu e passa de fase quem chega até em 3º lugar (P3)**.
 - **Botão Horizontal (Versão 23)**: botão **🔄 Horizontal** na tela inicial e no menu de pausa, e botão **🔄 DEITAR** durante a corrida. Ele coloca o jogo deitado, em tela cheia e com trava de orientação quando o aparelho/navegador permite; onde a trava não é permitida, o jogo gira por CSS como reserva. Tocar de novo volta em pé. O app instalado passou a aceitar as duas orientações (`orientation: any`).
@@ -39,7 +39,7 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 26 motor suave rivais box lateral` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 27 classificacao clima campeonato noite radio` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app, conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, nitro no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
 
 Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 
@@ -52,3 +52,5 @@ Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`
 - **Câmera perto + motor de F1 + box animado (Versão 25)**: a câmera de trás ficou bem mais perto do carro (colada na asa traseira, também na largada). O barulho do motor virou grito de Fórmula 1 de verdade: alta rotação aguda com harmônicos, assobio do turbo, corte na troca de marcha, aceleradas na largada e limitador de box no pit lane. O pit stop virou animação completa em 3D (~8,4s): o carro entra no pit lane à direita, para no box, a equipe corre, os macacos levantam o carro, os 4 pneus gastos saem e os novos entram com pistola pneumática (com som), mangueira de combustível, placa vermelha/verde e saída acelerando de volta para a pista — com câmera lateral automática durante a troca para ver tudo. Pneus/combustível/nitro renovados ao sair.
 
 - **Motor menos estridente + rivais recolhidos no box (Versão 26)**: o som do carro continua de Fórmula 1, mas sem o grito agudo — fundamental mais grave (teto ~600 Hz contra ~940 Hz), harmônicos suaves, filtro fechado nos agudos, assobio do turbo bem baixinho e limitador de box suave. E os rivais, ao entrar no box, agora **recolhem para o pit lane na lateral direita da pista**, param lá fora da pista para a troca e voltam acelerando — nunca mais ficam parados/lentos no meio da pista atrapalhando. Sem colisão com rival recolhido no box.
+
+- **Classificação, clima, campeonato, noite e rádio (Versão 27)**: antes de cada GP, tela de fim de semana com horário (dia, pôr do sol ou noite) e clima (seco, nublado, chuva leve ou forte — o tempo pode mudar na volta 3). **Classificação** de 1 volta curta define o grid (dá para pular e largar em P10); largada com 5 luzes, reação premiada e queima de largada segurada por 3s. Na chuva a pista molha, escorrega, freia mais longo e levanta spray; botão **🛞 PRÓX. PNEU** (tecla T) escolhe slick/inter/chuva para o box, e os rivais também trocam. **Rivais inteligentes**: ritmo e personalidade próprios, defendem posição, atacam no vácuo e erram ocasionalmente. **Campeonato por pontos** (25-18-15-12-10-8-6-4-2-1) nos 30 GPs, com tabela, campeão e reinício de temporada sem apagar troféus/recordes. **Visual e som**: sombra projetada e reflexo dos carros (no asfalto molhado, reflexo colorido), pôr do sol com luz quente e sombra longa, corrida noturna iluminada, torcida que pula e comemora largada/ultrapassagem/pódio e **rádio da equipe** no rodapé (“box nesta volta”, chuva chegando, última volta). Botões do celular bem maiores e semitransparentes nos cantos, multitouch e vibração curta na zebra/batida (desligável na pausa).
