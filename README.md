@@ -1,5 +1,7 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 38)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 40)
 
+> **Versão 40 — pódio e classificação na horizontal + pilotos 2.5D:** na tela deitada o pódio inteiro cabe sem corte (pilotos, placas, degraus e números visíveis) e a tabela do campeonato mostra os 10 pilotos com pontos, vitórias e pódios. Pilotos do pódio ganharam volume 2.5D (luz, sombra, viseira com reflexo, macacão sombreado) nas cores de cada um — piloto escolhido/cor do carro e rivais. Cache `grand-prix-legend-v40-podio-horizontal-25d`.
+>
 > **Versão 38 — tela cheia no PC:** botão **⛶ TELA CHEIA** na tela inicial e na pausa, botão pequeno **⛶ TELA CHEIA/SAIR** na corrida em tela larga e tecla **F** para entrar/sair (Esc também sai e os rótulos acompanham). Independente da orientação Vertical/Horizontal; no celular o HUD da corrida não muda. DRS, pilotos, box e final de campeão intactos. Cache `grand-prix-legend-v38-tela-cheia-pc`.
 >
 > **Versão 37 — acabamento visual 3D:** grade cinematográfica no shader (contraste, saturação, tonemap), halo do sol, reflexo de céu e faixa de sol no asfalto molhado, clearcoat na pintura, torcida mais viva e faixas coloridas na arquibancada. Gameplay intacto. Cache `grand-prix-legend-v37-acabamento-3d`.

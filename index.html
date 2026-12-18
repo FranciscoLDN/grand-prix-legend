@@ -726,6 +726,92 @@ body.landscape-mode #fsBtn{top:calc(max(5px,env(safe-area-inset-top)) + 92px)}
 @media(orientation:landscape) and (max-height:430px){body.landscape-mode #fsBtn{top:calc(max(4px,env(safe-area-inset-top)) + 88px)}}
 body:has(#pitOverlay.on) #fsBtn{top:calc(max(6px,env(safe-area-inset-top)) + 172px)}
 body.landscape-mode:has(#pitOverlay.on) #fsBtn{top:calc(max(5px,env(safe-area-inset-top)) + 162px)}
+
+/* ===== Versao 40: podio e classificacao inteiros na horizontal +
+   pilotos do podio em 2.5D nas cores de cada um =====
+   Causas do corte: (1) o palco do podio tinha altura minima de retrato e
+   os degraus+pilotos nao cabiam na altura da tela deitada (o scale via
+   transform era anulado pela animacao de pulo); (2) a tabela do
+   campeonato encolhia dentro do painel flex e cortava as linhas em vez
+   de rolar. Agora a tabela nao encolhe, as linhas ficam compactas na
+   horizontal e o podio inteiro se dimensiona pela altura disponivel. */
+#champ>*{flex:0 0 auto}
+.champTable{flex:0 0 auto}
+.champTable .crow>span{min-width:0}
+body.landscape-mode .champTable .wins{white-space:nowrap}
+body.landscape-mode #champ{padding-top:8px;padding-bottom:10px}
+body.landscape-mode #champ h2{font-size:24px;margin:0}
+body.landscape-mode #champ .sub{font-size:13px;margin-bottom:7px}
+body.landscape-mode .champTable{width:min(97%,680px)}
+body.landscape-mode .champTable .crow{grid-template-columns:48px 1fr 56px 118px;padding:4.5px 12px;font-size:14.5px}
+body.landscape-mode .champTable .pts{font-size:16px}
+body.landscape-mode #champ .btn{width:min(72%,430px);padding:10px 14px;font-size:16px;margin-top:8px}
+body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
+
+/* pilotos 2.5D: volume, luz e sombra nas cores do piloto (--suit/--accent
+   vem do piloto escolhido/cor do carro e de cada rival) */
+.podiumSlot{position:relative}
+.podiumSlot>*{flex:0 0 auto}
+.podiumSlot::before{content:'';position:absolute;z-index:0;left:50%;bottom:16%;width:150px;height:210px;transform:translateX(-50%);
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--suit) 42%,transparent),transparent 70%);filter:blur(2px)}
+.pDriver{transform-origin:50% 100%}
+.pDriver::after{content:'';position:absolute;z-index:0;left:50%;bottom:-12px;width:96px;height:20px;transform:translateX(-50%);
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.62),transparent 70%);border-radius:50%}
+.helmet{background:
+ linear-gradient(180deg,rgba(255,255,255,.38),transparent 42%),
+ linear-gradient(90deg,color-mix(in srgb,var(--suit) 62%,#000) 0 30%,var(--accent) 30% 70%,color-mix(in srgb,var(--suit) 78%,#000) 70%);
+ box-shadow:inset -12px -10px 16px #0007,inset 9px 9px 13px #fff6,0 6px 10px #0008}
+.helmet::after{content:'';position:absolute;left:9px;top:5px;width:20px;height:13px;border-radius:50%;
+ background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.95),transparent 70%);transform:rotate(-24deg)}
+.helmet i{background:linear-gradient(180deg,#7dd3fc 0%,#1e3a5f 34%,#05080f 78%);box-shadow:inset 3px 3px 5px #ffffff88,inset 0 -4px 6px #000}
+.torso{border-radius:16px 16px 0 0;background:
+ linear-gradient(180deg,rgba(255,255,255,.30),transparent 34%),
+ linear-gradient(90deg,color-mix(in srgb,var(--suit) 58%,#000),var(--suit) 38%,color-mix(in srgb,var(--suit) 82%,#fff) 52%,var(--suit) 68%,color-mix(in srgb,var(--suit) 55%,#000));
+ box-shadow:inset 0 -12px 14px #0006}
+.torso::before{width:11px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 70%,#000))}
+.arm{background:linear-gradient(90deg,color-mix(in srgb,var(--suit) 55%,#000),var(--suit) 55%,color-mix(in srgb,var(--suit) 80%,#fff));
+ box-shadow:inset 0 -14px 0 var(--accent),inset -4px 0 6px #0006}
+.arm::after{background:radial-gradient(circle at 36% 30%,#3f4652,#0c0e12 72%);box-shadow:0 3px 5px #0008}
+.leg{background:linear-gradient(90deg,#0b0f16,color-mix(in srgb,var(--suit) 72%,#000) 42%,var(--suit) 58%,#0b0f16);
+ box-shadow:inset 0 -10px 0 rgba(0,0,0,.55)}
+.leg::after{background:linear-gradient(180deg,#2b3038,#07090d);box-shadow:0 4px 6px #0009}
+.driverNum{box-shadow:0 3px 6px #0008,inset 0 -3px 0 var(--accent)}
+.namePlate{background:linear-gradient(180deg,#1e293bee,#0b1224f2)}
+.step{background:linear-gradient(180deg,#5b6b82,#2b3648 34%,#131c2c 78%,#0a101d);
+ box-shadow:inset 0 10px 0 var(--medal),inset 0 22px 18px rgba(255,255,255,.14),inset 14px 0 18px rgba(0,0,0,.38),inset -14px 0 18px rgba(0,0,0,.38),0 -8px 24px #0008}
+.step::before{content:'';position:absolute;left:6px;right:6px;top:13px;height:12px;border-radius:50%;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.5),transparent 72%)}
+
+/* horizontal / tela baixa: podio inteiro cabendo na altura, sem corte.
+   scale (propriedade separada) nao e anulado pela animacao de pulo. */
+@media (max-height:560px){
+ #podium{padding:6px 12px max(6px,env(safe-area-inset-bottom))}
+ .podiumHead .checker{height:12px;background-size:12px 12px}
+ #podiumTitle{font-size:clamp(23px,6.2vh,32px);margin:3px 0 1px}
+ #podiumSub{font-size:13px}
+ #podiumStage{flex:1 1 auto;min-height:0;width:min(98%,860px);margin-top:2px}
+ #podiumStage::before{font-size:150px}
+ .pDriver{scale:.78;margin-bottom:0;transform:none}
+ body.landscape-mode .pDriver{margin-bottom:0;transform:none}
+ .pos1 .pDriver{scale:.82}
+ .driverRise{margin-top:-50px;margin-bottom:-2px}
+ .pos1 .driverRise{margin-top:-46px}
+ .namePlate{margin-bottom:5px;padding:3px 8px}
+ .namePlate b{font-size:14px}
+ .namePlate small{font-size:10px}
+ .pos1 .step{height:56px}.pos2 .step{height:46px}.pos3 .step{height:36px}
+ .step span{font-size:24px;margin-top:15px;line-height:1}
+ .crown{font-size:24px;top:-26px}
+ #podiumProgressWrap{padding-top:4px;width:min(100%,640px)}
+ #podiumProgressLabel{font-size:10.5px}
+ #podiumProgressTrack{height:7px;margin-top:2px}
+}
+@media (max-height:340px){
+ .pDriver{scale:.70}.pos1 .pDriver{scale:.74}
+ .driverRise{margin-top:-66px}.pos1 .driverRise{margin-top:-62px}
+ .pos1 .step{height:52px}.pos2 .step{height:40px}.pos3 .step{height:30px}
+ .step span{font-size:24px;margin-top:11px}
+}
 </style>
 </head>
 <body>
