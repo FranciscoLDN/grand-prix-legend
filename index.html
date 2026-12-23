@@ -812,6 +812,30 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
  .pos1 .step{height:52px}.pos2 .step{height:40px}.pos3 .step{height:30px}
  .step span{font-size:24px;margin-top:11px}
 }
+
+/* ===== Versao 42: velocidade, batalha de rivais e circuitos com ritmo proprio (inclui v41 Corrida Rapida + pausa limpa) =====
+   Corrida Rapida: largada direta, sem classificacao e sem box
+   obrigatorio (sem desgaste de pneu/combustivel, sem botoes de box
+   e sem pontos). Campeonato completo continua separado, com
+   classificacao, pit stop e pontos. Pausa: o HUD (z7) ficava acima
+   do painel de pausa (z6) e a caixinha de velocidade cobria os
+   botoes Reiniciar/Sair no retrato; agora a pausa fica acima e o
+   HUD/controles somem enquanto ela esta aberta. */
+#pause{z-index:20}
+body:has(#pause.on) #hud,body:has(#pause.on) #controls{display:none!important}
+.quickNote{width:min(100%,430px);text-align:center;color:#bbf7d0;font-size:12.5px;font-weight:900;margin-top:5px;text-shadow:0 1px 4px #000}
+body.quick-mode #pitBtn,body.quick-mode #tyreBtn,body.quick-mode #dashTyreBox,body.quick-mode #dashFuelBox,body.quick-mode #dashPitBox{display:none!important}
+body.landscape-mode #home .orient,body.landscape-mode #home .quickNote,body.landscape-mode #home #btnQuick{grid-column:1/3}
+body.landscape-mode #home .quickNote{width:100%;margin-top:0}
+#circuits .modePick{display:flex;gap:8px;width:min(100%,500px);margin:2px 0 4px}
+#circuits .modePick button{flex:1;appearance:none;border:2px solid #ffffff55;border-radius:999px;padding:11px 8px;font-family:inherit;font-size:15.5px;font-weight:950;cursor:pointer;background:rgba(15,23,42,.55);color:#e2e8f0}
+#circuits .modePick button.sel{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#facc15;color:#fff;box-shadow:0 0 0 2px #14532d}
+#snesDash b{letter-spacing:0}
+@media(orientation:portrait){#msg{white-space:nowrap;font-size:clamp(13px,3.8vw,18px)}}
+body.landscape-mode #home .quickNote{display:none}
+body.landscape-mode #home .mission{display:none}
+body.landscape-mode #home .orient button{height:38px;padding:6px 8px}
+body.landscape-mode #home #btnQuick{padding:9px 8px}
 </style>
 </head>
 <body>
@@ -835,7 +859,7 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
   <div id="lights"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div></div>
   <div class="vmirror" id="mirrorL"><div class="mcar"></div><div class="mlabel"></div></div>
   <div class="vmirror" id="mirrorR"><div class="mcar"></div><div class="mlabel"></div></div>
-  <div id="snesDash"><div><small>LAP</small><b id="dashLap">1/5</b></div><div><small>CLIMA</small><b id="dashWeather">☀️ SECO</b></div><div id="dashTyreBox"><small>PNEU</small><b id="dashTyre">100%</b></div><div><small>COMP.</small><b id="dashCompound">SLICK</b></div><div id="dashFuelBox"><small>COMB.</small><b id="dashFuel">100%</b></div><div><small>PIT</small><b id="dashPit">—</b></div></div>
+  <div id="snesDash"><div><small>LAP</small><b id="dashLap">1/5</b></div><div><small>CLIMA</small><b id="dashWeather">☀️ SECO</b></div><div id="dashTyreBox"><small>PNEU</small><b id="dashTyre">100%</b></div><div><small>COMP.</small><b id="dashCompound">SLICK</b></div><div id="dashFuelBox"><small>COMB.</small><b id="dashFuel">100%</b></div><div id="dashPitBox"><small>PIT</small><b id="dashPit">—</b></div></div>
   <button id="pitBtn">🛞 ENTRAR NO BOX [P]</button>
   <button id="tyreBtn" aria-label="Escolher pneu do próximo box">🛞 PRÓX. PNEU: SLICK</button>
   <div id="pitOverlay"><h3>🛞 PIT STOP</h3><div id="pitCrew">🧑‍🔧🏎️🧑‍🔧</div><div id="pitText">Trocando pneus e abastecendo…</div><div id="pitBarWrap"><div id="pitBar"></div></div></div>
@@ -892,7 +916,7 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
   </div>
   <div class="spacer" style="min-height:8px"></div>
   <div class="note">
-  <div class="mission">CLASSIFIQUE → LARGUE NA FRENTE → <b>P3</b> 🏆</div>
+  <div class="mission">⚡ RÁPIDA direto · 🏆 CAMPEONATO → <b>P3</b></div>
   <div class="chips">
     <div class="chip">🏆 Troféus <span id="trophyCount">0/30</span></div>
     <div class="chip" id="nextChip">🇦🇺 Austrália</div>
@@ -906,16 +930,18 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
     <button type="button" data-orient="vertical" aria-pressed="true">↕ Vertical</button>
     <button type="button" data-orient="horizontal" aria-pressed="false">↔ Horizontal</button>
   </div>
-  <button class="btn play" id="btnPlay">▶ CORRER</button>
+  <button class="btn play" id="btnQuick">⚡ CORRIDA RÁPIDA</button>
+  <div class="quickNote">Sem classificação · sem box · sem pontos</div>
   <div class="row">
+    <button class="btn orange" id="btnPlay">🏆 CAMPEONATO</button>
     <button class="btn orange" id="btnCircuits">🌍 CIRCUITOS</button>
-    <button class="btn" id="btnChamp">🏆 CAMPEONATO</button>
   </div>
   <div class="row">
+    <button class="btn" id="btnChamp">📊 TABELA</button>
     <button class="btn" id="btnHow">Como jogar</button>
-    <button class="btn" id="btnSound">🔊 Som ligado</button>
   </div>
   <div class="row">
+    <button class="btn" id="btnSound">🔊 Som ligado</button>
     <button class="btn" data-fullscreen aria-pressed="false" title="Tela cheia (tecla F)">⛶ TELA CHEIA</button>
   </div>
   </div>
@@ -923,7 +949,11 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
 
 <section class="panel sheet" id="circuits">
   <h2>🌍 30 Circuitos</h2>
-  <div class="sub">Classifique, largue no grid contra 9 rivais e chegue até <b>P3</b> para ganhar o troféu e liberar o próximo 🏆</div>
+  <div class="modePick" role="group" aria-label="Modo ao tocar num circuito">
+    <button type="button" data-circuit-mode="quick" aria-pressed="false">⚡ Rápida</button>
+    <button type="button" data-circuit-mode="championship" class="sel" aria-pressed="true">🏆 Campeonato</button>
+  </div>
+  <div class="sub" id="circuitsSub">Campeonato completo: classifique, faça pit stop, some pontos e chegue até <b>P3</b> para ganhar o troféu e liberar o próximo 🏆</div>
   <div class="grid" id="circuitGrid"></div>
   <button class="btn" data-home>← Voltar</button>
 </section>
@@ -935,7 +965,8 @@ body.landscape-mode #champ .foot{margin-top:7px;font-size:11.5px}
     <p>🏎️ Na tela inicial, <b>escolha seu piloto</b> (cada um tem um talento: largada, DRS, velocidade, freio ou resistência) e a <b>cor do carro</b>.</p>
     <p>👆 <b>Botões grandes nos cantos:</b> arraste o dedo para os lados ou use os botões <b>◀ ▶</b> para dirigir. Dá para virar, acelerar e usar o DRS ao mesmo tempo, com dedos diferentes. O celular <b>vibra curtinho</b> ao bater (dá para desligar na pausa). Segure o botão verde <b>⬆ ACELERADOR</b> para o carro ganhar velocidade — soltou, ele alivia o pé e perde velocidade aos poucos.</p>
     <p>🛑 <b>Freio</b> para não bater no carro da frente. 🪽 <b>DRS</b> é o sistema da Fórmula 1 que <b>abre a asa traseira nas retas</b> para o carro ganhar velocidade e ultrapassar — segure o botão <b>DRS</b> na reta que a asa abre e o carro voa; a <b>barra do DRS</b> na barra superior da tela esvazia enquanto você usa e <b>enche sozinha</b> depois. Na curva o ganho é menor, então guarde para as retas!</p>
-    <p>⏱️ <b>Classificação:</b> antes da corrida, faça <b>1 volta curta</b> o mais rápido que conseguir — ela define seu lugar no grid de 10 carros (boa volta = largar na frente!). Se preferir, pule e largue em <b>P10</b> como antes. Na <b>largada</b>, as 5 luzes vermelhas acendem e apagam: pode <b>segurar o acelerador</b> com as luzes acesas, igual piloto de verdade — quando apagarem, o carro arranca na hora com empurrão inicial, sem penalidade.</p>
+    <p>⚡ <b>Corrida Rápida:</b> toque e largue direto em <b>P5</b>, sem classificação e sem box obrigatório — pneu e combustível não gastam, os rivais também não param e não vale ponto de campeonato. Chegar até <b>P3</b> ainda guarda o troféu e libera o próximo circuito. 🏆 <b>Campeonato completo:</b> o fim de semana inteiro, com classificação, pit stop, clima mudando e pontos na tabela.</p>
+    <p>⏱️ <b>Classificação (campeonato):</b> antes da corrida, faça <b>1 volta curta</b> o mais rápido que conseguir — ela define seu lugar no grid de 10 carros (boa volta = largar na frente!). Se preferir, pule e largue em <b>P10</b> como antes. Na <b>largada</b>, as 5 luzes vermelhas acendem e apagam: pode <b>segurar o acelerador</b> com as luzes acesas, igual piloto de verdade — quando apagarem, o carro arranca na hora com empurrão inicial, sem penalidade.</p>
     <p>🌧️ <b>Clima:</b> algumas corridas têm <b>chuva leve ou forte</b> (e o tempo pode mudar no meio da corrida!). Na pista molhada o carro escorrega, freia mais longo e levanta <b>spray</b>. Toque no botão <b>🛞 PRÓX. PNEU</b> (ou tecla <b>T</b>) para escolher o pneu do próximo box: <b>SLICK</b> no seco, <b>INTER</b> na chuva leve e <b>CHUVA</b> na chuva forte. Ficar de slick na chuva é patinar e perder tempo!</p>
     <p>🏆 <b>Campeonato:</b> cada GP vale pontos (25-18-15-12-10-8-6-4-2-1) na temporada dos 30 circuitos. Veja a tabela no botão <b>CAMPEONATO</b> da tela inicial — vale seu melhor resultado em cada circuito, e no fim sai o campeão — se for você, entra o <b>final ilustrado em 3D</b> da conquista, que dá para rever no botão CAMPEONATO.</p>
     <p>🏎️ <b>Rivais espertos:</b> cada piloto tem ritmo e estilo próprios — eles <b>defendem a posição</b>, tentam ultrapassar pegando seu vácuo e às vezes <b>erram</b> e espalham na curva. Aproveite!</p>
@@ -1174,6 +1205,22 @@ const TRACK_ID=[
 ['plain',1.00,0.8,'Parabolica de Buddh',0.55,'s'],['park',1.05,0.4,'Curvon de Buenos Aires',0.50,'s'],
 ['plain',0.95,1.1,'Descida do Mineshaft',0.35,'s'],['park',1.00,1.5,'S do Senna',0.07,'s']
 ].map(v=>({env:v[0],flow:v[1],elev:v[2],famous:v[3],featPos:v[4],featType:v[5]}));
+/* ===== v42: perfil de pilotagem de cada circuito =====
+   [largura da meia-pista, velocidade, forca das curvas, relevo, ritmo]
+   ritmo: -1 travado/tecnico | 0 misto | 1 rapido/fluido.
+   Nao e so cor/nome: muda largura util, velocidade de reta, quanto a
+   curva aperta, sobe/desce e o tipo de sequencia que aparece na volta. */
+const DRIVE_PROFILE=[
+[7.3,1.00,1.00,0.90,0],[7.6,1.01,0.96,0.80,0],[7.4,1.01,1.08,1.15,1],[7.7,0.99,1.02,0.80,0],
+[6.7,1.07,0.88,0.55,1],[7.0,0.97,1.08,0.55,-1],[7.0,0.98,1.08,1.15,0],[6.35,0.90,1.18,1.10,-1],
+[7.8,1.03,0.94,0.90,1],[7.1,0.99,1.08,0.65,-1],[7.5,1.02,1.02,1.35,0],[8.0,1.06,0.88,0.75,1],
+[6.8,0.94,1.14,1.00,-1],[7.9,1.05,0.94,1.45,1],[7.0,0.98,1.06,1.15,0],[6.6,1.02,1.10,0.55,-1],
+[6.5,0.93,1.16,0.55,-1],[7.6,1.01,0.98,0.70,0],[7.9,1.04,0.90,0.65,1],[7.7,1.00,0.98,0.65,0],
+[8.1,1.05,0.90,0.70,1],[7.8,1.03,0.94,0.70,1],[7.5,1.00,1.04,1.50,0],[7.7,1.01,1.02,1.10,0],
+[7.9,1.03,0.96,0.85,1],[7.8,1.02,0.98,0.80,0],[7.8,1.02,0.98,0.90,0],[7.4,0.99,1.02,0.70,0],
+[7.4,1.00,1.04,1.20,0],[7.2,1.00,1.06,1.35,0]
+].map(v=>({width:v[0],top:v[1],curve:v[2],elev:v[3],rhythm:v[4],
+ label:v[4]<0?'travado':v[4]>0?'rápido':'misto'}));
 /* circuitos com agua/lago/mar visivel ao lado da pista */
 const WATER_SIDE={0:-1,7:1,9:-1,14:-1,19:1,22:1,23:1,25:1,29:-1};
 /* [pais, circuito, bandeira] */
@@ -1194,7 +1241,7 @@ const CIRCUITS=[
 ['Índia','Buddh','🇮🇳'],['Argentina','Buenos Aires','🇦🇷'],
 ['África do Sul','Kyalami','🇿🇦'],['Brasil','Interlagos · FINAL','🇧🇷']
 ].map((c,i)=>({i,pais:c[0],pista:c[1],flag:c[2],visual:VISUALS[i],id:TRACK_ID[i],
- length:(2050+i*45)*5, lap:2050+i*45, maxSpeed:96+i*0.70, gap:150-i*1.8}));
+ drive:DRIVE_PROFILE[i],length:(2050+i*45)*5, lap:2050+i*45, maxSpeed:(96+i*0.70)*DRIVE_PROFILE[i].top, gap:150-i*1.8}));
 
 const COLORS=['#b3001b','#1c3f7c','#00594f','#d35400','#4b2e83','#15181d','#c9a227','#a4133c'];
 const PILOTS=[
@@ -1227,6 +1274,8 @@ let entities=[],rivals=[],particles=[],confetti=[],shake=0,invuln=0,oilT=0,count
 let racePos=10,finalPos=10,posMsgCd=0,lapShown=1,tyre=100,fuel=100,pitDone=false,pitT=0,pitCount=0,podiumT=0,podiumStart=0,podiumStandings=[];
 /* ===== v27: classificacao, clima, campeonato ===== */
 let phase='race'; /* race | quali */
+let raceKind='championship'; /* quick = Corrida Rapida | championship = campeonato completo */
+function isQuick(){return raceKind==='quick'}
 let pendingIdx=sel,playerGrid=10,qualiGridPos=10,qualiTime=0,qualiLength=0,qualiOrder=null,gridOrder=null;
 let countTotal=3.6,lightsHold=0.7,falseStart=false,penaltyT=0,reactionDone=false,launchBoostT=0,kerbBuzzT=0;
 const WEATHERS=[{id:'seco',label:'☀️ SECO',wet:0},{id:'nublado',label:'☁️ NUBLADO',wet:0.08},
@@ -1260,6 +1309,7 @@ function recommendedCompound(w){return w>=0.8?'wet':w>=0.3?'inter':'slick'}
    Pre-seleciona o composto certo no botao de proximo pneu (destaque
    pulsante), mas a troca so acontece quando o jogador entra no box. */
 function teamTyreCall(){
+ if(isQuick())return false;
  const rec=recommendedCompound(weather.wet);
  if(rec===tyreCompound)return false;
  nextCompound=rec;
@@ -1347,10 +1397,11 @@ function makeGrid(c,order,playerPos){
   pace:r.pace+0.047-(29-c.i)*0.0006,cur:0,vx:0,phase:hash(ri*3.3+c.i)*7,finished:false,
   pitLap:2+((ri+c.i)%3),pitT:0,pitTotal:0,pitStartX:0,pitX:1.16+(ri%3)*0.07,pitted:false,lastLap:1,
   compound:recommendedCompound(weather.wet),tyreWear:0,launchT:r.react+hash(ri*7.1+c.i)*0.22,
-  mistakeT:0,mistakeCd:14+hash(ri*4.3+c.i)*26,defendCd:0,attackSide:0,weatherPit:false};});
+  mistakeT:0,mistakeCd:22+hash(ri*4.3+c.i)*38,defendCd:0,attackSide:0,weatherPit:false,
+   battleMode:'cruise',battleT:0,battleCd:1+hash(ri*5.9+c.i)*2.5,battleWith:'',mistakeSide:1};});
 }
 function calcPos(){return 1+rivals.filter(r=>r.d>dist).length}
-let demoT=0,modeBeforePause='race',camZoom=1,camX=0;
+let demoT=0,modeBeforePause='race',camZoom=1,camX=0,speedFx=0; /* v42: intensidade suave da sensacao de velocidade */
 const freezeShot=new URLSearchParams(location.search).has('freeze');let frameCount=0;
 /* 3 cameras: 0 atras (chase) | 1 capo (bico/pneus dianteiros) | 2 cockpit (volante/painel) */
 const CAMS=['ATRÁS','CAPÔ','COCKPIT'];
@@ -1474,7 +1525,7 @@ function padShortId(id){return String(id||'controle').replace(/\s*\(.*\)\s*/g,''
 function togglePause(){
  if(mode==='race'||mode==='countdown'){
   modeBeforePause=mode;mode='paused';
-  $('pauseSub').textContent=circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause');
+  $('pauseSub').textContent=(isQuick()?'⚡ Corrida Rápida · ':'🏆 Campeonato · ')+circ.flag+' '+circ.pais+' · '+circ.pista;showPanel('pause');
  }else if(mode==='paused'){mode=modeBeforePause;showPanel(null);audioInit();engineStart();}
 }
 function pollGamepad(){
@@ -1509,10 +1560,10 @@ function pollGamepad(){
  if(edge('camera',3)||edge('camera3',8))cycleCam(); /* Y/triangulo, Back/Share */
  if(edge('pit',4))enterPit(); /* LB/L1 = box */
  if(edge('start',9)){                                            /* Start/Options */
-  if(mode==='home')startWeekend(sel);else togglePause();
+  if(mode==='home')startQuick(sel);else togglePause();
  }
  if(edge('confirm',0)){                                          /* A/cruz nos menus */
-  if(mode==='home')startWeekend(sel);
+  if(mode==='home')startQuick(sel);
   else if(mode==='paused')togglePause();
   else if(mode==='finale')finaleStep(1);
   else if(mode==='podium'&&podiumT>=1.5)showResult();
@@ -1555,7 +1606,7 @@ function curveFeatures(){
  const pos=(base,k)=>{const p=((base+shift+(hash(i*31.1+k*7.7)-0.5)*0.07)%1+1)%1;return p*lap};
  /* fluxo do circuito real: travado = fechadas mais curtas e fortes;
     rapido = curvas mais largas, S mais espacado (pe embaixo) */
- const tw=(64)/flow,sw=160/Math.sqrt(flow),amp=0.88+flow*0.16;
+ const prof=circ.drive||{curve:1,rhythm:0},tw=(64+(prof.rhythm<0?-9:prof.rhythm>0?15:0))/flow,sw=(160+(prof.rhythm>0?28:prof.rhythm<0?-18:0))/Math.sqrt(flow),amp=(0.88+flow*0.16)*prof.curve;
  const feats=[
   {type:'tight',c:pos(0.24,1),w:tw+hash(i+1)*22,len:210+hash(i+2)*100,a:dir(1)*(1.14+hash(i+3)*0.38)*amp},
   {type:'s',c:pos(0.45,3),w:sw+hash(i+7)*34,gap:(218+hash(i+8)*44)/Math.sqrt(flow),a:dir(3)*(0.96+hash(i+9)*0.32)*amp},
@@ -1563,6 +1614,12 @@ function curveFeatures(){
   {type:'s',c:pos(0.86,4),w:sw-9+hash(i+10)*38,gap:(205+hash(i+11)*52)/Math.sqrt(flow),a:dir(4)*(0.89+hash(i+12)*0.34)*amp}
  ];
  if(i%3===1)feats.push({type:'s',c:pos(0.12,5),w:145+hash(i+13)*34,gap:196+hash(i+14)*46,a:dir(5)*(0.82+hash(i+15)*0.30)});
+ /* v42: sequencia-assinatura do ritmo: travado ganha chicane extra,
+    rapido ganha S longo de pe embaixo, misto alterna pelo circuito. */
+ if(prof.rhythm<0)feats.push({type:'tight',c:pos(0.58,6),w:tw*0.82,len:150+hash(i+16)*55,a:dir(6)*1.22*amp,signature:true});
+ else if(prof.rhythm>0)feats.push({type:'s',c:pos(0.58,6),w:sw*1.12,gap:(270+hash(i+16)*55)/Math.sqrt(flow),a:dir(6)*0.98*amp,signature:true});
+ else if(i%2===0)feats.push({type:'s',c:pos(0.58,6),w:sw,gap:235/Math.sqrt(flow),a:dir(6)*1.0*amp,signature:true});
+ else feats.push({type:'tight',c:pos(0.58,6),w:tw,len:185+hash(i+16)*60,a:dir(6)*1.12*amp,signature:true});
  /* curva famosa do circuito, sempre no mesmo ponto da volta:
     S do Senna logo apos a largada, Eau Rouge no comeco, hairpin de
     Monaco no meio, Muro dos Campeoes no fim etc. */
@@ -1593,7 +1650,10 @@ function centerlineRaw(d){
  const lap=circ.lap,u=((d%lap)+lap)%lap,t=u/lap*Math.PI*2;
  const ramp=clamp(Math.min(u,lap-u)/460,0,1),s=ramp*ramp*(3-2*ramp);
  const amp=0.72+circ.i*0.009; /* circuitos finais curvam mais */
- let v=amp*(2.25*Math.sin(3*t+curvePhase(1))+1.05*Math.sin(5*t+curvePhase(2))+0.42*Math.sin(8*t+curvePhase(3)));
+ const rhythm=circ.drive?circ.drive.rhythm:0;
+ let v=rhythm<0?amp*(1.85*Math.sin(3*t+curvePhase(1))+1.15*Math.sin(6*t+curvePhase(2))+0.55*Math.sin(9*t+curvePhase(3)))
+   :rhythm>0?amp*(2.55*Math.sin(2*t+curvePhase(1))+0.95*Math.sin(4*t+curvePhase(2))+0.28*Math.sin(6*t+curvePhase(3)))
+   :amp*(2.25*Math.sin(3*t+curvePhase(1))+1.05*Math.sin(5*t+curvePhase(2))+0.42*Math.sin(8*t+curvePhase(3)));
  for(const f of curveFeatures()){
   if(f.type==='tight')v+=f.a*curveShift(u,f.c,f.w,f.len);
   else v+=f.a*(curveBump(u,f.c,f.w,lap)-curveBump(u,(f.c+f.gap)%lap,f.w,lap));
@@ -1609,7 +1669,7 @@ function curveScale(){
   const b=Math.abs((centerlineRaw(d+20)-2*centerlineRaw(d)+centerlineRaw(d-20))/400);
   if(b>mb)mb=b;
  }
- circ._curveScale=clamp(0.00054/Math.max(mb,0.00001),0.78,1.18);
+ circ._curveScale=clamp((0.00054*(circ.drive?circ.drive.curve:1))/Math.max(mb,0.00001),0.72,1.22);
  return circ._curveScale;
 }
 function centerline(d){return centerlineRaw(d)*curveScale()}
@@ -1646,6 +1706,7 @@ function carScaleForZ(z){return Math.min(proj(z).f,1.14)*clamp(W/430,0.82,1.18)*
    cenario modelados em geometria 3D, com luz do sol, sombras dinamicas,
    neblina e 3 cameras (atras, capo e cockpit). */
 const ROAD_HALF=7.2,CENTER_SCALE=13.5;
+function roadHalf(){return circ&&circ.drive?circ.drive.width:ROAD_HALF} /* v42: Monaco estreito, Silverstone largo */
 const fx=$('fx'),fctx=fx.getContext('2d');
 let gl=null,glProg=null,glDepthProg=null,glBuf=null,glShadowTex=null,glShadowFbo=null,useShadow=false;
 let W=0,H=0,DPR=1,lastMVP=null,lastCamPos=[0,3,12],wheelSpin=0;
@@ -1860,7 +1921,7 @@ function glInit(){
 /* ---------- pista 3D ---------- */
 function elevAt(d){const lap=circ.lap,u=((d%lap)+lap)%lap,t=u/lap*Math.PI*2;
  const ramp=clamp(Math.min(u,lap-u)/520,0,1),s=ramp*ramp*(3-2*ramp);
- const amp=circ.id?circ.id.elev:1;
+ const amp=(circ.id?circ.id.elev:1)*(circ.drive?circ.drive.elev:1);
  let v=amp*(2.0*Math.sin(2*t+curvePhase(4))+1.1*Math.sin(5*t+curvePhase(5)));
  /* relevo famoso: subida da Eau Rouge (Spa), descida apos o S do
     Senna (Interlagos), montanha-russa de Portimao, subida da Austria */
@@ -1876,7 +1937,7 @@ function elevAt(d){const lap=circ.lap,u=((d%lap)+lap)%lap,t=u/lap*Math.PI*2;
  return s*v;}
 /* ===== v29: superficie e muro por tipo de circuito ===== */
 function wallLat(){const e=circ.id?circ.id.env:'plain';
- return e==='street'?9.6:e==='city'?10.4:11.3;}
+ return roadHalf()+(e==='street'?2.55:e==='city'?3.05:3.75);}
 function wallX(){const e=circ.id?circ.id.env:'plain';
  return e==='street'?1.16:e==='city'?1.24:1.34;} /* centro do carro no muro */
 const SURFACES={
@@ -1964,7 +2025,7 @@ function buildTrack(){
  const offs=[];let z=-36;while(z<580){offs.push(z);z+=z<90?6:z<230?12:26;}
  const g1=mulC(rgb(th.ground),1-wetness*0.18),g2=mulC(rgb(th.ground2),1-wetness*0.18),run=mixC(rgb(th.runoff),rgb('#8d8578'),0.28),asp=mulC(rgb(th.asphalt),1.02*(1-wetness*0.28)),
        kA=rgb(th.kerbA),kB=rgb(th.kerbB),acc=rgb(th.accent),white=rgb('#e9e7e0');
- const env=circ.id?circ.id.env:'plain',wLat=wallLat(),waterSide=WATER_SIDE[circ.i]||0;
+ const env=circ.id?circ.id.env:'plain',wLat=wallLat(),rh=roadHalf(),kerbOut=rh+0.95,waterSide=WATER_SIDE[circ.i]||0;
  const runCol=env==='street'||env==='city'?rgb('#7d7f82'):env==='desert'?rgb('#d9bd85'):
    env==='plain'?rgb('#b3a284'):run; /* escape: concreto/cascalho/areia/grama */
  for(let i=0;i<offs.length-1;i++){
@@ -1973,30 +2034,35 @@ function buildTrack(){
   /* chao e escape (muro perto em circuito de rua: Monaco/Jeddah/Baku) */
   strip(d0,d1,-150,-(wLat-0.35),-0.06,band?g1:g2,5);
   strip(d0,d1,wLat-0.35,150,-0.06,band?g2:g1,5);
-  strip(d0,d1,-(wLat-0.35),-8.15,-0.02,runCol,5);
-  strip(d0,d1,8.15,wLat-0.35,-0.02,runCol,5);
+  strip(d0,d1,-(wLat-0.35),-kerbOut,-0.02,runCol,5);
+  strip(d0,d1,kerbOut,wLat-0.35,-0.02,runCol,5);
   /* agua/lago/mar ao lado (Interlagos, Monaco, Montreal, Zandvoort...) */
   if(waterSide){const wl=waterSide*(wLat+7);
    strip(d0,d1,Math.min(wl,waterSide*150),Math.max(wl,waterSide*150),-0.10,
      mixC(rgb('#2e7fa8'),rgb('#9fc3da'),0.25+0.12*Math.sin(demoT*1.4+d0*0.05)),3);}
   /* zebras */
   const kerb=Math.floor(d0/7)%2===0?kB:kA;
-  strip(d0,d1,-8.15,-ROAD_HALF,0.005,kerb,0);
-  strip(d0,d1,ROAD_HALF,8.15,0.005,kerb,0);
+  strip(d0,d1,-kerbOut,-rh,0.005,kerb,0);
+  strip(d0,d1,rh,kerbOut,0.005,kerb,0);
   /* asfalto */
-  strip(d0,d1,-ROAD_HALF,ROAD_HALF,0,asp,4);
+  strip(d0,d1,-rh,rh,0,asp,4);
   /* reflexo no asfalto molhado */
   if(wetness>0.12&&band)strip(d0,d1,-5.6,5.6,0.008,rgb('#bcd6e8'),3,0.055*wetness);
   /* borracha na linha de corrida + linhas */
   const rub=mulC(asp,0.84);
-  strip(d0,d1,-3.6,-1.7,0.012,rub,4);strip(d0,d1,1.7,3.6,0.012,rub,4);
-  strip(d0,d1,-ROAD_HALF+0.12,-ROAD_HALF+0.34,0.016,white,0);
-  strip(d0,d1,ROAD_HALF-0.34,ROAD_HALF-0.12,0.016,white,0);
+  strip(d0,d1,-rh*0.50,-rh*0.24,0.012,rub,4);strip(d0,d1,rh*0.24,rh*0.50,0.012,rub,4);
+  strip(d0,d1,-rh+0.12,-rh+0.34,0.016,white,0);
+   strip(d0,d1,rh-0.34,rh-0.12,0.016,white,0);
+   /* v42: riscos curtos perto das bordas passam rapido e dao velocidade,
+      sem ocupar o centro nem esconder rival/curva. */
+   if(Math.floor(d0/13)%2===0){const streak=mixC(white,acc,0.35);
+    strip(d0,Math.min(d1,d0+3.4),-rh+0.72,-rh+0.86,0.018,streak,3,0.34);
+    strip(d0,Math.min(d1,d0+3.4),rh-0.86,rh-0.72,0.018,streak,3,0.34);}
   /* pit lane: faixa de boxes a direita perto da largada/chegada */
   const pu=((d0%circ.lap)+circ.lap)%circ.lap;
   if(pu>circ.lap-760||pu<460){
-   strip(d0,d1,8.15,11.05,0.012,mulC(asp,0.78),4);
-   strip(d0,d1,8.28,8.48,0.03,white,0);
+   strip(d0,d1,kerbOut,Math.max(11.05,kerbOut+2.2),0.012,mulC(asp,0.78),4);
+    strip(d0,d1,kerbOut+0.13,kerbOut+0.33,0.03,white,0);
    strip(d0,d1,10.72,10.92,0.03,rgb('#facc15'),0);
    if(Math.floor(d0/18)%2===0)strip(d0,d1,9.35,10.55,0.028,acc,0); /* marca do box */
   }
@@ -2005,18 +2071,18 @@ function buildTrack(){
   const seg=Math.floor(d0/26);
   if(hash(seg*3.91+circ.i*7)<0.20){const px=(hash(seg*7.13)-0.5)*8;
    strip(d0,d1,px-1.8,px+1.8,0.009,mulC(asp,0.80),4);}
-  if(seg%2===0&&Math.abs(d0-seg*26)<7)strip(d0,d0+0.55,-ROAD_HALF,ROAD_HALF,0.014,mulC(asp,0.72),0);
+  if(seg%2===0&&Math.abs(d0-seg*26)<7)strip(d0,d0+0.55,-rh,rh,0.014,mulC(asp,0.72),0);
  }
  /* linhas de largada/chegada e de volta (quadriculadas) */
  for(const lineD of[0,circ.lap,circ.length]){
   if(lineD<dist-40||lineD>dist+560)continue;
   for(let r2=0;r2<2;r2++)for(let c2=0;c2<12;c2++){
-   const l0=-ROAD_HALF+c2*(ROAD_HALF*2/12),l1=l0+ROAD_HALF*2/12;
+   const rh2=roadHalf(),l0=-rh2+c2*(rh2*2/12),l1=l0+rh2*2/12;
    strip(lineD+r2*1.1,lineD+(r2+1)*1.1,l0,l1,0.025,(r2+c2)%2?rgb('#111318'):white,0);}}
  /* slots do grid */
  if(dist<260)for(let i=0;i<10;i++){
   const gd=i===9?0:171-(i)*19,gx=i===9?playerX*0:(i%2?0.40:-0.40);
-  const lat=(i===9?0:gx)*ROAD_HALF;
+  const lat=(i===9?0:gx)*roadHalf();
   strip(gd-3.4,gd+3.4,lat-1.25,lat-1.05,0.02,white,0);
   strip(gd-3.4,gd+3.4,lat+1.05,lat+1.25,0.02,white,0);
   strip(gd-3.4,gd-3.15,lat-1.25,lat+1.25,0.02,white,0);}
@@ -2650,7 +2716,7 @@ function drawScene(){
  const th=circ.visual,shadowList=[],flames=[];
  wheelSpin=(dist/0.37)%(Math.PI*2);
  /* referencial do jogador e camera */
- const pF=trackFrame(dist,playerX*ROAD_HALF);
+ const pF=trackFrame(dist,playerX*roadHalf());
  const pYaw=Math.atan2(-(-pF.b[0]),-(-pF.b[2]));
  const cam=effCam();
  let camLocal,lookLocal,fov;
@@ -2661,14 +2727,16 @@ function drawScene(){
   camLocal=[-5.3*side,2.05+1.25*side+(portraitView?1.15*side:0),6.6+3.0*side+(portraitView?3.4*side:0)];
   lookLocal=[0,0.72,-0.4*side];fov=portraitView?1.12:1.04;}
  else if(mode==='countdown'){camLocal=[0,portraitView?7.2:5.4,portraitView?20.5:15.5];lookLocal=[0,0.6,-34];fov=portraitView?1.14:1.08;}
- else if(cam===1){camLocal=[0,1.50,-0.42];lookLocal=[steerVis*2.2,0.10,-32];fov=(portraitView?1.30:1.18)+ratio*0.30;}
+ else if(cam===1){camLocal=[0,1.50,-0.42];lookLocal=[steerVis*2.2,0.10,-36];fov=(portraitView?1.30:1.18)+speedFx*0.36;}
  else if(cam===2){const asp0=aspView;
   camLocal=[0,1.32,0.78];lookLocal=[steerVis*1.1,0.42,-30];
-  fov=(asp0<0.7?1.28:asp0<1.1?1.12:0.98)+ratio*0.28;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
- else{const back=(mode==='finishing'?8.4:6.35)+ratio*1.55+(portraitView?3.65:0),hh=(mode==='finishing'?3.3:2.02)-ratio*0.18+(portraitView?1.28:0);
-  camLocal=[(camX-playerX)*ROAD_HALF*0.55,hh,back];
-  lookLocal=[steerVis*1.4,portraitView?0.62:0.88,-24];fov=(portraitView?1.13:1.00)+ratio*0.38;}
- const vib=(mode==='race'?Math.max(0,ratio-0.45)*0.10:0),shF=cam===2?0.35:1,shX=(Math.random()-0.5)*(shake*0.35+vib)*shF,shY=(Math.random()-0.5)*(shake*0.25+vib*0.7)*shF;
+  fov=(asp0<0.7?1.28:asp0<1.1?1.12:0.98)+speedFx*0.32;} /* cockpit de jogo de celular: olho do piloto, volante no terco de baixo, bico/pneus na frente, retrovisores virtuais nas bordas */
+ else{const back=(mode==='finishing'?8.4:6.35)+speedFx*2.05+(portraitView?3.65:0),hh=(mode==='finishing'?3.3:2.02)-speedFx*0.24+(portraitView?1.28:0);
+  camLocal=[(camX-playerX)*roadHalf()*0.55,hh,back];
+  lookLocal=[steerVis*1.4,portraitView?0.62:0.88,-29];fov=(portraitView?1.13:1.00)+speedFx*0.42;}
+ const vib=(mode==='race'?speedFx*0.020:0),shF=cam===2?0.35:1,
+  shX=((Math.random()-0.5)*shake*0.35+Math.sin(dist*0.55)*vib)*shF,
+  shY=((Math.random()-0.5)*shake*0.25+Math.sin(dist*1.35+1.7)*vib*0.65)*shF; /* trepidacao leve e continua, sem tremida aleatoria */
  const camPos=fp(pF,camLocal[0]+shX,camLocal[1]+shY,camLocal[2]);
  const lookPos=fp(pF,lookLocal[0],lookLocal[1],lookLocal[2]);
  lastCamPos=camPos;
@@ -2680,7 +2748,7 @@ function drawScene(){
  const sorted=[...carList].sort((a,b)=>Math.abs(b.d-dist)-Math.abs(a.d-dist));
  for(const r of sorted){
   const dz=r.d-dist;if(dz<-26||dz>430)continue;
-  const F0=trackFrame(r.d,r.x*ROAD_HALF);
+  const F0=trackFrame(r.d,r.x*roadHalf());
   const F=r.spinAngle?subFrame(F0,0,0,0,'y',r.spinAngle):F0; /* rival rodando */
   buildCar(F,{color:r.color,accent:r.accent,num:r.num,steer:r.steerVis||0,
    spin:(r.d/0.37)%(Math.PI*2),detail:Math.abs(dz)<85,shadowList,flames,nitro:false});
@@ -2767,18 +2835,23 @@ function project(p){if(!lastMVP)return null;const c=matPoint(lastMVP,p);
 function drawOverlay(carList){
  fctx.setTransform(DPR,0,0,DPR,0,0);fctx.clearRect(0,0,W,H);
  /* vinheta de velocidade */
- const ratio=clamp(speed/circ.maxSpeed,0,1.25);
- if((mode==='race'||mode==='finishing')&&ratio>0.55){
-  const g=fctx.createRadialGradient(W/2,H/2,H*0.34,W/2,H/2,H*0.78);
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(0.62*(ratio-0.45))+')');
+ if((mode==='race'||mode==='finishing')&&speedFx>0.03){
+  const g=fctx.createRadialGradient(W/2,H/2,H*0.38,W/2,H/2,H*0.82);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(0.34*speedFx)+')');
   fctx.fillStyle=g;fctx.fillRect(0,0,W,H);
-  /* linhas de velocidade nas bordas */
-  fctx.lineWidth=3;
-  for(let i=0;i<38;i++){fctx.strokeStyle=i%5?'rgba(255,255,255,'+(0.42*(ratio-0.45))+')':'rgba(56,189,248,'+(0.5*(ratio-0.45))+')';const a=hash(i*7.1+Math.floor(demoT*9))*Math.PI*2;
-   const r0=H*(0.34+hash(i*3.3)*0.28),r1=r0+90+ratio*190;
-   fctx.beginPath();
-   fctx.moveTo(W/2+Math.cos(a)*r0,H/2+Math.sin(a)*r0);
-   fctx.lineTo(W/2+Math.cos(a)*r1,H/2+Math.sin(a)*r1);fctx.stroke();}}
+  /* v42: vento nas bordas, continuo com a distancia percorrida.
+     Nasce fora do centro, alonga com a velocidade e some na borda. */
+  fctx.lineCap='round';
+  for(let i=0;i<34;i++){
+   const seed=hash(i*7.13+circ.i),phase=(seed+dist*(0.010+seed*0.007))%1;
+   const a=hash(i*3.71)*Math.PI*2,rad=H*(0.36+phase*0.42);
+   const len=(18+105*speedFx)*(0.35+phase),alpha=Math.sin(Math.PI*phase)*0.30*speedFx;
+   if(alpha<0.015)continue;
+   const x=W/2+Math.cos(a)*rad,y=H/2+Math.sin(a)*rad*0.82;
+   fctx.strokeStyle=i%6?'rgba(255,255,255,'+alpha+')':'rgba(125,211,252,'+(alpha*1.15)+')';
+   fctx.lineWidth=1.4+phase*1.8;
+   fctx.beginPath();fctx.moveTo(x,y);
+   fctx.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len*0.82);fctx.stroke();}}
  /* nomes/posicoes dos rivais */
  if(mode==='race'||mode==='countdown'||mode==='finishing'){
   fctx.textAlign='center';fctx.textBaseline='middle';
@@ -2787,7 +2860,7 @@ function drawOverlay(carList){
    .sort((a,b)=>Math.abs(a.d-dist)-Math.abs(b.d-dist)).slice(0,6);
   for(const r of labelCars){
    const dz=r.d-dist;
-   const F=trackFrame(r.d,r.x*ROAD_HALF);
+   const F=trackFrame(r.d,r.x*roadHalf());
    const s=project(fp(F,0,2.05,0));if(!s)continue;
    const sc=clamp(92/Math.max(22,dz+30),0.48,0.86);
    const label='P'+(r.livePos||'')+' '+r.name;
@@ -2813,7 +2886,7 @@ function drawOverlay(carList){
    fctx.beginPath();fctx.moveTo(rx,ry);fctx.lineTo(rx-7,ry+22+wetness*16);fctx.stroke();}
   for(const r of carList){
    const dz=r.d-dist;if(dz<2||dz>95||(r.cur||0)<38)continue;
-   const F=trackFrame(r.d,r.x*ROAD_HALF),sp=project(fp(F,0,0.45,3.1));if(!sp)continue;
+   const F=trackFrame(r.d,r.x*roadHalf()),sp=project(fp(F,0,0.45,3.1));if(!sp)continue;
    const sc=clamp(90/Math.max(16,dz+20),0.35,1.5);
    const g=fctx.createRadialGradient(sp[0],sp[1],2,sp[0],sp[1],58*sc);
    g.addColorStop(0,'rgba(235,245,252,'+(0.42*wetness)+')');
@@ -3061,19 +3134,27 @@ function goHome(){
  dist=0;playerX=0;camX=0;speed=0;confetti=[];refreshHome();showPanel('home');
 }
 function startWeekend(idx){
+ raceKind='championship';document.body.classList.remove('quick-mode');
  stopPodiumMusic(.08);$('podium').classList.remove('play');podiumStandings=[];
  pendingIdx=idx;sel=idx;circ=CIRCUITS[idx];save.last=idx;save.attempts=(save.attempts||0)+1;persist();
  weatherPlan=weatherFor(idx,save.attempts);weather=weatherPlan.start;wetness=weather.wet;tod=todFor(idx,save.attempts);
  tyreCompound=recommendedCompound(wetness);nextCompound=tyreCompound;
  qualiOrder=null;qualiGridPos=10;phase='race';mode='preRace';
  $('preTitle').textContent=circ.flag+' '+circ.pais;
- $('preSub').textContent=circ.pista+' · 5 voltas · pit stop · pódio até P3';
+ $('preSub').textContent='🏆 Campeonato completo · '+circ.pista+' · 5 voltas · classificação · pit stop · pontos · pódio até P3';
  $('preWeather').innerHTML=todLabel()+' · '+weather.label+'<br><small style="font-size:14px;color:#cbd5e1">Pneu recomendado: '+COMPOUNDS[tyreCompound].icon+' '+COMPOUNDS[tyreCompound].label+
   (weatherPlan.change?'<br>⚠️ O tempo pode mudar na volta '+weatherPlan.changeLap+'!':'')+'</small>';
  $('gridList').style.display='none';$('btnQuali').style.display='';$('btnSkipQuali').style.display='';
  $('btnStartGrid').style.display='none';
  rivals=[];dist=0;speed=0;playerX=0;camX=0;confetti=[];
  showPanel('preRace');audioInit();
+}
+function startQuick(idx){
+ /* Corrida Rapida: direto para a largada em P5, sem classificacao,
+    sem box obrigatorio e sem pontos de campeonato. */
+ pendingIdx=idx;save.attempts=(save.attempts||0)+1;persist();
+ weatherPlan=weatherFor(idx,save.attempts);
+ startRace(idx,{gridPos:5,quick:true});
 }
 function startQuali(){
  phase='quali';circ=CIRCUITS[pendingIdx];
@@ -3114,6 +3195,8 @@ function finishQuali(){
 }
 function startRace(idx,opts){
  opts=opts||{};
+ raceKind=opts.quick?'quick':'championship';
+ document.body.classList.toggle('quick-mode',isQuick());
  stopPodiumMusic(.08);$('podium').classList.remove('play');podiumStandings=[];sel=idx;circ=CIRCUITS[idx];save.last=idx;persist();
  if(!weatherPlan||pendingIdx!==idx){weatherPlan=weatherFor(idx,save.attempts||0);}
  weather=weatherPlan.start;wetness=weather.wet;tod=todFor(idx,save.attempts||0);
@@ -3135,7 +3218,7 @@ function startRace(idx,opts){
  $('raceName').textContent=circ.flag+' '+circ.pais+' · Volta 1/5';
  $('lights').classList.add('on');showPanel(null);
  audioInit();engineStart();
- showMsg(circ.flag+' '+todLabel()+' · '+weather.label+' · LARGA EM P'+playerGrid+'!',1.9);
+ showMsg(isQuick()?'⚡ CORRIDA RÁPIDA · LARGA EM P'+playerGrid+' · SEM BOX!':circ.flag+' '+todLabel()+' · '+weather.label+' · LARGA EM P'+playerGrid+'!',1.9);
  updateHUD();
 }
 function showMsg(txt,dur=1.2){const m=$('msg');m.textContent=txt;m.style.opacity=1;msgT=dur}
@@ -3144,7 +3227,7 @@ function finishRace(){
  finalPos=calcPos();racePos=finalPos;podiumStandings=captureStandings();
  const podium=finalPos<=3;
  const prev=save.best[circ.i];
- if(!prev||raceTime<prev)save.best[circ.i]=raceTime;
+ if(!isQuick()&&(!prev||raceTime<prev))save.best[circ.i]=raceTime; /* recorde e do campeonato (com box) */
  if(podium){
   showMsg('🏁 BANDEIRADA! P'+finalPos+' 🏆',2.4);
   launchConfetti();noiseBurst(.8,.06,4600);tone(784,.28,'sawtooth',.07);tone(1047,.42,'sawtooth',.07,.22);
@@ -3156,7 +3239,8 @@ function finishRace(){
   tone(392,.35,'triangle',.09);tone(330,.35,'triangle',.09,.3);tone(262,.6,'triangle',.1,.6);
   buzz([160,80,160]);
  }
- recordChampionship();persist();updateHUD();
+ if(isQuick())champMsg='Corrida Rápida: sem pontos de campeonato';else recordChampionship();
+ persist();updateHUD();
 }
 
 function captureStandings(){
@@ -3279,13 +3363,16 @@ function showResult(){
  $('stTime').textContent=fmt(raceTime);
  $('stDamage').textContent=damage;
  $('stBest').textContent=fmt(save.best[circ.i]);
- $('btnNext').textContent=!podium?'↻ TENTAR DE NOVO — RUMO AO P3'
+ $('btnNext').textContent=!podium?(isQuick()?'↻ TENTAR DE NOVO — RÁPIDA':'↻ TENTAR DE NOVO — RUMO AO P3')
   :circ.i>=29?'🌍 Ver todos os circuitos'
-  :'▶ Próximo: '+CIRCUITS[circ.i+1].flag+' '+CIRCUITS[circ.i+1].pais;
- $('resultFoot').textContent=(podium
-  ?(pitDone?'🏁 Bandeirada no pódio! Troféu guardado e próximo circuito liberado.':'🏁 Pódio sem parar no box! Troféu guardado.')
-  :'🏁 Fora do pódio não libera o próximo circuito. Ultrapasse até o P3!')
-  +(champMsg?'\n🏆 '+champMsg:'');
+  :(isQuick()?'⚡ Próxima rápida: ':'▶ Próximo: ')+CIRCUITS[circ.i+1].flag+' '+CIRCUITS[circ.i+1].pais;
+ $('resultFoot').textContent=isQuick()
+  ?(podium?'⚡ Corrida Rápida: troféu guardado e próximo circuito liberado. Sem pontos de campeonato.'
+          :'⚡ Corrida Rápida: sem pontos de campeonato. Chegue até P3 para liberar o próximo circuito.')
+  :((podium
+   ?(pitDone?'🏁 Bandeirada no pódio! Troféu guardado e próximo circuito liberado.':'🏁 Pódio sem parar no box! Troféu guardado.')
+   :'🏁 Fora do pódio não libera o próximo circuito. Ultrapasse até o P3!')
+   +(champMsg?'\n🏆 '+champMsg:''));
  showPanel('result');if(podium)launchConfetti();
 }
 function crash(e,dir){
@@ -3303,7 +3390,7 @@ function crash(e,dir){
 function rivalSpin(r,dir){if(!r)return;r.spinT=0;r.spinAngle=0;r.cur*=0.92;}
 function curLap(){return clamp(Math.floor(dist/circ.lap)+1,1,5)}
 function pitWindow(){const u=((dist%circ.lap)+circ.lap)%circ.lap,lap=curLap();
- return mode==='race'&&phase==='race'&&pitT<=0&&lap>=2&&lap<=4&&(u>circ.lap-620||u<180)}
+ return !isQuick()&&mode==='race'&&phase==='race'&&pitT<=0&&lap>=2&&lap<=4&&(u>circ.lap-620||u<180)}
 function enterPit(){if(!pitWindow())return;pitT=PIT_TOTAL;pitCount++;pitDone=true;pitCompound=nextCompound;
  invuln=PIT_TOTAL+1.2;pitStartX=playerX;pitSoundStage=0;
  $('pitOverlay').classList.add('on');$('pitBtn').classList.remove('on');
@@ -3318,16 +3405,16 @@ function pitStageText(e){
 function updateHUD(){
  $('raceTime').textContent=fmt(raceTime);
  const lapTxt=phase==='quali'?'⏱️ CLASSIFICAÇÃO · '+circ.flag+' '+circ.pais
-  :circ.flag+' '+circ.pais+' · Volta '+curLap()+'/5';
+  :(isQuick()?'⚡ ':'')+circ.flag+' '+circ.pais+' · Volta '+curLap()+'/5';
  if($('raceName').textContent!==lapTxt)$('raceName').textContent=lapTxt;
  $('dashWeather').textContent=weather.label;
- $('dashCompound').textContent=COMPOUNDS[tyreCompound].icon+' '+COMPOUNDS[tyreCompound].label;
+ $('dashCompound').textContent=COMPOUNDS[tyreCompound].label;
  const recComp=recommendedCompound(weather.wet),teamWants=recComp!==tyreCompound;
  $('tyreBtn').textContent=teamWants
   ?(nextCompound===recComp?'🛞 EQUIPE: '+COMPOUNDS[recComp].label+' ★':'🛞 PRÓX: '+COMPOUNDS[nextCompound].label+' · EQ: '+COMPOUNDS[recComp].label)
   :'🛞 PRÓX. PNEU: '+COMPOUNDS[nextCompound].label;
  $('tyreBtn').classList.toggle('team-rec',teamWants&&phase==='race');
- $('tyreBtn').style.display=phase==='race'?'':'none';
+ $('tyreBtn').style.display=(phase==='race'&&!isQuick())?'':'none';
  const p=phase==='quali'?clamp(dist/Math.max(1,qualiLength)*100,0,100):clamp(dist/circ.length*100,0,100);
  $('progress').style.width=p+'%';$('progressCar').style.left=p+'%';
  $('speed').textContent=Math.round(speed*2.90);
@@ -3343,9 +3430,9 @@ function updateHUD(){
  $('dashLap').textContent=curLap()+'/5';
  $('dashTyre').textContent=Math.round(tyre)+'%';$('dashFuel').textContent=Math.round(fuel)+'%';
  $('dashTyreBox').classList.toggle('warn',tyre<32);$('dashFuelBox').classList.toggle('warn',fuel<28);
- $('dashPit').textContent=pitT>0?'BOX!':pitDone?'FEITO ✓':pitWindow()?'AGORA!':'V2–V4';
+ $('dashPit').textContent=isQuick()?'SEM BOX':pitT>0?'BOX!':pitDone?'FEITO ✓':pitWindow()?'AGORA!':'V2–V4';
  $('pitBtn').classList.toggle('on',pitWindow());
- if(phase==='race'&&mode==='race'&&pitT<=0){
+ if(!isQuick()&&phase==='race'&&mode==='race'&&pitT<=0){
   if(pitWindow()&&!pitDone&&!radioFlags['pit'+curLap()]){radioFlags['pit'+curLap()]=1;
    radioMsg(tyre<38?'Box nesta volta! Pneu acabando.':'Janela do box aberta. Você decide.');}
   if(tyre<26&&!radioFlags.tyre){radioFlags.tyre=1;radioMsg('Pneu no fim! Box assim que abrir.');}
@@ -3374,6 +3461,9 @@ function updateHUD(){
 function update(dt){
  demoT+=dt;
  const zoomT=mode==='countdown'?0.62:(mode==='race'||mode==='finishing')?1+0.07*clamp(speed/circ.maxSpeed,0,1.25):1;
+ const fxTarget=(mode==='race'||mode==='finishing')
+  ?clamp((speed/circ.maxSpeed-0.46)/0.62,0,1)+(inputNitro()&&nitro>0?0.12:0):0;
+ speedFx=lerp(speedFx,clamp(fxTarget,0,1),Math.min(1,dt*3.2));
  camZoom=lerp(camZoom,zoomT,Math.min(1,dt*2.4));
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}
  for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt}
@@ -3426,7 +3516,7 @@ function update(dt){
  /* corrida / chegada */
  const finishing=mode==='finishing';
  if(!finishing)raceTime+=dt;
- if(phase==='race'&&weatherPlan&&weatherPlan.change&&curLap()>=weatherPlan.changeLap&&weather!==weatherPlan.change){
+ if(!isQuick()&&phase==='race'&&weatherPlan&&weatherPlan.change&&curLap()>=weatherPlan.changeLap&&weather!==weatherPlan.change){
   weather=weatherPlan.change;
   showMsg(weather.wet>0.3?'🌧️ A CHUVA CHEGOU!':'🌤️ A chuva passou! Pista secando!',2.4);
   radioCd=0;if(!teamTyreCall())radioMsg(weather.wet>0.3?'Chuva chegando! Você já está com o pneu certo.':'Pista secando. Você já está com o pneu certo.');
@@ -3447,7 +3537,7 @@ function update(dt){
   else if(raceTime>=4)reactionDone=true;
  }
  const progress=clamp(dist/circ.length,0,1);
- if(!finishing&&pitT<=0){const wearMul=tyreCompound==='slick'?1+wetness*0.7:tyreCompound==='inter'?1+(1-wetness)*0.5:1+(1-wetness)*0.8;
+ if(!isQuick()&&!finishing&&pitT<=0){const wearMul=tyreCompound==='slick'?1+wetness*0.7:tyreCompound==='inter'?1+(1-wetness)*0.5:1+(1-wetness)*0.8;
   tyre=Math.max(0,tyre-dt*(speed/circ.maxSpeed)*0.62*wearMul*(pilot().bonus==='smooth'?0.62:1));fuel=Math.max(0,fuel-dt*(0.28+(inputAccel()>0.04?0.42:0)+(inputNitro()?0.35:0)));}
  if(pitT>0){pitT-=dt;const pe=clamp(PIT_TOTAL-pitT,0,PIT_TOTAL); /* nao usar pitElapsed: no ultimo quadro pitT<=0 */
   /* sons da equipe nos momentos certos */
@@ -3504,12 +3594,12 @@ function update(dt){
  let steer=clamp((keys.right?1:0)-(keys.left?1:0)+pad.steer,-1,1);
  if(dragX!==null)steer=clamp((dragX-playerX)*3.2,-1.4,1.4);
  if(oilT>0&&pitT<=0){oilT-=dt;steer=-steer*0.8;playerX+=Math.sin(demoT*22)*dt*0.55}
- const steerPower=2.4*(0.55+clamp(speed/circ.maxSpeed,0,1)*0.65)*(1-wetness*(tyreCompound==='slick'?0.28:0.14)*(pilot().bonus==='rain'?0.35:1));
+ const steerPower=2.4*(circ.drive&&circ.drive.rhythm<0?1.08:circ.drive&&circ.drive.rhythm>0?0.96:1)*(0.55+clamp(speed/circ.maxSpeed,0,1)*0.65)*(1-wetness*(tyreCompound==='slick'?0.28:0.14)*(pilot().bonus==='rain'?0.35:1));
  if(pitT<=0){
   /* v30: direcao facil como antes da v29 - curva empurra leve p/ fora,
      sem velocidade segura/subesterco e sem sair da pista na zebra:
      o carro fica limitado ao tracado (TRACK_X). */
-  const push=bend*speed*speed*0.32*(1+wetness*(tyreCompound==='slick'?0.35:0.18));
+  const push=bend*speed*speed*0.32*(circ.drive?circ.drive.curve:1)*(1+wetness*(tyreCompound==='slick'?0.35:0.18));
   playerX=clamp(playerX+(steer*steerPower-push)*dt,-TRACK_X,TRACK_X);
   steerVis=lerp(steerVis,clamp(steer+clamp(bend*750,-0.85,0.85),-1.3,1.3),dt*9);
  }
@@ -3534,7 +3624,7 @@ function update(dt){
    if(raceTime<(r.launchT||0))target=0; /* reacao de largada de cada piloto */
    const rU=((r.d%circ.lap)+circ.lap)%circ.lap;
    const wrongTyre=grip<0.88;
-   if(!r.pitted&&((rLap>r.pitLap&&(rU>circ.lap-760||rU<460))||
+   if(!isQuick()&&!r.pitted&&((rLap>r.pitLap&&(rU>circ.lap-760||rU<460))||
       (wrongTyre&&rLap>=2&&rLap<=4&&(rU>circ.lap-760||rU<460)))){
     r.pitted=true;r.pitTotal=6.4+hash(r.seed)*1.4;r.pitT=r.pitTotal;r.pitStartX=r.x;
     if(Math.abs(r.d-dist)<700)showMsg('🛞 '+r.name+' entrou no box!',1.2);}
@@ -3547,46 +3637,75 @@ function update(dt){
     else{target=46;pitLaneT=r.pitX+(0.45-r.pitX)*pitSmooth(exitAt,r.pitTotal,pe);
      r.compound=recommendedCompound(weather.wet);r.tyreWear=0;}}
    const gap=r.d-dist;
-   if(gap>440)target*=0.972;else if(gap<-440)target*=1.030;
+   if(gap>520)target*=0.982;else if(gap<-520)target*=1.022;
+    /* v42: rival alivia de verdade na curva fechada e mantem o pe nas
+       sequencias rapidas; isso cria zona de ultrapassagem sem travar. */
+    const bendAhead=Math.abs(curveBend(r.d+58));
+    const rhythm=circ.drive?circ.drive.rhythm:0;
+    target*=1-clamp(bendAhead*250,0,0.145)*(rhythm<0?1.12:rhythm>0?0.52:0.82)*(1.10-def.consist*0.28);
    let laneT=clamp(Math.sin(demoT*(0.20+rLap*0.025)+r.phase*1.7)*0.50
      +clamp(curveBend(r.d+60)*300,-0.40,0.40),-0.74,0.74); /* linha da curva por dentro */
    r.spinT=0;r.spinAngle=0; /* v30: CPU nao roda nem freia por fisica de curva */
-   /* ===== inteligencia: atacar, defender, errar ===== */
-   r.defendCd=Math.max(0,(r.defendCd||0)-dt);
-   const others=[...rivals.filter(o=>o!==r&&o.pitT<=0).map(o=>({d:o.d,x:o.x,cur:o.cur})),
-                 {d:dist,x:pitT>0?3:playerX,cur:speed}];
-   let aheadCar=null,behindCar=null;
-   for(const o of others){const dd=o.d-r.d;
-    if(dd>0&&(!aheadCar||dd<aheadCar.dd))aheadCar={...o,dd};
-    if(dd<0&&(!behindCar||dd>behindCar.dd))behindCar={...o,dd};}
-   if(r.pitT<=0&&raceTime>2){
-    const defending=behindCar&&behindCar.dd>-44&&behindCar.dd<-11&&behindCar.cur>r.cur-3&&r.defendCd<=0;
-    if(defending&&Math.random()<def.defend){
-     laneT=clamp(behindCar.x,-0.64,0.64); /* fecha a porta por dentro */
-     r.defendCd=3.2;
-    }else if(aheadCar&&aheadCar.dd>13&&aheadCar.dd<64&&r.cur>aheadCar.cur-5){
-     if(Math.abs(r.x-aheadCar.x)<0.32&&aheadCar.dd<50)target*=1.030; /* vacuo */
-     if(!r.attackSide||Math.abs(r.x-aheadCar.x)>0.75)
-      r.attackSide=(aheadCar.x>0?-1:1)*(Math.random()<def.aggro?1:-1);
-     laneT=clamp(aheadCar.x+r.attackSide*0.62,-0.80,0.80); /* puxa para o lado e tenta passar */
-     target*=1+def.aggro*0.014;
-    }else r.attackSide=0;
-    /* erro ocasional: espalha na curva e perde tempo (mais na chuva) */
-    r.mistakeCd=(r.mistakeCd||20)-dt;
-    if(r.mistakeCd<=0&&r.cur>circ.maxSpeed*0.55){
-     r.mistakeT=0.8+Math.random()*0.9;
-     r.mistakeSide=Math.random()<0.5?-1:1;
-     r.mistakeCd=(26+Math.random()*30)/Math.max(0.55,def.consist)*(1-wetness*0.45);
-     if(Math.abs(r.d-dist)<260)showMsg('😬 '+r.name+' espalhou na curva!',1.1);}
-    if(r.mistakeT>0){r.mistakeT-=dt;target*=0.82;
-     /* v30: erro so espalha dentro da pista, sem sair na zebra */
-     laneT=clamp(laneT+r.mistakeSide*0.45,-0.82,0.82);}
-   }
+    /* ===== v42 inteligencia de batalha: defender uma vez, atacar
+       com compromisso, andar lado a lado sem fechar e errar na curva.
+       Defender deixa sempre o lado de fora livre para a ultrapassagem. ===== */
+    r.defendCd=Math.max(0,(r.defendCd||0)-dt);
+    r.battleT=Math.max(0,(r.battleT||0)-dt);
+    r.battleCd=Math.max(0,(r.battleCd||0)-dt);
+    const others=[...rivals.filter(o=>o!==r&&o.pitT<=0).map(o=>({d:o.d,x:o.x,cur:o.cur,name:o.name})),
+                  {d:dist,x:pitT>0?3:playerX,cur:speed,name:'Você'}];
+    let aheadCar=null,behindCar=null,sideCar=null;
+    for(const o of others){const dd=o.d-r.d,adx=Math.abs(o.x-r.x);
+     if(dd>0&&(!aheadCar||dd<aheadCar.dd))aheadCar={...o,dd};
+     if(dd<0&&(!behindCar||dd>behindCar.dd))behindCar={...o,dd};
+     if(Math.abs(dd)<23&&adx>0.34&&adx<0.98&&(!sideCar||Math.abs(dd)<Math.abs(sideCar.dd)))sideCar={...o,dd};}
+    if(r.pitT<=0&&raceTime>2){
+     const inside=curveBend(r.d+74)>=0?1:-1;
+     if(r.battleT<=0&&r.battleMode!=='cruise'){r.battleMode='cruise';r.battleCd=2.2+Math.random()*2.8;r.attackSide=0;}
+     if(r.battleMode==='cruise'&&r.battleCd<=0){
+      if(sideCar){
+       r.battleMode='side';r.battleT=1.5;r.battleWith=sideCar.name;
+      }else if(behindCar&&behindCar.dd>-48&&behindCar.dd<-12&&behindCar.cur>=r.cur-2.5){
+       /* uma decisao por aproximacao: nada de sortear todo quadro */
+       if(Math.random()<def.defend){r.battleMode='defend';r.battleT=1.7+def.defend*0.9;r.battleWith=behindCar.name;}
+       else r.battleCd=1.4;
+      }else if(aheadCar&&aheadCar.dd>16&&aheadCar.dd<74&&r.cur>aheadCar.cur-5){
+       if(Math.random()<0.34+def.aggro*0.56){
+        r.battleMode='attack';r.battleT=2.6+def.aggro*0.8;r.battleWith=aheadCar.name;
+        r.attackSide=aheadCar.x>0.25?-1:aheadCar.x<-0.25?1:inside;
+       }else r.battleCd=1.1;
+      }
+     }
+     if(r.battleMode==='defend'&&behindCar){
+      laneT=clamp(behindCar.x*0.72+inside*0.14,-0.42,0.42); /* cobre, mas deixa fora livre */
+      target*=1.006;
+      if(behindCar.dd<-62||behindCar.dd>-8)r.battleT=Math.min(r.battleT,0.15);
+     }else if(r.battleMode==='attack'&&aheadCar){
+      if(Math.abs(r.x-aheadCar.x)<0.34&&aheadCar.dd<54)target*=1.026; /* vacuo */
+      laneT=clamp(aheadCar.x+r.attackSide*0.62,-0.80,0.80);
+      target*=1.016+def.aggro*0.013;
+      if(aheadCar.dd<19&&Math.abs(r.x-aheadCar.x)>0.42)target*=1.011; /* ja colocou de lado */
+      if(aheadCar.dd>92||aheadCar.dd<-9)r.battleT=Math.min(r.battleT,0.15);
+     }else if(r.battleMode==='side'&&sideCar){
+      laneT=clamp(r.x,-0.80,0.80); /* segura a linha, sem jogar o carro no outro */
+      target=Math.max(target,Math.min(target*1.018,sideCar.cur+(sideCar.dd>0?2.2:0.6)));
+     }
+     /* erro ocasional so onde a curva pede: espalha e alivia o pe */
+     r.mistakeCd=(r.mistakeCd||24)-dt;
+     if(r.mistakeCd<=0&&r.cur>circ.maxSpeed*0.55&&Math.abs(curveBend(r.d+48))>0.00016){
+      r.mistakeT=0.75+Math.random()*0.55;
+      r.mistakeSide=curveBend(r.d+48)>=0?-1:1;
+      r.mistakeCd=(34+Math.random()*36)/Math.max(0.55,def.consist)*(1-wetness*0.38);
+      r.battleMode='cruise';r.battleT=0;r.battleCd=Math.max(r.battleCd,1.6);
+      if(Math.abs(r.d-dist)<260)showMsg('😬 '+r.name+' espalhou na curva!',1.1);}
+     if(r.mistakeT>0){r.mistakeT-=dt;target*=0.855;
+      laneT=clamp(laneT+r.mistakeSide*0.48,-0.82,0.82);}
+    }
    /* enxerga o carro da frente (rival ou voce) e desvia / segura atras */
    const ahead=r.pitT>0?[]:others;
    for(const o of ahead){
     const dd=o.d-r.d,dx=r.x-o.x;
-    if(dd>0&&dd<70&&Math.abs(dx)<CAR_X+0.10){
+    if(dd>0&&dd<70&&Math.abs(dx)<CAR_X+0.10&&(dd<30||Math.abs(dx)<0.30||r.battleMode==='cruise')){
      const side=dx>=0?1:-1;
      const escape=clamp(o.x+side*(CAR_X+0.12),-0.80,0.80);
      if(Math.abs(escape-o.x)>CAR_X*0.8)laneT=escape;
@@ -3674,7 +3793,7 @@ function update(dt){
  }
  if(phase==='quali'&&dist>=qualiLength){finishQuali();return;}
  if(phase==='race'&&!finishing&&curLap()>lapShown){lapShown=curLap();
-  showMsg(lapShown===5?'🏁 ÚLTIMA VOLTA!':('🏁 VOLTA '+lapShown+'/5'+(pitDone?'':' · BOX ABERTO!')),1.7);
+  showMsg(lapShown===5?'🏁 ÚLTIMA VOLTA!':('🏁 VOLTA '+lapShown+'/5'+(pitDone||isQuick()?'':' · BOX ABERTO!')),1.7);
   if(lapShown===5){radioMsg('Última volta! Tudo ou nada!');crowdCheer(0.7);}
   tone(880,.16,'sine',.08);tone(1175,.2,'sine',.08,.12);
   buzz(60);}
@@ -3702,6 +3821,7 @@ function buildChamp(){
  const rf=$('btnReverFinal');if(rf)rf.style.display=(isSeasonChampion()||(save.championTitles||0)>0)?'':'none';
  const rb=$('btnResetSeason');rb.textContent='↻ Reiniciar temporada';rb.dataset.armed='';
 }
+let circuitMode='championship';
 function buildCircuits(){
  const grid=$('circuitGrid');grid.innerHTML='';
  CIRCUITS.forEach((c,i)=>{
@@ -3712,8 +3832,8 @@ function buildCircuits(){
   b.style.borderColor=c.visual.accent;
   b.innerHTML=`<div class="num">${i+1}</div><div class="flag">${locked?'🔒':c.flag}</div>
    <div class="pais">${c.pais}</div><div class="pista">${c.pista}</div><div class="pista">🎨 ${c.visual.label}</div><div class="pista">📍 ${c.id.famous}</div>
-   <div class="meta">${locked?'Complete o anterior':done?'🏆 '+'⭐'.repeat(done)+' · '+fmt(save.best[i]):'🏁 5 voltas · classificação · '+weatherFor(i,0).start.label+' · pódio até P3'}</div>`;
-  b.onclick=()=>{audioInit();if(locked){showMsg('🔒 Complete o circuito anterior!',1.2);return}startWeekend(i)};
+   <div class="meta">${locked?'Complete o anterior':done?'🏆 '+'⭐'.repeat(done)+' · '+fmt(save.best[i]):circuitMode==='quick'?'⚡ largada direta em P5 · sem classificação · sem box':'🏁 5 voltas · classificação · pit stop · pontos · pódio até P3'}</div>`;
+  b.onclick=()=>{audioInit();if(locked){showMsg('🔒 Complete o circuito anterior!',1.2);return}if(circuitMode==='quick')startQuick(i);else startWeekend(i)};
   grid.appendChild(b);
  });
 }
@@ -3729,6 +3849,14 @@ function changePilot(dir){audioInit();
 $('pilotPrev').onclick=()=>changePilot(-1);
 $('pilotNext').onclick=()=>changePilot(1);
 $('btnPlay').onclick=()=>{audioInit();startWeekend(sel)};
+$('btnQuick').onclick=()=>{audioInit();startQuick(sel)};
+document.querySelectorAll('[data-circuit-mode]').forEach(b=>b.onclick=()=>{
+ circuitMode=b.dataset.circuitMode;
+ document.querySelectorAll('[data-circuit-mode]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+ $('circuitsSub').innerHTML=circuitMode==='quick'
+  ?'Corrida Rápida: toque num circuito e largue direto em <b>P5</b>, sem classificação e sem box obrigatório ⚡'
+  :'Campeonato completo: classifique, faça pit stop, some pontos e chegue até <b>P3</b> para ganhar o troféu e liberar o próximo 🏆';
+ buildCircuits();audioInit();tone(740,.1,'sine',.06);});
 /* pointerdown (nao click): com um dedo segurando o acelerador/direcao, o toque
    do outro dedo nao e o ponteiro primario e o navegador nao dispara click —
    era por isso que a camera so trocava uma vez. pointerdown dispara sempre. */
@@ -3757,6 +3885,7 @@ function refreshVibrateBtn(){$('btnVibrate').textContent=save.vibrate===false?'�
 refreshVibrateBtn();
 $('tyreBtn').addEventListener('pointerdown',e=>{e.preventDefault();cycleTyre()});
 function cycleTyre(){
+ if(isQuick())return;
  const order=['slick','inter','wet'];
  nextCompound=order[(order.indexOf(nextCompound)+1)%3];
  tone(740,.1,'sine',.07);
@@ -3767,14 +3896,14 @@ $('btnSound').onclick=()=>{save.sound=!save.sound;persist();audioInit();
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{audioInit();goHome()});
 $('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();togglePause()});
 $('btnResume').onclick=()=>{mode=modeBeforePause;showPanel(null);audioInit();engineStart()};
-$('btnRestart').onclick=()=>startWeekend(sel);
+$('btnRestart').onclick=()=>{if(isQuick())startQuick(sel);else startWeekend(sel)};
 $('btnQuit').onclick=()=>goHome();
-$('btnAgain').onclick=()=>startWeekend(sel);
+$('btnAgain').onclick=()=>{if(isQuick())startQuick(sel);else startWeekend(sel)};
 $('pitBtn').addEventListener('pointerdown',e=>{e.preventDefault();enterPit()});
 $('podiumSkip').onclick=()=>{if(mode==='podium'&&podiumT>=1.5)showResult()};
-$('btnNext').onclick=()=>{if(finalPos>3)startWeekend(sel);
+$('btnNext').onclick=()=>{if(finalPos>3){if(isQuick())startQuick(sel);else startWeekend(sel)}
  else if(circ.i>=29){buildChamp();mode='champ';showPanel('champ')}
- else startWeekend(circ.i+1)};
+ else if(isQuick())startQuick(circ.i+1);else startWeekend(circ.i+1)};
 
 function bindBtn(id,key){
  const el=$(id);
@@ -3840,6 +3969,10 @@ if(shot==='finale'||shot==='champwin'){
  else{pendingChampFinale=true;circ=CIRCUITS[29];finalPos=1;showResult();}
 }
 if(shot==='lights'){startRace(0,{gridPos:4});countT=countTotal-1.6;}
+if(shot==='quick'){startQuick(clamp(parseInt(new URLSearchParams(location.search).get('c')||'0'),0,29));mode='race';$('lights').classList.remove('on');
+ dist=circ.length*0.45;speed=circ.maxSpeed*1.05;raceTime=42.3;
+ rivals.forEach((r,i)=>{r.d=dist+(5-i)*46;r.cur=circ.maxSpeed*r.pace;r.x=(i%2?0.42:-0.42)});
+ racePos=calcPos();showPanel(null);updateHUD();}
 window.__gp={get mode(){return mode},get phase(){return phase},get dist(){return dist},
  get speed(){return speed},get racePos(){return racePos},get finalPos(){return finalPos},
  get playerX(){return playerX},get spinT(){return spinT},get spinAngle(){return spinAngle},
@@ -3851,7 +3984,8 @@ window.__gp={get mode(){return mode},get phase(){return phase},get dist(){return
  get tod(){return tod},get qualiGridPos(){return qualiGridPos},get qualiTime(){return qualiTime},
  get falseStart(){return falseStart},get penaltyT(){return penaltyT},get launchBoostT(){return launchBoostT},
  get tyreCompound(){return tyreCompound},get crowdExcite(){return crowdExcite},
- keys,startWeekend,startQuali,startRace,update,drawScene,toggleFullscreen,isFullscreen,champTable,weatherFor,todFor,enterPit,cycleTyre,save,showChampFinale,finaleStep,endChampFinale,isSeasonChampion,get finaleIdx(){return finaleIdx}};
+ get raceKind(){return raceKind},get circuits(){return CIRCUITS.length},get drive(){return circ.drive},get roadHalf(){return roadHalf()},get speedFx(){return speedFx},isQuick,
+ keys,startWeekend,startQuick,startQuali,startRace,update,drawScene,toggleFullscreen,isFullscreen,champTable,weatherFor,todFor,enterPit,cycleTyre,save,showChampFinale,finaleStep,endChampFinale,isSeasonChampion,get finaleIdx(){return finaleIdx}};
 if(shot==='curve'){startRace(29);mode='race';$('lights').classList.remove('on');
  let bd=800,bs=0;for(let d=800;d<circ.length-800;d+=20){const v=Math.abs(curveSlope(d));if(v>bs){bs=v;bd=d}}
  dist=bd;speed=circ.maxSpeed*1.1;raceTime=55;

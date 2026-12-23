@@ -1,5 +1,9 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 40)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 42)
 
+> **Versão 42 — velocidade, batalha e ritmo próprio por circuito:** sensação de velocidade mais forte sem esconder a pista (FOV abre com a velocidade, câmera atrás recua/abaixa, vento contínuo nas bordas, riscos laterais no asfalto e trepidação leve proporcional; DRS empurra o efeito). Rivais disputam com decisão por aproximação: defendem uma vez deixando o lado de fora livre, atacam com compromisso no vácuo, seguram a linha lado a lado sem fechar e erram espalhando só em curva de verdade. Cada circuito ganhou perfil de pilotagem (largura útil da pista, velocidade de reta, força das curvas, relevo e ritmo travado/misto/rápido com sequência-assinatura), então Mônaco/Singapura são estreitos e técnicos, Silverstone/Spa/Jeddah são largos e rápidos e Interlagos mantém relevo/curvas próprias. Inclui a v41 (Corrida Rápida direta + pausa limpa). Gameplay continua leve, sem giro/realismo punitivo. Cache `grand-prix-legend-v42-velocidade-batalha-circuitos`.
+
+> **Versão 41 — Corrida Rápida direta + pausa limpa:** botão **⚡ CORRIDA RÁPIDA** na tela inicial larga direto em **P5**, sem classificação e sem box obrigatório (pneu/combustível não gastam, rivais não param, clima não vira no meio, sem botões de box/pneu no HUD e sem pontos de campeonato; P3 ainda guarda troféu e libera o próximo circuito). O **🏆 CAMPEONATO** completo continua separado, com classificação, pit stop, clima mudando e pontos — e a tela de circuitos ganhou a escolha **⚡ Rápida / 🏆 Campeonato** ao tocar num circuito. Corrigida a pausa no retrato: o HUD ficava acima do painel e a caixinha de velocidade cobria os botões Reiniciar/Sair; agora a pausa fica acima e HUD/controles somem com ela aberta. Cache `grand-prix-legend-v41-corrida-rapida-pausa-limpa`.
+>
 > **Versão 40 — pódio e classificação na horizontal + pilotos 2.5D:** na tela deitada o pódio inteiro cabe sem corte (pilotos, placas, degraus e números visíveis) e a tabela do campeonato mostra os 10 pilotos com pontos, vitórias e pódios. Pilotos do pódio ganharam volume 2.5D (luz, sombra, viseira com reflexo, macacão sombreado) nas cores de cada um — piloto escolhido/cor do carro e rivais. Cache `grand-prix-legend-v40-podio-horizontal-25d`.
 >
 > **Versão 38 — tela cheia no PC:** botão **⛶ TELA CHEIA** na tela inicial e na pausa, botão pequeno **⛶ TELA CHEIA/SAIR** na corrida em tela larga e tecla **F** para entrar/sair (Esc também sai e os rótulos acompanham). Independente da orientação Vertical/Horizontal; no celular o HUD da corrida não muda. DRS, pilotos, box e final de campeão intactos. Cache `grand-prix-legend-v38-tela-cheia-pc`.
@@ -15,6 +19,8 @@ Um jogo **JWJ Produções**.
 Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.html` (PWA, funciona offline após a primeira abertura).
 
 ## O jogo
+
+- **⚡ Corrida Rápida (Versão 41)**: largada direta em P5 no circuito escolhido, sem classificação, sem box obrigatório e sem pontos — para jogar na hora. **🏆 Campeonato completo**: fim de semana inteiro com classificação, pit stop, clima e pontos na tabela (botão 📊 TABELA). Na tela de circuitos dá para escolher o modo antes de tocar no circuito.
 
 - **Grid de largada com 10 carros**: você classifica e larga conforme sua volta (ou pula e larga em **P10**) contra 9 rivais com nome, número e cor próprios (Vetor, Rossi, Hamilton, Sainz, Piastri, Russell, Alonso, Ocon e Tsunoda), com luzes de largada e câmera afastada para ver o grid inteiro.
 - **Posição ao vivo na tela** (P1–P10, verde quando está no pódio), aviso a cada ultrapassagem, nome/posição sobre cada rival e pontinhos dos rivais na barra de progresso.
@@ -50,9 +56,9 @@ Jogo de corrida de Fórmula 1 para celular e computador, em um único `index.htm
 
 ## Publicação
 
-Copiar o **conteúdo** desta pasta para a pasta clonada do repositório `grand-prix-legend` → commit `Versao 33 DRS no lugar do nitro` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app no celular em pé e conferir na câmera cockpit os retrovisores separados nas bordas e o velocímetro visível em pé e deitado, que bater em outro carro não faz ninguém rodar, que curva fechada não exige frear forte e que o carro não sai da pista na zebra; depois conferir o botão **🔄 Horizontal** na tela inicial e o **🔄 DEITAR** na corrida (tocar para deitar e de novo para voltar em pé), parear o controle Bluetooth, apertar um botão e conferir o **"🎮 Controle conectado"** na tela inicial; na corrida, dirigir no analógico, acelerar/frear nos gatilhos RT/LT, DRS no RB, câmera no Y e pausa no Start (se abrir a antiga, fechar e reabrir uma vez).
+Copiar o **conteúdo** do pacote da Versão 42 para a pasta clonada do repositório `grand-prix-legend` (clone local provável: `Documents\GitHub\grand-prix-legend`) → commit `Versao 42 velocidade batalha e circuitos com ritmo` → **Push origin** → Vercel Ready → abrir https://grand-prix-legend.vercel.app (mesmo link) no celular em pé e conferir: botão **⚡ CORRIDA RÁPIDA** largando direto sem classificação e sem botão de box; acelerar numa reta e sentir FOV/vento nas bordas; chegar num rival e ver defesa/ataque sem ele virar parede; comparar Mônaco estreito com Silverstone largo; **🏆 CAMPEONATO** abrindo a tela de classificação/pit/pontos; pausar no retrato e ver os botões da pausa livres, sem a caixinha de velocidade por cima (se abrir a antiga, fechar e reabrir uma vez).
 
-Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
+Arquivos: `index.html`, `manifest.webmanifest`, `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `sw.js`, `README.md`.
 
 - **JWJ Produções (Versão 17)**: selo JWJ Produções na tela inicial e na descrição do app instalado.
 
