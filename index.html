@@ -7,6 +7,7 @@
 <title>Grand Prix Legend — 30 Circuitos</title>
 <meta name="author" content="JWJ Produções">
 <meta name="description" content="Grand Prix Legend F1 — 30 circuitos pelo mundo. Um jogo JWJ Produções.">
+<meta name="versao" content="grand-prix-legend-v44-hud-batidas">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -912,6 +913,21 @@ body.landscape-mode #home #btnQuick{padding:9px 8px}
  body.landscape-mode #result.champResult .btn{padding:8px 14px;margin-top:6px}
  body.landscape-mode #result.champResult .btn.play{padding:9px;font-size:17px}
 }
+
+/* ===== Versao 44: HUD sem encavalar (auditoria 25/12/2026) =====
+   Causa: a regra antiga body.landscape-mode #damage{top:+110px} tinha
+   especificidade maior que a regra nova #damage{top:+252px} e jogava
+   "Batidas" sobre o placar P no canto superior esquerdo (paisagem e
+   desktop); na paisagem baixa outra regra antiga ainda escondia o
+   Batidas. Agora, na paisagem, Batidas fica abaixo do botao de pneu,
+   visivel e separado do placar/DRS, igual ao retrato. Gameplay leve
+   aprovado nao muda: so posicao do HUD. */
+body.landscape-mode #damage{top:calc(max(5px,env(safe-area-inset-top)) + 242px);left:8px;bottom:auto;display:block}
+@media(orientation:landscape) and (max-height:430px){
+ body.landscape-mode #damage{top:calc(max(4px,env(safe-area-inset-top)) + 236px)}
+}
+body:has(#pitOverlay.on) #damage{display:none}
+body[data-cam="2"] #damage{display:none}
 </style>
 </head>
 <body>
