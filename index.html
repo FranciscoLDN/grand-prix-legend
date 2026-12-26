@@ -7,7 +7,7 @@
 <title>Grand Prix Legend — 30 Circuitos</title>
 <meta name="author" content="JWJ Produções">
 <meta name="description" content="Grand Prix Legend F1 — 30 circuitos pelo mundo. Um jogo JWJ Produções.">
-<meta name="versao" content="grand-prix-legend-v44-hud-batidas">
+<meta name="versao" content="grand-prix-legend-v45-drs-desktop">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -928,6 +928,32 @@ body.landscape-mode #damage{top:calc(max(5px,env(safe-area-inset-top)) + 242px);
 }
 body:has(#pitOverlay.on) #damage{display:none}
 body[data-cam="2"] #damage{display:none}
+
+/* ===== Versao 45: barra DRS sem sobreposicao no desktop =====
+   Auditoria 26/12/2026: no desktop (paisagem larga) a faixa verde
+   do radio nascia 6px acima do lugar final e encostava/cobria a
+   borda da barra superior onde fica o DRS (folga final de menos
+   de 1px), e os icones da barra de progresso invadiam a linha do
+   DRS. Agora, so em tela larga deitada, o DRS ganha respiro e
+   altura, o radio desce com folga de verdade e a fileira de
+   baixo (placar/botoes/espelhos/aviso/box/pneu/Batidas) desce
+   junto para nada encavalar. Celular retrato/paisagem e gameplay
+   leve aprovado nao mudam: so posicao do HUD no desktop. */
+@media(min-width:900px) and (orientation:landscape){
+ body.landscape-mode #nitroHud{margin-top:7px}
+ body.landscape-mode #nitroHud .nitroLabel{font-size:10.5px}
+ body.landscape-mode #nitroWrap{height:8px}
+ body.landscape-mode #radio{top:calc(max(5px,env(safe-area-inset-top)) + 74px)}
+ body.landscape-mode #position,body.landscape-mode #pauseBtn,body.landscape-mode #camBtn,body.landscape-mode #landscapeBtn,body.landscape-mode #fsBtn{top:calc(max(5px,env(safe-area-inset-top)) + 108px)}
+ body.landscape-mode .vmirror{top:calc(max(5px,env(safe-area-inset-top)) + 162px)}
+ body.landscape-mode #msg{top:calc(max(5px,env(safe-area-inset-top)) + 162px)}
+ body.landscape-mode #pitOverlay{inset:calc(max(5px,env(safe-area-inset-top)) + 110px) 8px auto}
+ body.landscape-mode:has(#pitOverlay.on) #position,body.landscape-mode:has(#pitOverlay.on) #pauseBtn,body.landscape-mode:has(#pitOverlay.on) #camBtn,body.landscape-mode:has(#pitOverlay.on) #landscapeBtn,body.landscape-mode:has(#pitOverlay.on) #fsBtn{top:calc(max(5px,env(safe-area-inset-top)) + 178px)}
+ body.landscape-mode:has(#pitOverlay.on) .vmirror{top:calc(max(5px,env(safe-area-inset-top)) + 232px)}
+ body.landscape-mode #pitBtn{top:calc(max(5px,env(safe-area-inset-top)) + 208px)}
+ body.landscape-mode #tyreBtn{top:calc(max(5px,env(safe-area-inset-top)) + 210px)}
+ body.landscape-mode #damage{top:calc(max(5px,env(safe-area-inset-top)) + 252px)}
+}
 </style>
 </head>
 <body>

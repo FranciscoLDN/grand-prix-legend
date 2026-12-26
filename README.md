@@ -1,4 +1,6 @@
-# Grand Prix Legend F1 — 30 Circuitos (Versão 44)
+# Grand Prix Legend F1 — 30 Circuitos (Versão 45)
+
+> **Versão 45 — barra DRS sem sobreposição no desktop (auditoria 26/12/2026):** em tela larga deitada, a faixa verde do rádio nascia sobre a borda da barra superior do DRS (folga final menor que 1px) e os ícones da barra de progresso invadiam a linha do DRS. Agora o DRS tem respiro e altura maiores no desktop, o rádio desce com folga e placar/botões/espelhos/aviso/box/pneu/Batidas descem junto, sem encavalar. Celular em retrato/paisagem igual e gameplay leve aprovado sem mudança. Cache `grand-prix-legend-v45-drs-desktop`.
 
 > **Versão 44 — HUD sem encavalar (auditoria 25/12/2026):** na paisagem/desktop o selo **Batidas** caía sobre o placar P no canto superior esquerdo (regra antiga com especificidade maior) e na paisagem baixa ele sumia. Agora fica visível abaixo do botão de pneu, separado do placar e da barra DRS, no retrato e na paisagem. Gameplay leve aprovado sem mudança. Cache `grand-prix-legend-v44-hud-batidas`.
 >
